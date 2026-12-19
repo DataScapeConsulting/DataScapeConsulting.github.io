@@ -1,0 +1,42 @@
+---
+title: "Five questions to ask before starting an AI project"
+description: "Most AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision."
+date: "2026-12-19"
+author: "DataScape"
+categories: [AI, decision intelligence, project scoping]
+image: ../../assets/img/og-card.png
+---
+
+A lot of AI projects stall long before anyone trains a model. The data turns out to be thinner than expected, nobody agrees what "better" means, or the result arrives in a form nobody can act on. Five questions, asked at the start, catch most of these problems early.
+
+## 1. What decision will this change?
+
+Start with the decision, not the data. "Which sites should we upgrade first?" or "Which properties should the field team visit this month?" is a far better brief than "Let's use AI on our network data". If you can't name the decision and who makes it, pause until you can.
+
+## 2. What happens today, and how good is it?
+
+Every new method competes with the current way of working, even if that's a spreadsheet and experience. Write down how the decision is made now and how well it works. That gives you a baseline, and a baseline is what turns "the model is 87% accurate" into "the model would have saved us three wasted site visits a week".
+
+## 3. Do you have the data for the question, not just data?
+
+Having lots of data isn't the same as having the right data. Check that:
+
+- the outcome you care about is actually recorded,
+- the history covers the conditions you'll face (seasons, upgrades, new areas),
+- you can join the sources you need, for example a property register to building footprints or KPIs to site locations.
+
+A day spent on this check can save weeks later.
+
+## 4. How will you know it worked?
+
+Agree on a measure of success before you see any results, and agree on how you'll test it: a hold-out period, a pilot area, or a side-by-side comparison with the current method. Deciding afterwards makes it too easy to find a number that looks good.
+
+## 5. Who will own it afterwards?
+
+A model nobody maintains slowly goes stale. Decide early who will rerun the analysis, who checks the inputs, and what documentation and training they need. Building for handover from the start is much cheaper than adding it at the end.
+
+## A simple test
+
+If you can answer all five in a page, you're ready to start. If not, those gaps are the first piece of work, and usually the most valuable one.
+
+Thinking about an AI or GeoAI project and want a second opinion on the scope? [Get in touch](../../contact.qmd).

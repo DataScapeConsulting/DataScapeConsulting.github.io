@@ -1,0 +1,28 @@
+name: Publish site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: main
+
+permissions:
+  contents: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      # R code is not re-run here: the site uses `freeze: auto`, so the results
+      # saved in _freeze/ (committed with the source) are reused.
+      - name: Render and publish to GitHub Pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

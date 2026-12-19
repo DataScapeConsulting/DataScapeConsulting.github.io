@@ -1,0 +1,18 @@
+---
+title: "Blog"
+description: "Notes on AI for network operations, GeoAI, data visualisation and R."
+listing:
+  contents: "*/index.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: true
+  fields: [image, date, title, description, categories, reading-time]
+  image-placeholder: ../assets/img/og-card.png
+  feed: true
+page-layout: full
+toc: false
+---
+
+Notes on research, methods and lessons from applying data science to telecoms and spatial problems.

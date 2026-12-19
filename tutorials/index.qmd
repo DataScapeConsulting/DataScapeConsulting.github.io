@@ -1,0 +1,18 @@
+---
+title: "Tutorials"
+description: "Step-by-step R tutorials with code you can copy and run."
+listing:
+  contents: "*/index.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: true
+  fields: [image, date, title, description, categories, reading-time]
+  image-placeholder: ../assets/img/og-card.png
+  feed: true
+page-layout: full
+toc: false
+---
+
+Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself.

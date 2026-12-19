@@ -1,0 +1,213 @@
+---
+title: "3. Repeating work with loops"
+description: "Run the same steps for many cases with for loops, keep the results, skip what you don't need, and write several files at once."
+---
+
+::: {.ds-module-meta}
+Module 3 of 4 · About 50 minutes · [Course home](index.qmd) · [← Module 2](02-decisions.qmd)
+:::
+
+## Why loops?
+
+Many R functions are vectorised, so you rarely need a loop for arithmetic. Loops earn their place when each step does **something bigger**: reading a file, drawing a chart, sending a report, or calling a function that only takes one value at a time.
+
+## How a `for` loop works
+
+A `for` loop takes each element of a vector in turn, gives it a temporary name, and runs the body once per element.
+
+```{r}
+cities <- c("Nairobi", "Accra", "Lagos")
+
+for (city in cities) {
+  print(paste("Processing", city))
+}
+```
+
+Read it as: *for each `city` in `cities`, do this.* The name `city` is your choice; pick one that describes a single element.
+
+### `print()` or `message()`?
+
+Inside a loop, values aren't shown automatically, so you need to ask. `print()` shows an R object. `message()` sends a short status note, which is ideal for progress updates and can be silenced with `suppressMessages()`.
+
+```{r}
+#| message: true
+for (city in cities) {
+  message("Starting ", city, "...")
+}
+```
+
+## Looping over positions
+
+Often you need the **position** as well as the value, for example to read a matching element from another vector. `seq_along()` gives the positions 1, 2, 3 and so on.
+
+```{r}
+users <- c(320, 145, 410)
+
+for (i in seq_along(cities)) {
+  cat(cities[i], "has", users[i], "users\n")
+}
+```
+
+`seq_along(x)` is safer than `1:length(x)`: if `x` is empty, `1:length(x)` gives `1 0` and the loop runs when it shouldn't.
+
+## Keeping the results
+
+A loop doesn't return anything by itself. To keep results, create an empty container first and fill one slot per step. Creating it at full length up front is faster than growing it.
+
+```{r}
+readings <- c(-85, -97, -104, -76, -91)
+labels <- character(length(readings))   # five empty strings
+
+for (i in seq_along(readings)) {
+  if (readings[i] >= -90) {
+    labels[i] <- "Good"
+  } else {
+    labels[i] <- "Weak"
+  }
+}
+
+labels
+```
+
+(You could do this particular job with `ifelse()`. The pattern matters once each step is more complex.)
+
+## Skipping and stopping: `next` and `break`
+
+`next` jumps straight to the next element. `break` leaves the loop entirely.
+
+```{r}
+daily_gb <- c(1.2, NA, 3.4, 0.8, NA, 2.1)
+
+total <- 0
+for (value in daily_gb) {
+  if (is.na(value)) {
+    next            # ignore missing days
+  }
+  total <- total + value
+}
+total
+```
+
+```{r}
+balance <- 50
+prices <- c(12, 20, 15, 30, 8)
+
+for (price in prices) {
+  if (price > balance) {
+    message("Not enough left for an item costing ", price, ". Stopping.")
+    break
+  }
+  balance <- balance - price
+}
+balance
+```
+
+## A practical loop: one file per group
+
+Here's where loops shine. We have a small table of site measurements for three cities and want **a separate CSV file for each city**. We'll write them to a temporary folder so this example doesn't clutter your project.
+
+```{r}
+measurements <- data.frame(
+  city    = rep(c("Nairobi", "Accra", "Lagos"), each = 3),
+  site    = paste0("S", 1:9),
+  rsrp    = c(-85, -97, -92, -78, -88, -101, -95, -83, -90),
+  users   = c(320, 145, 210, 510, 280, 95, 400, 360, 150)
+)
+
+out_dir <- file.path(tempdir(), "by_city")
+dir.create(out_dir, showWarnings = FALSE)
+
+for (this_city in unique(measurements$city)) {
+  one_city <- measurements[measurements$city == this_city, ]
+  file_name <- file.path(out_dir, paste0(tolower(this_city), ".csv"))
+  write.csv(one_city, file_name, row.names = FALSE)
+  message("Wrote ", nrow(one_city), " rows to ", basename(file_name))
+}
+
+dir(out_dir)
+```
+
+`dir()` (also called `list.files()`) lists the files in a folder, so you can check that the loop did what you expected.
+
+The same pattern reads files back in: loop over `dir(out_dir, full.names = TRUE)`, read each one, and store it.
+
+```{r}
+files <- dir(out_dir, full.names = TRUE)
+total_users <- numeric(length(files))
+
+for (i in seq_along(files)) {
+  one_file <- read.csv(files[i])
+  total_users[i] <- sum(one_file$users)
+}
+
+names(total_users) <- basename(files)
+total_users
+```
+
+::: {.callout-tip}
+## The same idea, everywhere
+
+Swap `write.csv()` for `ggsave()` and you produce one chart per city. Swap it for a call that renders a Quarto report, and you produce one report per region. The loop stays the same.
+:::
+
+## Exercises
+
+::: {.callout-note}
+## Exercise 3.1
+
+Write a loop over `c(5, 12, 30, 55)` that prints, for each file size in GB, how many minutes it takes to download at 50 Mbps. Reuse the idea from module 1 (1 GB = 1024 MB, 1 byte = 8 bits).
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 3.1
+
+```{r}
+sizes_gb <- c(5, 12, 30, 55)
+
+for (gb in sizes_gb) {
+  minutes <- (gb * 1024 * 8) / 50 / 60
+  cat(gb, "GB takes about", round(minutes, 1), "minutes\n")
+}
+```
+:::
+
+::: {.callout-note}
+## Exercise 3.2
+
+Using `measurements`, loop over the sites and build a character vector that says `"check"` for any site with RSRP below -95 **and** more than 100 users, and `"ok"` otherwise. Skip sites with missing values using `next` (try setting one `rsrp` to `NA` to test it).
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 3.2
+
+```{r}
+test_data <- measurements
+test_data$rsrp[2] <- NA
+
+status <- rep(NA_character_, nrow(test_data))
+
+for (i in seq_len(nrow(test_data))) {
+  if (is.na(test_data$rsrp[i])) {
+    next
+  }
+  if (test_data$rsrp[i] < -95 && test_data$users[i] > 100) {
+    status[i] <- "check"
+  } else {
+    status[i] <- "ok"
+  }
+}
+
+data.frame(site = test_data$site, rsrp = test_data$rsrp, users = test_data$users, status)
+```
+
+`seq_len(nrow(x))` gives one position per row, and `&&` means "and" for single values.
+:::
+
+## Summary
+
+- `for (item in vector) { ... }` runs the body once per element.
+- Use `seq_along()` when you need positions, and create result containers before the loop.
+- `next` skips an element; `break` ends the loop.
+- Loops are ideal for steps with side effects, such as writing files, charts or reports.
+
+[← Module 2](02-decisions.qmd) · [Module 4: Lists, and putting it all together →](04-lists-and-capstone.qmd)

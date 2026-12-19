@@ -1,0 +1,70 @@
+---
+title: "About"
+description: "About DataScape: GeoAI, decision intelligence and R training for African markets."
+toc: false
+title-block-style: none
+page-layout: full
+---
+
+::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
+:::: {.ds-inner}
+[Who we are]{.ds-eyebrow}
+
+# About DataScape
+
+DataScape is a GeoAI and decision intelligence practice for African markets.
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {.ds-inner}
+::: {.grid}
+::: {.g-col-12 .g-col-md-8}
+## Unlock the power of data
+
+Organisations across Africa sit on valuable data: network counters, satellite imagery, property and customer records. Too often it stays in spreadsheets and reports that nobody acts on.
+
+DataScape exists to close that gap. We combine **telecoms engineering, data science and GeoAI** to help organisations make better decisions, and we teach analysts the R skills to keep that work going themselves.
+:::
+::: {.g-col-12 .g-col-md-4}
+![](assets/img/logo-color.png){fig-alt="DataScape logo" style="border-radius:1rem;"}
+:::
+:::
+
+## How we work
+
+::: {.ds-cards}
+::: {.ds-card}
+[]{.bi .bi-bullseye .ds-icon}
+
+### Decision first
+We start from the decision you need to make and work back to the data and methods, not the other way round.
+:::
+::: {.ds-card}
+[]{.bi .bi-shield-check .ds-icon}
+
+### Honest about uncertainty
+Every result comes with what it can and can't tell you, so you know how far to trust it.
+:::
+::: {.ds-card}
+[]{.bi .bi-box-arrow-up-right .ds-icon}
+
+### Built to hand over
+Reproducible code, clear documentation and training, so your team isn't left with a black box.
+:::
+:::
+
+## What we do
+
+- **AI for network operations:** KPI analytics, machine learning and energy-efficiency studies for operators and vendors. [More →](consulting.qmd#telecom)
+- **GeoAI and spatial intelligence:** satellite imagery and open data turned into worklists for councils and planners. [More →](consulting.qmd#geoai)
+- **Decision intelligence:** charts, dashboards and reports that make one point clearly. [More →](consulting.qmd#decision)
+- **R training:** free courses and tailored team workshops. [More →](training/index.qmd)
+
+::: {.ds-cta}
+## Interested in working together?
+
+[Get in touch](contact.qmd){.btn-ds}
+:::
+::::
+:::::

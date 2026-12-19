@@ -1,0 +1,138 @@
+---
+title: "Summarising cell-site KPIs with dplyr and ggplot2"
+description: "Group, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point."
+date: "2026-12-19"
+author: "DataScape"
+categories: [R, dplyr, ggplot2, telecom, tutorial]
+image: thumbnail.png
+---
+
+If you've finished the [intermediate R course](../../training/r-intermediate/index.qmd), you know how to loop over groups by hand. This tutorial shows how `dplyr` does the same work in a few lines, using a small, **made-up** table of daily site KPIs.
+
+## Setup
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+```
+
+We'll simulate 30 days of data for 12 sites in three cities. The numbers are invented for teaching, so don't read anything into them.
+
+```{r}
+set.seed(2026)
+
+sites <- tibble(
+  site = sprintf("S%02d", 1:12),
+  city = rep(c("Nairobi", "Accra", "Lagos"), each = 4),
+  base_rsrp = c(-84, -92, -99, -88, -80, -86, -95, -90, -97, -85, -102, -89)
+)
+
+kpis <- sites |>
+  crossing(day = 1:30) |>
+  mutate(
+    rsrp       = base_rsrp + rnorm(n(), sd = 3),
+    traffic_gb = round(rlnorm(n(), meanlog = 5, sdlog = 0.35)),
+    drop_rate  = pmax(0, 0.4 + (-90 - rsrp) * 0.05 + rnorm(n(), sd = 0.15))
+  ) |>
+  select(-base_rsrp)
+
+kpis
+```
+
+## One summary per site
+
+`group_by()` splits the data, `summarise()` collapses each group to one row, and the pipe `|>` reads as "and then".
+
+```{r}
+site_summary <- kpis |>
+  group_by(city, site) |>
+  summarise(
+    days        = n(),
+    mean_rsrp   = mean(rsrp),
+    total_tb    = sum(traffic_gb) / 1024,
+    p90_drops   = quantile(drop_rate, 0.9),
+    .groups = "drop"
+  ) |>
+  arrange(desc(p90_drops))
+
+site_summary
+```
+
+Compare that with module 3 of the course: the loop, the empty container and the indexing have all disappeared, but the logic is the same.
+
+## Flag the sites worth a closer look
+
+`mutate()` adds columns, and `case_when()` is the `dplyr` version of an `if` / `else if` chain that works on whole columns.
+
+```{r}
+site_summary <- site_summary |>
+  mutate(
+    priority = case_when(
+      p90_drops > 1 & total_tb > 4 ~ "High",
+      p90_drops > 0.7               ~ "Medium",
+      .default                      = "Low"
+    ),
+    priority = factor(priority, levels = c("High", "Medium", "Low"))
+  )
+
+site_summary |> count(city, priority)
+```
+
+## A chart that makes one point
+
+A good chart answers one question. Here: **which sites combine weak signal with a high drop rate?** Colour carries the priority, using the colour-blind-safe Okabe-Ito palette.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+#| fig-alt: "Scatter plot of mean RSRP against 90th percentile drop rate for 12 made-up sites. Sites with weaker signal have higher drop rates, and the high-priority sites sit at the bottom right."
+okabe_ito <- c(High = "#D55E00", Medium = "#E69F00", Low = "#0072B2")
+
+ggplot(site_summary, aes(mean_rsrp, p90_drops, colour = priority, size = total_tb)) +
+  geom_point(alpha = 0.85) +
+  geom_text(aes(label = site), size = 3.2, vjust = -1.3, colour = "grey30", show.legend = FALSE) +
+  scale_colour_manual(values = okabe_ito) +
+  scale_size_continuous(range = c(2.5, 8), guide = "none") +
+  scale_x_continuous(labels = \(x) paste(x, "dBm")) +
+  labs(
+    title = "Weaker signal goes with more dropped calls",
+    subtitle = "Made-up data for 12 sites over 30 days. Point size shows traffic.",
+    x = "Mean RSRP", y = "90th percentile drop rate (%)", colour = "Priority"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", colour = "#010C80"),
+    panel.grid.minor = element_blank(),
+    legend.position = "top"
+  )
+```
+
+```{r}
+#| include: false
+ggsave("thumbnail.png", width = 8, height = 5, dpi = 120, bg = "white")
+```
+
+## Reshaping for a report table
+
+`pivot_wider()` turns long data into a wide table, which is often what a report needs. Here's weekly traffic per city:
+
+```{r}
+kpis |>
+  mutate(week = paste0("Week ", ceiling(day / 7))) |>
+  filter(day <= 28) |>
+  group_by(city, week) |>
+  summarise(traffic_tb = round(sum(traffic_gb) / 1024, 1), .groups = "drop") |>
+  pivot_wider(names_from = week, values_from = traffic_tb)
+```
+
+## Recap
+
+| Task | Base R (from the course) | dplyr |
+|:--|:--|:--|
+| Split by group | `for` loop over `unique()` | `group_by()` |
+| One row per group | fill a result vector | `summarise()` |
+| New column from conditions | `ifelse()` / `if` chain | `mutate()` + `case_when()` |
+| Sort | `order()` | `arrange()` |
+
+Want this kind of analysis on your own network or business data, or a workshop for your team? [Get in touch](../../contact.qmd).

@@ -1,0 +1,45 @@
+---
+title: "Contact"
+description: "Get in touch with DataScape about consulting, GeoAI or R training."
+toc: false
+title-block-style: none
+page-layout: full
+---
+
+::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
+:::: {.ds-inner}
+[Let's talk]{.ds-eyebrow}
+
+# Get in touch
+
+The best way to reach DataScape is by email. We'll usually reply with a couple of questions and an invitation to a short discovery call.
+
+::: {.ds-actions}
+[DataScapeConsulting@protonmail.com](mailto:DataScapeConsulting@protonmail.com){.btn-ds}
+:::
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {.ds-inner}
+::: {.ds-cards}
+::: {.ds-card}
+### What to include
+- Who you are and what your organisation does
+- The decision or question behind the request
+- What data you have, roughly
+- Any timing you're working to
+:::
+::: {.ds-card}
+### Training enquiries
+For team workshops, tell us the group size, their current level of R and the topics you'd like covered. The [free intermediate course](training/r-intermediate/index.qmd) is a good way to judge the style first.
+:::
+::: {.ds-card}
+### What happens next
+We'll reply with a few questions, then suggest a short call. After that you'll get a written proposal with scope, timeline and cost.
+:::
+:::
+
+<!-- TODO: add DataScape's own LinkedIn, GitHub or other company profiles here if you create them. -->
+::::
+:::::

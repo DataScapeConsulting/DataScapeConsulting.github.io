@@ -1,0 +1,6 @@
+---
+title: "Page not found"
+toc: false
+---
+
+Sorry, that page doesn't exist. Try the [home page](/index.qmd), the [blog](/blog/index.qmd) or the [training](/training/index.qmd).

@@ -1,0 +1,266 @@
+---
+title: "2. Making decisions with if, else and ifelse()"
+description: "Make your code take different paths depending on its input, and stop early when the input is wrong."
+---
+
+::: {.ds-module-meta}
+Module 2 of 4 · About 50 minutes · [Course home](index.qmd) · [← Module 1](01-functions.qmd)
+:::
+
+## Code that chooses
+
+So far our functions always do the same thing. Real problems need branches: *if the budget is exceeded, raise a warning; otherwise, carry on*. R gives you two tools for this, and the difference between them matters.
+
+- `if` looks at **one** `TRUE` or `FALSE` and runs a block of code.
+- `ifelse()` looks at a **whole vector** of `TRUE`/`FALSE` values and returns a vector of answers.
+
+## `if` and `else`
+
+```{r}
+signal_dbm <- -97
+
+if (signal_dbm >= -90) {
+  "Good signal"
+} else {
+  "Weak signal"
+}
+```
+
+The condition in brackets must give exactly one `TRUE` or `FALSE`. If you give `if` a vector of several values, R stops with an error, because it can't take two paths at once:
+
+```{r}
+#| error: true
+readings <- c(-85, -97, -104)
+
+if (readings >= -90) {
+  "Good signal"
+}
+```
+
+## `ifelse()` for vectors
+
+When you want an answer for *every* element, use `ifelse(condition, value_if_true, value_if_false)`:
+
+```{r}
+readings <- c(-85, -97, -104, -76)
+
+ifelse(readings >= -90, "Good", "Weak")
+```
+
+This is the tool to reach for when creating a new column in a data frame:
+
+```{r}
+sites <- data.frame(
+  site   = c("Westlands", "Kilimani", "Karen", "Parklands"),
+  rsrp   = c(-85, -97, -104, -76),
+  users  = c(320, 145, 410, 90)
+)
+
+sites$coverage <- ifelse(sites$rsrp >= -90, "Good", "Weak")
+sites
+```
+
+## Summarising many conditions: `any()` and `all()`
+
+Sometimes you have many `TRUE`/`FALSE` values but want **one** decision. `any()` is `TRUE` if at least one value is `TRUE`; `all()` is `TRUE` only if every value is.
+
+```{r}
+any(readings < -100)   # is at least one site very weak?
+all(readings > -110)   # are all sites above -110 dBm?
+```
+
+These are exactly what you need inside an `if`:
+
+```{r}
+if (any(readings < -100)) {
+  "At least one site needs attention"
+}
+```
+
+## Decisions inside functions
+
+Combining `if` with functions lets you build small tools that react to their input. This one compares spending with a budget and says which way it went:
+
+```{r}
+check_budget <- function(spent, budget) {
+  difference <- budget - spent
+  if (difference >= 0) {
+    paste0("Within budget, with R", difference, " to spare.")
+  } else {
+    paste0("Over budget by R", abs(difference), ".")
+  }
+}
+
+check_budget(spent = 8200, budget = 10000)
+check_budget(spent = 11350, budget = 10000)
+```
+
+`abs()` returns the absolute value, so the message never shows a negative amount.
+
+A `TRUE`/`FALSE` argument is a neat way to switch behaviour on and off:
+
+```{r}
+welcome <- function(name, excited = FALSE) {
+  message_text <- paste("Welcome,", name)
+  if (excited) {
+    message_text <- paste0(toupper(message_text), "!!!")
+  }
+  message_text
+}
+
+welcome("Neo")
+welcome("Neo", excited = TRUE)
+```
+
+Notice there's no `else` here: if `excited` is `FALSE`, the message just passes through unchanged.
+
+## More than two paths: `else if`
+
+Chain conditions with `else if`. R checks them **in order** and runs the first block whose condition is `TRUE`, so put the most specific tests first.
+
+```{r}
+classify_signal <- function(rsrp) {
+  if (rsrp >= -80) {
+    "Excellent"
+  } else if (rsrp >= -90) {
+    "Good"
+  } else if (rsrp >= -100) {
+    "Fair"
+  } else {
+    "Poor"
+  }
+}
+
+classify_signal(-76)
+classify_signal(-95)
+classify_signal(-112)
+```
+
+::: {.callout-note}
+These thresholds are a common teaching rule of thumb for LTE signal strength, not a standard. Real networks set their own.
+:::
+
+A chain like this also lets one function offer several calculations. The `stat` argument picks which one to run:
+
+```{r}
+summarise_values <- function(x, stat = "mean") {
+  if (stat == "mean") {
+    mean(x)
+  } else if (stat == "median") {
+    median(x)
+  } else if (stat == "range") {
+    max(x) - min(x)
+  } else {
+    stop("stat must be 'mean', 'median' or 'range'.")
+  }
+}
+
+users <- c(320, 145, 410, 90)
+summarise_values(users)
+summarise_values(users, stat = "range")
+```
+
+## Checking inputs with `stop()`
+
+The last branch above uses `stop()`, which halts the function with your own error message. Checking inputs at the top of a function catches mistakes early and explains them in plain words, instead of letting R fail later with a confusing message.
+
+```{r}
+#| error: true
+summarise_values(users, stat = "average")
+```
+
+Functions such as `is.numeric()`, `is.character()` and `is.logical()` are handy for these checks:
+
+```{r}
+#| error: true
+mb_to_gb <- function(megabytes) {
+  if (!is.numeric(megabytes)) {
+    stop("megabytes must be a number, not ", class(megabytes), ".")
+  }
+  megabytes / 1024
+}
+
+mb_to_gb(2048)
+mb_to_gb("2048")
+```
+
+If something is suspicious but not fatal, use `warning()` instead. The function carries on, and the user sees a note.
+
+## Exercises
+
+::: {.callout-note}
+## Exercise 2.1
+
+Use `ifelse()` to add a column `load` to the `sites` data frame that says `"Busy"` when `users` is above 300 and `"Normal"` otherwise.
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 2.1
+
+```{r}
+sites$load <- ifelse(sites$users > 300, "Busy", "Normal")
+sites
+```
+:::
+
+::: {.callout-note}
+## Exercise 2.2
+
+Write `grade(score)` that returns `"Distinction"` for 70 and above, `"Merit"` for 60 to 69, `"Pass"` for 50 to 59 and `"Fail"` below 50. Make it stop with a clear message if `score` isn't a number between 0 and 100.
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 2.2
+
+```{r}
+#| error: true
+grade <- function(score) {
+  if (!is.numeric(score) || score < 0 || score > 100) {
+    stop("score must be a number between 0 and 100.")
+  }
+  if (score >= 70) {
+    "Distinction"
+  } else if (score >= 60) {
+    "Merit"
+  } else if (score >= 50) {
+    "Pass"
+  } else {
+    "Fail"
+  }
+}
+
+grade(74)
+grade(55)
+grade(120)
+```
+
+`||` means "or", and it stops checking as soon as one condition is `TRUE`. That's why `!is.numeric(score)` comes first: R never tries to compare text with 0.
+:::
+
+::: {.callout-note}
+## Exercise 2.3
+
+Why does `grade(c(74, 55))` fail? Use `sapply()` to grade both scores, or write the logic with nested `ifelse()` calls.
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 2.3
+
+`grade()` uses `if`, which needs a single value, and the check `score < 0` now returns two values. Apply the function to each score in turn:
+
+```{r}
+sapply(c(74, 55, 43), grade)
+```
+
+You'll write this kind of repetition yourself with a loop in the next module.
+:::
+
+## Summary
+
+- `if`/`else` takes one path based on a single `TRUE` or `FALSE`.
+- `ifelse()` returns an answer for every element of a vector.
+- `any()` and `all()` turn many conditions into one.
+- `else if` chains handle several cases, checked in order.
+- `stop()` ends a function with a helpful message; `warning()` just flags a concern.
+
+[← Module 1](01-functions.qmd) · [Module 3: Repeating work with loops →](03-loops.qmd)

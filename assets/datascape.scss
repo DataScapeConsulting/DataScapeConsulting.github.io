@@ -1,0 +1,121 @@
+/*-- scss:defaults --*/
+// DataScape brand colours, taken exactly from the logo files:
+//   brand navy      #010C80  (logo background, every logo SVG and social image)
+//   brand off-white #F8FAFC  (logo ring and lettering)
+// Everything else on the site is a neutral grey or a tint mixed from these two.
+
+$ds-navy:     #010C80;
+$ds-offwhite: #F8FAFC;
+
+$primary:            #010C80;
+$secondary:          #5B6075;
+$body-bg:            #FFFFFF;
+$body-color:         #1E2133;
+$link-color:         #010C80;
+$link-hover-color:   #010C80;
+$headings-color:     #010C80;
+
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family:   "Quicksand", "Inter", sans-serif;
+$font-family-monospace:  "Fira Code", ui-monospace, monospace;
+$headings-font-weight:   600;
+$font-size-root:         17px;
+$line-height-base:       1.7;
+$border-radius:          .6rem;
+
+$navbar-bg:  #010C80;
+$navbar-fg:  #F8FAFC;
+$navbar-hl:  #F8FAFC;
+$footer-bg:  #010C80;
+$footer-fg:  #F8FAFC;
+$code-color: #010C80;
+$code-bg:    #EEF0F8;
+$callout-color-note: #010C80;
+$callout-color-tip:  #010C80;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Noto+Serif:ital@0;1&family=Fira+Code&display=swap');
+
+$ds-tint:  mix($ds-navy, $ds-offwhite, 6%);   // light band background
+$ds-line:  mix($ds-navy, #FFFFFF, 14%);       // card borders
+
+.navbar { border-bottom: 1px solid rgba(248,250,252,.25); }
+.navbar .nav-link { opacity: .85; }
+.navbar .nav-link:hover, .navbar .nav-link.active { opacity: 1; text-decoration: underline; text-underline-offset: .35em; }
+.navbar-brand img { max-height: 34px; margin-right: .35rem; }
+.navbar-title { font-family: "Quicksand", sans-serif; font-weight: 600; letter-spacing: .02em; }
+.nav-footer a { color: $ds-offwhite; text-decoration: underline; }
+
+h1, h2, h3 { letter-spacing: -.01em; }
+a { text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+// ---- Full-width bands -------------------------------------------------
+.ds-band { padding: 4.5rem 1.5rem; }
+.ds-band > .ds-inner { max-width: 1100px; margin: 0 auto; }
+.ds-band-navy { background: $ds-navy; color: $ds-offwhite; }
+.ds-band-navy h1, .ds-band-navy h2, .ds-band-navy h3, .ds-band-navy strong { color: $ds-offwhite; }
+.ds-band-navy a:not([class*="btn"]) { color: $ds-offwhite; text-decoration: underline; }
+.ds-band-mist, .ds-band-sky { background: $ds-tint; }
+
+// ---- Hero -------------------------------------------------------------
+.ds-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; }
+.ds-hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; margin: .4rem 0 1rem; }
+.ds-hero .ds-lede { font-size: 1.18rem; max-width: 36rem; }
+.ds-hero img { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+@media (max-width: 860px) { .ds-hero { grid-template-columns: 1fr; } .ds-hero img { max-width: 220px; } }
+
+.ds-eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 600; color: $ds-navy; opacity: .75; }
+.ds-band-navy .ds-eyebrow { color: $ds-offwhite; }
+.ds-tagline { font-family: "Noto Serif", Georgia, serif; font-style: italic; }
+
+// ---- Buttons ----------------------------------------------------------
+.ds-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.ds-actions p { margin: 0; display: contents; }
+.btn-ds { background: $ds-offwhite; color: $ds-navy !important; font-weight: 600; border-radius: 999px; padding: .65rem 1.4rem; text-decoration: none !important; border: 2px solid $ds-offwhite; }
+.btn-ds:hover { background: transparent; color: $ds-offwhite !important; }
+.btn-ds-outline { background: transparent; color: $ds-offwhite !important; font-weight: 600; border-radius: 999px; padding: .65rem 1.4rem; text-decoration: none !important; border: 2px solid $ds-offwhite; }
+.btn-ds-outline:hover { background: $ds-offwhite; color: $ds-navy !important; }
+.btn-ds-navy { background: $ds-navy; color: $ds-offwhite !important; font-weight: 600; border-radius: 999px; padding: .6rem 1.3rem; text-decoration: none !important; border: 2px solid $ds-navy; }
+.btn-ds-navy:hover { background: transparent; color: $ds-navy !important; }
+
+// ---- Strip of capabilities -------------------------------------------
+.ds-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
+.ds-facts .ds-fact-big { display: block; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.45rem; color: $ds-navy; line-height: 1.25; }
+.ds-facts .ds-fact-small { display: block; font-size: .9rem; color: $secondary; }
+@media (max-width: 760px) { .ds-facts { grid-template-columns: repeat(2, 1fr); } }
+
+// ---- Cards ------------------------------------------------------------
+.ds-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; margin: 1.6rem 0; }
+.ds-card { background: #FFFFFF; border: 1px solid $ds-line; border-radius: $border-radius; padding: 1.5rem 1.4rem 1.2rem; box-shadow: 0 6px 22px rgba(1,12,128,.06); transition: transform .15s ease, box-shadow .15s ease; }
+.ds-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(1,12,128,.12); }
+.ds-card h3 { margin-top: .2rem; font-size: 1.25rem; }
+.ds-card p:last-child { margin-bottom: 0; }
+.ds-card .ds-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: $ds-navy; color: $ds-offwhite; font-size: 1.25rem; }
+.ds-card ul { padding-left: 1.1rem; margin-bottom: .6rem; }
+
+// ---- Process steps ----------------------------------------------------
+.ds-steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
+.ds-step { padding: 1.2rem; background: #FFFFFF; border-radius: $border-radius; border: 1px solid $ds-line; }
+.ds-step::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: $ds-navy; color: $ds-offwhite; font-weight: 700; margin-bottom: .5rem; }
+.ds-step h4 { font-size: 1.05rem; margin: .2rem 0 .3rem; }
+.ds-step p { font-size: .95rem; margin: 0; color: $secondary; }
+
+// ---- Page banner (inner pages) ---------------------------------------
+.ds-page-banner { padding: 3.2rem 1.5rem 2.6rem; }
+.ds-page-banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: .3rem 0 .6rem; }
+.ds-page-banner p { max-width: 46rem; font-size: 1.1rem; }
+
+// ---- CTA panel --------------------------------------------------------
+.ds-cta { background: $ds-navy; color: $ds-offwhite; border-radius: 1rem; padding: 2.4rem 2rem; text-align: center; margin: 2.5rem 0 1rem; }
+.ds-cta h2 { color: $ds-offwhite; margin-top: 0; border: 0; }
+.ds-cta a:not([class*="btn"]) { color: $ds-offwhite; text-decoration: underline; }
+
+// ---- Listings ---------------------------------------------------------
+.quarto-listing .listing-title a, .quarto-grid-item .card-title { color: $ds-navy; }
+.quarto-grid-item { border-radius: $border-radius; border: 1px solid $ds-line; }
+.listing-categories .listing-category, .quarto-category { border-color: $ds-navy; color: $ds-navy; }
+
+// ---- Training ---------------------------------------------------------
+.callout.callout-style-default { border-left-width: 5px; }
+.ds-module-meta { color: $secondary; font-size: .95rem; }

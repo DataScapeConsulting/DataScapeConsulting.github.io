@@ -1,0 +1,85 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!TODO.md"
+    - "!README.md"
+  resources:
+    - assets/img/og-card.png
+
+website:
+  title: "DataScape"
+  description: "GeoAI, decision intelligence and applied AI consulting for African markets, with practical R training, tutorials and a blog."
+  site-url: "https://datascapeconsulting.github.io"
+  favicon: assets/img/favicon.png
+  image: assets/img/og-card.png
+  open-graph:
+    image: assets/img/og-card.png
+  twitter-card:
+    image: assets/img/og-card.png
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+
+  navbar:
+    logo: assets/img/mark-white.png
+    logo-alt: "DataScape logo"
+    title: "DataScape"
+    left:
+      - text: "Consulting"
+        href: consulting.qmd
+      - text: "Training"
+        href: training/index.qmd
+      - text: "Tutorials"
+        href: tutorials/index.qmd
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "About"
+        href: about.qmd
+    right:
+      - text: "Contact"
+        href: contact.qmd
+      - icon: rss
+        href: blog/index.xml
+        aria-label: "Blog RSS feed"
+
+  sidebar:
+    - id: r-intermediate
+      title: "Intermediate R"
+      style: docked
+      contents:
+        - training/r-intermediate/index.qmd
+        - training/r-intermediate/01-functions.qmd
+        - training/r-intermediate/02-decisions.qmd
+        - training/r-intermediate/03-loops.qmd
+        - training/r-intermediate/04-lists-and-capstone.qmd
+
+  page-footer:
+    left: |
+      © 2026 DataScape
+    center: |
+      [Consulting](/consulting.qmd) · [Training](/training/index.qmd) · [Blog](/blog/index.qmd) · [Contact](/contact.qmd)
+    right: |
+      Built with [Quarto](https://quarto.org/) · Training material [CC BY-SA 4.0](/training/r-intermediate/index.qmd#licence)
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/datascape.scss]
+    toc: true
+    toc-location: right
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-copy: true
+    code-link: true
+    highlight-style: github
+    fig-align: center
+    fig-dpi: 150
+
+execute:
+  freeze: auto
+  warning: false
+  message: false

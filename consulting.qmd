@@ -1,0 +1,105 @@
+---
+title: "Consulting"
+description: "AI consulting for network operations, GeoAI and spatial intelligence, decision intelligence and data visualisation."
+page-layout: full
+toc: false
+title-block-style: none
+---
+
+::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
+:::: {.ds-inner}
+[What we offer]{.ds-eyebrow}
+
+# Consulting
+
+DataScape works where engineering knowledge and data science meet. Each engagement is built around a decision you need to make, and ends with work your own team can understand, rerun and extend.
+
+[AI for network operations](#telecom) · [GeoAI](#geoai) · [Decision intelligence](#decision) · [Training and mentoring](#mentoring) · [How engagements work](#engagements)
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {.ds-inner}
+
+## AI for network operations {#telecom}
+
+Mobile networks produce more data than most teams can use. We help operators and vendors turn counters, drive tests and packet captures into **models and analyses that hold up when engineers check them**, starting from how the network actually behaves.
+
+::: {.ds-cards}
+::: {.ds-card}
+### KPI analytics and benchmarking
+Cleaning, joining and modelling network KPIs, with statistical checks so that comparisons between areas, vendors or operators are fair.
+:::
+::: {.ds-card}
+### Machine learning use cases
+Scoping and prototyping classification, anomaly detection, multi-armed bandits and offline reinforcement learning for optimisation problems.
+:::
+::: {.ds-card}
+### Energy efficiency
+Data-driven studies of where and when network capacity can be reduced to save energy without hurting customers.
+:::
+::: {.ds-card}
+### Test and capture analysis in R
+Reproducible pipelines for drive-test and packet-capture analysis, written as R packages and Quarto reports rather than one-off spreadsheets.
+:::
+:::
+
+## GeoAI and spatial intelligence {#geoai}
+
+Satellite imagery and open building and mobility data make it possible to see things that registers and spreadsheets miss. DataScape builds **GeoAI pipelines that end in a worklist, not just a map**.
+
+::: {.ds-cards}
+::: {.ds-card}
+### Building and property discovery
+Building footprints from satellite imagery compared with property and billing records, to show councils where to look first.
+:::
+::: {.ds-card}
+### Site selection and network planning
+Combining open data such as building footprints and speed-test tiles to rank candidate areas for network investment.
+:::
+::: {.ds-card}
+### Remote sensing analytics
+Vegetation and moisture indices from Sentinel-2, change detection and other earth observation work in R and Python.
+:::
+:::
+
+## Decision intelligence and data visualisation {#decision}
+
+Good analysis fails if the decision-maker can't read it in a minute. We design **executive charts, dashboards and Quarto reports** that make one point clearly, with the code behind them kept tidy and versioned.
+
+## Training and mentoring {#mentoring}
+
+Hands-on R training for analysts and engineers, from writing your first functions to building packages and reports. One-to-one mentoring is also available for people building data science skills alongside a technical career. See [Training](training/index.qmd).
+
+## How engagements work {#engagements}
+
+::: {.ds-cards}
+::: {.ds-card}
+### Discovery call
+A free, short call to understand your question and whether DataScape is the right fit.
+:::
+::: {.ds-card}
+### Fixed-scope project
+A defined piece of work with a written scope, timeline and deliverables.
+:::
+::: {.ds-card}
+### Advisory
+Ongoing access for method reviews, second opinions and help scoping new work.
+:::
+::: {.ds-card}
+### Workshops
+Half-day to multi-day training for your team, built around your own data where possible.
+:::
+:::
+
+<!-- TODO: add rates or "rates on request", and any case studies you're free to share. -->
+
+::: {.ds-cta}
+## Let's talk about your data
+
+Tell us what you're trying to decide and what data you have. We'll reply with a few questions and a time for a short call.
+
+[Get in touch](contact.qmd){.btn-ds}
+:::
+::::
+:::::

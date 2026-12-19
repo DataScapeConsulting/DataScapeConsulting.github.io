@@ -1,0 +1,69 @@
+---
+title: "R training"
+description: "Free courses and team workshops that help analysts and engineers write clean, reusable R code."
+toc: false
+title-block-style: none
+page-layout: full
+---
+
+::::: {.column-screen .ds-band-navy .ds-page-banner}
+:::: {style="max-width:1100px;margin:0 auto;"}
+[Learn with DataScape]{.ds-eyebrow}
+
+# R training
+
+Practical R for analysts and engineers who already know the basics and want to stop repeating themselves. Every module mixes short explanations with code you can run straight away and exercises with worked solutions.
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {style="max-width:1100px;margin:0 auto;"}
+## Free course
+
+::: {.ds-card style="max-width:760px;"}
+### Intermediate R: functions, decisions and loops
+
+Four modules that take you from running code line by line to writing your own tools.
+
+1. [Writing your own functions](r-intermediate/01-functions.qmd)
+2. [Making decisions with `if`, `else` and `ifelse()`](r-intermediate/02-decisions.qmd)
+3. [Repeating work with loops](r-intermediate/03-loops.qmd)
+4. [Lists, and putting it all together](r-intermediate/04-lists-and-capstone.qmd)
+
+[Start the course](r-intermediate/index.qmd){.btn-ds-navy}
+:::
+
+## Workshops for teams
+
+Training can be tailored to your team, ideally using your own data. Topics we can cover include:
+
+::: {.ds-cards}
+::: {.ds-card}
+### Programming in R
+Functions, control flow, iteration and packaging your code so the whole team can reuse it.
+:::
+::: {.ds-card .teal}
+### Data wrangling and visualisation
+The tidyverse for cleaning and reshaping data, and ggplot2 for charts that make one point clearly.
+:::
+::: {.ds-card}
+### Reproducible reporting
+Quarto documents, reports, slides and websites, kept under version control.
+:::
+::: {.ds-card .teal}
+### Spatial and telecom data in R
+Maps and spatial joins, plus working with network KPIs, drive tests and packet captures.
+:::
+:::
+
+<!-- TODO: add formats, dates, prices or a booking link if you want them public. -->
+
+::: {.ds-cta}
+## Training for your team?
+
+Tell us the group size, their level of R and what you'd like them to be able to do afterwards.
+
+[Ask about a workshop](../contact.qmd){.btn-ds}
+:::
+::::
+:::::

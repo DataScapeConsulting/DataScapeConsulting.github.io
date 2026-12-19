@@ -1,0 +1,41 @@
+---
+title: "Intermediate R: functions, decisions and loops"
+subtitle: "A free DataScape course"
+description: "Four modules that take you from running R code line by line to writing your own reusable tools."
+toc: true
+---
+
+You can already load data, create vectors and run a few functions in R. This course is about the next step: **writing code that does the repetitive work for you**. By the end you'll be able to package a calculation into your own function, make it behave differently depending on its input, repeat it over many cases, and collect the results in a list.
+
+## Who it's for
+
+Analysts, engineers and students who have done an introduction to R and want to write cleaner, shorter scripts. You don't need any packages beyond base R.
+
+## The modules
+
+| Module | You'll learn to |
+|:--|:--|
+| [1. Writing your own functions](01-functions.qmd) | Create functions with arguments and defaults, return values, and keep functions in their own script |
+| [2. Making decisions](02-decisions.qmd) | Use `if`, `else if`, `else` and `ifelse()`, combine conditions with `any()` and `all()`, and check inputs with `stop()` |
+| [3. Repeating work with loops](03-loops.qmd) | Write `for` loops, store results, skip cases with `next`, and write several files in one go |
+| [4. Lists, and putting it all together](04-lists-and-capstone.qmd) | Build and index lists, loop over them, and combine everything in a small capstone project |
+
+Each module takes about 45 to 60 minutes. Exercises have hidden solutions: try them first, then click to compare.
+
+## How to follow along
+
+1. Open RStudio or Positron and start a new project for the course.
+2. Create a script for each module and type the code rather than pasting it. You'll remember more.
+3. Run each chunk and check you get the same output as the page.
+
+All the data in this course is small and made up for teaching, so the numbers aren't real measurements.
+
+## Credit and licence {#licence}
+
+This course is an English adaptation of the topics in Bastián Olea Herrera's Spanish tutorial [*Herramientas básicas para programar con R: funciones, if else y loops*](https://bastianolea.rbind.io/blog/r_introduccion/r_intermedio/), which is shared under a [Creative Commons Attribution-ShareAlike 4.0 licence](https://bastianolea.rbind.io/license/). Thank you, Bastián, for a clear and generous introduction.
+
+**What changed:** the text is written in English in our own words, split into four modules, and every example, exercise and solution is new.
+
+The course material is shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You're free to share and adapt it, including commercially, as long as you credit DataScape and the original author and share your version under the same licence.
+
+[Start with module 1 →](01-functions.qmd){.btn-ds-navy}
