@@ -75,7 +75,7 @@ Hands-on R training for analysts and engineers, from writing your first function
 
 ::: {.ds-cards}
 ::: {.ds-card}
-### Discovery call
+### [Discovery call](contact.qmd)
 A free, short call to understand your question and whether DataScape is the right fit.
 :::
 ::: {.ds-card}
@@ -87,7 +87,7 @@ A defined piece of work with a written scope, timeline and deliverables.
 Ongoing access for method reviews, second opinions and help scoping new work.
 :::
 ::: {.ds-card}
-### Workshops
+### [Workshops](training/index.qmd)
 Half-day to multi-day training for your team, built around your own data where possible.
 :::
 :::
