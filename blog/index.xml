@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>DataScape</title>
+<link>https://datascapeconsulting.github.io/blog/</link>
+<atom:link href="https://datascapeconsulting.github.io/blog/index.xml" rel="self" type="application/rss+xml"/>
+<description>Notes on AI for network operations, GeoAI, data visualisation and R.</description>
+<image>
+<url>https://datascapeconsulting.github.io/assets/img/og-card.png</url>
+<title>DataScape</title>
+<link>https://datascapeconsulting.github.io/blog/</link>
+<height>76</height>
+<width>144</width>
+</image>
+<generator>quarto-1.8.25</generator>
+<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Five questions to ask before starting an AI project</title>
+  <dc:creator>DataScape </dc:creator>
+  <link>https://datascapeconsulting.github.io/blog/five-questions-before-ai/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>A lot of AI projects stall long before anyone trains a model. The data turns out to be thinner than expected, nobody agrees what “better” means, or the result arrives in a form nobody can act on. Five questions, asked at the start, catch most of these problems early.</p>
+<section id="what-decision-will-this-change" class="level2">
+<h2 class="anchored" data-anchor-id="what-decision-will-this-change">1. What decision will this change?</h2>
+<p>Start with the decision, not the data. “Which sites should we upgrade first?” or “Which properties should the field team visit this month?” is a far better brief than “Let’s use AI on our network data”. If you can’t name the decision and who makes it, pause until you can.</p>
+</section>
+<section id="what-happens-today-and-how-good-is-it" class="level2">
+<h2 class="anchored" data-anchor-id="what-happens-today-and-how-good-is-it">2. What happens today, and how good is it?</h2>
+<p>Every new method competes with the current way of working, even if that’s a spreadsheet and experience. Write down how the decision is made now and how well it works. That gives you a baseline, and a baseline is what turns “the model is 87% accurate” into “the model would have saved us three wasted site visits a week”.</p>
+</section>
+<section id="do-you-have-the-data-for-the-question-not-just-data" class="level2">
+<h2 class="anchored" data-anchor-id="do-you-have-the-data-for-the-question-not-just-data">3. Do you have the data for the question, not just data?</h2>
+<p>Having lots of data isn’t the same as having the right data. Check that:</p>
+<ul>
+<li>the outcome you care about is actually recorded,</li>
+<li>the history covers the conditions you’ll face (seasons, upgrades, new areas),</li>
+<li>you can join the sources you need, for example a property register to building footprints or KPIs to site locations.</li>
+</ul>
+<p>A day spent on this check can save weeks later.</p>
+</section>
+<section id="how-will-you-know-it-worked" class="level2">
+<h2 class="anchored" data-anchor-id="how-will-you-know-it-worked">4. How will you know it worked?</h2>
+<p>Agree on a measure of success before you see any results, and agree on how you’ll test it: a hold-out period, a pilot area, or a side-by-side comparison with the current method. Deciding afterwards makes it too easy to find a number that looks good.</p>
+</section>
+<section id="who-will-own-it-afterwards" class="level2">
+<h2 class="anchored" data-anchor-id="who-will-own-it-afterwards">5. Who will own it afterwards?</h2>
+<p>A model nobody maintains slowly goes stale. Decide early who will rerun the analysis, who checks the inputs, and what documentation and training they need. Building for handover from the start is much cheaper than adding it at the end.</p>
+</section>
+<section id="a-simple-test" class="level2">
+<h2 class="anchored" data-anchor-id="a-simple-test">A simple test</h2>
+<p>If you can answer all five in a page, you’re ready to start. If not, those gaps are the first piece of work, and usually the most valuable one.</p>
+<p>Thinking about an AI or GeoAI project and want a second opinion on the scope? <a href="../../contact.html">Get in touch</a>.</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+  <category>AI</category>
+  <category>decision intelligence</category>
+  <category>project scoping</category>
+  <guid>https://datascapeconsulting.github.io/blog/five-questions-before-ai/</guid>
+  <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://datascapeconsulting.github.io/assets/img/og-card.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+</channel>
+</rss>

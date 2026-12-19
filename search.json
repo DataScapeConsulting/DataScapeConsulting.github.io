@@ -1,0 +1,630 @@
+[
+  {
+    "objectID": "tutorials/index.html",
+    "href": "tutorials/index.html",
+    "title": "Tutorials",
+    "section": "",
+    "text": "Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nSummarising cell-site KPIs with dplyr and ggplot2\n\n\n\nR\n\ndplyr\n\nggplot2\n\ntelecom\n\ntutorial\n\n\n\nGroup, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point.\n\n\n\n\n\nDec 19, 2026\n\n4 min\n\n\n\n\nNo matching items\n Back to top"
+  },
+  {
+    "objectID": "training/r-intermediate/index.html",
+    "href": "training/r-intermediate/index.html",
+    "title": "Intermediate R: functions, decisions and loops",
+    "section": "",
+    "text": "You can already load data, create vectors and run a few functions in R. This course is about the next step: writing code that does the repetitive work for you. By the end you’ll be able to package a calculation into your own function, make it behave differently depending on its input, repeat it over many cases, and collect the results in a list.",
+    "crumbs": [
+      "Intermediate R: functions, decisions and loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/index.html#who-its-for",
+    "href": "training/r-intermediate/index.html#who-its-for",
+    "title": "Intermediate R: functions, decisions and loops",
+    "section": "Who it’s for",
+    "text": "Who it’s for\nAnalysts, engineers and students who have done an introduction to R and want to write cleaner, shorter scripts. You don’t need any packages beyond base R.",
+    "crumbs": [
+      "Intermediate R: functions, decisions and loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/index.html#the-modules",
+    "href": "training/r-intermediate/index.html#the-modules",
+    "title": "Intermediate R: functions, decisions and loops",
+    "section": "The modules",
+    "text": "The modules\n\n\n\nModule\nYou’ll learn to\n\n\n\n\n1. Writing your own functions\nCreate functions with arguments and defaults, return values, and keep functions in their own script\n\n\n2. Making decisions\nUse if, else if, else and ifelse(), combine conditions with any() and all(), and check inputs with stop()\n\n\n3. Repeating work with loops\nWrite for loops, store results, skip cases with next, and write several files in one go\n\n\n4. Lists, and putting it all together\nBuild and index lists, loop over them, and combine everything in a small capstone project\n\n\n\nEach module takes about 45 to 60 minutes. Exercises have hidden solutions: try them first, then click to compare.",
+    "crumbs": [
+      "Intermediate R: functions, decisions and loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/index.html#how-to-follow-along",
+    "href": "training/r-intermediate/index.html#how-to-follow-along",
+    "title": "Intermediate R: functions, decisions and loops",
+    "section": "How to follow along",
+    "text": "How to follow along\n\nOpen RStudio or Positron and start a new project for the course.\nCreate a script for each module and type the code rather than pasting it. You’ll remember more.\nRun each chunk and check you get the same output as the page.\n\nAll the data in this course is small and made up for teaching, so the numbers aren’t real measurements.",
+    "crumbs": [
+      "Intermediate R: functions, decisions and loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/index.html#licence",
+    "href": "training/r-intermediate/index.html#licence",
+    "title": "Intermediate R: functions, decisions and loops",
+    "section": "Credit and licence",
+    "text": "Credit and licence\nThis course is an English adaptation of the topics in Bastián Olea Herrera’s Spanish tutorial Herramientas básicas para programar con R: funciones, if else y loops, which is shared under a Creative Commons Attribution-ShareAlike 4.0 licence. Thank you, Bastián, for a clear and generous introduction.\nWhat changed: the text is written in English in our own words, split into four modules, and every example, exercise and solution is new.\nThe course material is shared under the same licence, CC BY-SA 4.0. You’re free to share and adapt it, including commercially, as long as you credit DataScape and the original author and share your version under the same licence.\nStart with module 1 →",
+    "crumbs": [
+      "Intermediate R: functions, decisions and loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html",
+    "href": "training/r-intermediate/03-loops.html",
+    "title": "3. Repeating work with loops",
+    "section": "",
+    "text": "Module 3 of 4 · About 50 minutes · Course home · ← Module 2",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#why-loops",
+    "href": "training/r-intermediate/03-loops.html#why-loops",
+    "title": "3. Repeating work with loops",
+    "section": "Why loops?",
+    "text": "Why loops?\nMany R functions are vectorised, so you rarely need a loop for arithmetic. Loops earn their place when each step does something bigger: reading a file, drawing a chart, sending a report, or calling a function that only takes one value at a time.",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#how-a-for-loop-works",
+    "href": "training/r-intermediate/03-loops.html#how-a-for-loop-works",
+    "title": "3. Repeating work with loops",
+    "section": "How a for loop works",
+    "text": "How a for loop works\nA for loop takes each element of a vector in turn, gives it a temporary name, and runs the body once per element.\n\ncities &lt;- c(\"Nairobi\", \"Accra\", \"Lagos\")\n\nfor (city in cities) {\n  print(paste(\"Processing\", city))\n}\n\n[1] \"Processing Nairobi\"\n[1] \"Processing Accra\"\n[1] \"Processing Lagos\"\n\n\nRead it as: for each city in cities, do this. The name city is your choice; pick one that describes a single element.\n\nprint() or message()?\nInside a loop, values aren’t shown automatically, so you need to ask. print() shows an R object. message() sends a short status note, which is ideal for progress updates and can be silenced with suppressMessages().\n\nfor (city in cities) {\n  message(\"Starting \", city, \"...\")\n}\n\nStarting Nairobi...\n\n\nStarting Accra...\n\n\nStarting Lagos...",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#looping-over-positions",
+    "href": "training/r-intermediate/03-loops.html#looping-over-positions",
+    "title": "3. Repeating work with loops",
+    "section": "Looping over positions",
+    "text": "Looping over positions\nOften you need the position as well as the value, for example to read a matching element from another vector. seq_along() gives the positions 1, 2, 3 and so on.\n\nusers &lt;- c(320, 145, 410)\n\nfor (i in seq_along(cities)) {\n  cat(cities[i], \"has\", users[i], \"users\\n\")\n}\n\nNairobi has 320 users\nAccra has 145 users\nLagos has 410 users\n\n\nseq_along(x) is safer than 1:length(x): if x is empty, 1:length(x) gives 1 0 and the loop runs when it shouldn’t.",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#keeping-the-results",
+    "href": "training/r-intermediate/03-loops.html#keeping-the-results",
+    "title": "3. Repeating work with loops",
+    "section": "Keeping the results",
+    "text": "Keeping the results\nA loop doesn’t return anything by itself. To keep results, create an empty container first and fill one slot per step. Creating it at full length up front is faster than growing it.\n\nreadings &lt;- c(-85, -97, -104, -76, -91)\nlabels &lt;- character(length(readings))   # five empty strings\n\nfor (i in seq_along(readings)) {\n  if (readings[i] &gt;= -90) {\n    labels[i] &lt;- \"Good\"\n  } else {\n    labels[i] &lt;- \"Weak\"\n  }\n}\n\nlabels\n\n[1] \"Good\" \"Weak\" \"Weak\" \"Good\" \"Weak\"\n\n\n(You could do this particular job with ifelse(). The pattern matters once each step is more complex.)",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#skipping-and-stopping-next-and-break",
+    "href": "training/r-intermediate/03-loops.html#skipping-and-stopping-next-and-break",
+    "title": "3. Repeating work with loops",
+    "section": "Skipping and stopping: next and break\n",
+    "text": "Skipping and stopping: next and break\n\nnext jumps straight to the next element. break leaves the loop entirely.\n\ndaily_gb &lt;- c(1.2, NA, 3.4, 0.8, NA, 2.1)\n\ntotal &lt;- 0\nfor (value in daily_gb) {\n  if (is.na(value)) {\n    next            # ignore missing days\n  }\n  total &lt;- total + value\n}\ntotal\n\n[1] 7.5\n\n\n\nbalance &lt;- 50\nprices &lt;- c(12, 20, 15, 30, 8)\n\nfor (price in prices) {\n  if (price &gt; balance) {\n    message(\"Not enough left for an item costing \", price, \". Stopping.\")\n    break\n  }\n  balance &lt;- balance - price\n}\nbalance\n\n[1] 3",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#a-practical-loop-one-file-per-group",
+    "href": "training/r-intermediate/03-loops.html#a-practical-loop-one-file-per-group",
+    "title": "3. Repeating work with loops",
+    "section": "A practical loop: one file per group",
+    "text": "A practical loop: one file per group\nHere’s where loops shine. We have a small table of site measurements for three cities and want a separate CSV file for each city. We’ll write them to a temporary folder so this example doesn’t clutter your project.\n\nmeasurements &lt;- data.frame(\n  city    = rep(c(\"Nairobi\", \"Accra\", \"Lagos\"), each = 3),\n  site    = paste0(\"S\", 1:9),\n  rsrp    = c(-85, -97, -92, -78, -88, -101, -95, -83, -90),\n  users   = c(320, 145, 210, 510, 280, 95, 400, 360, 150)\n)\n\nout_dir &lt;- file.path(tempdir(), \"by_city\")\ndir.create(out_dir, showWarnings = FALSE)\n\nfor (this_city in unique(measurements$city)) {\n  one_city &lt;- measurements[measurements$city == this_city, ]\n  file_name &lt;- file.path(out_dir, paste0(tolower(this_city), \".csv\"))\n  write.csv(one_city, file_name, row.names = FALSE)\n  message(\"Wrote \", nrow(one_city), \" rows to \", basename(file_name))\n}\n\ndir(out_dir)\n\n[1] \"accra.csv\"   \"lagos.csv\"   \"nairobi.csv\"\n\n\ndir() (also called list.files()) lists the files in a folder, so you can check that the loop did what you expected.\nThe same pattern reads files back in: loop over dir(out_dir, full.names = TRUE), read each one, and store it.\n\nfiles &lt;- dir(out_dir, full.names = TRUE)\ntotal_users &lt;- numeric(length(files))\n\nfor (i in seq_along(files)) {\n  one_file &lt;- read.csv(files[i])\n  total_users[i] &lt;- sum(one_file$users)\n}\n\nnames(total_users) &lt;- basename(files)\ntotal_users\n\n  accra.csv   lagos.csv nairobi.csv \n        885         910         675 \n\n\n\n\n\n\n\n\nTipThe same idea, everywhere\n\n\n\nSwap write.csv() for ggsave() and you produce one chart per city. Swap it for a call that renders a Quarto report, and you produce one report per region. The loop stays the same.",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#exercises",
+    "href": "training/r-intermediate/03-loops.html#exercises",
+    "title": "3. Repeating work with loops",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 3.1\n\n\n\nWrite a loop over c(5, 12, 30, 55) that prints, for each file size in GB, how many minutes it takes to download at 50 Mbps. Reuse the idea from module 1 (1 GB = 1024 MB, 1 byte = 8 bits).\n\n\n\n\n\n\n\n\nNoteSolution 3.1\n\n\n\n\n\n\nsizes_gb &lt;- c(5, 12, 30, 55)\n\nfor (gb in sizes_gb) {\n  minutes &lt;- (gb * 1024 * 8) / 50 / 60\n  cat(gb, \"GB takes about\", round(minutes, 1), \"minutes\\n\")\n}\n\n5 GB takes about 13.7 minutes\n12 GB takes about 32.8 minutes\n30 GB takes about 81.9 minutes\n55 GB takes about 150.2 minutes\n\n\n\n\n\n\n\n\n\n\n\nNoteExercise 3.2\n\n\n\nUsing measurements, loop over the sites and build a character vector that says \"check\" for any site with RSRP below -95 and more than 100 users, and \"ok\" otherwise. Skip sites with missing values using next (try setting one rsrp to NA to test it).\n\n\n\n\n\n\n\n\nNoteSolution 3.2\n\n\n\n\n\n\ntest_data &lt;- measurements\ntest_data$rsrp[2] &lt;- NA\n\nstatus &lt;- rep(NA_character_, nrow(test_data))\n\nfor (i in seq_len(nrow(test_data))) {\n  if (is.na(test_data$rsrp[i])) {\n    next\n  }\n  if (test_data$rsrp[i] &lt; -95 && test_data$users[i] &gt; 100) {\n    status[i] &lt;- \"check\"\n  } else {\n    status[i] &lt;- \"ok\"\n  }\n}\n\ndata.frame(site = test_data$site, rsrp = test_data$rsrp, users = test_data$users, status)\n\n  site rsrp users status\n1   S1  -85   320     ok\n2   S2   NA   145   &lt;NA&gt;\n3   S3  -92   210     ok\n4   S4  -78   510     ok\n5   S5  -88   280     ok\n6   S6 -101    95     ok\n7   S7  -95   400     ok\n8   S8  -83   360     ok\n9   S9  -90   150     ok\n\n\nseq_len(nrow(x)) gives one position per row, and && means “and” for single values.",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/03-loops.html#summary",
+    "href": "training/r-intermediate/03-loops.html#summary",
+    "title": "3. Repeating work with loops",
+    "section": "Summary",
+    "text": "Summary\n\n\nfor (item in vector) { ... } runs the body once per element.\nUse seq_along() when you need positions, and create result containers before the loop.\n\nnext skips an element; break ends the loop.\nLoops are ideal for steps with side effects, such as writing files, charts or reports.\n\n← Module 2 · Module 4: Lists, and putting it all together →",
+    "crumbs": [
+      "3. Repeating work with loops"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html",
+    "href": "training/r-intermediate/01-functions.html",
+    "title": "1. Writing your own functions",
+    "section": "",
+    "text": "Module 1 of 4 · About 50 minutes · Course home",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html#why-write-functions",
+    "href": "training/r-intermediate/01-functions.html#why-write-functions",
+    "title": "1. Writing your own functions",
+    "section": "Why write functions?",
+    "text": "Why write functions?\nWhenever you catch yourself copying a block of code and changing one number, that block wants to be a function. A function gives the calculation a name, keeps the logic in one place, and lets you change it once instead of in ten places.\nYou’ve used plenty of functions already, such as mean(), round() and paste(). Writing your own uses the same idea.",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html#anatomy-of-a-function",
+    "href": "training/r-intermediate/01-functions.html#anatomy-of-a-function",
+    "title": "1. Writing your own functions",
+    "section": "Anatomy of a function",
+    "text": "Anatomy of a function\nYou create a function with function(), list its arguments inside the brackets, and write the body between curly braces. Assign the result to a name so you can call it later.\n\nmb_to_gb &lt;- function(megabytes) {\n  gigabytes &lt;- megabytes / 1024\n  return(gigabytes)\n}\n\nmb_to_gb(2048)\n\n[1] 2\n\nmb_to_gb(c(500, 1024, 7680))\n\n[1] 0.4882812 1.0000000 7.5000000\n\n\nA few things to notice:\n\n\nmegabytes only exists inside the function. When the function finishes, it disappears.\n\nreturn() says what the function hands back. If you leave it out, R returns the value of the last line, so this shorter version behaves the same:\n\n\nmb_to_gb &lt;- function(megabytes) {\n  megabytes / 1024\n}\n\n\nBecause the arithmetic is vectorised, the function works on a single number or a whole vector without any extra effort.\n\nFunctions don’t have to do arithmetic. This one builds a short message from text:\n\nwelcome &lt;- function(name) {\n  paste(\"Welcome to the course,\", name)\n}\n\nwelcome(\"Thandi\")\n\n[1] \"Welcome to the course, Thandi\"\n\n\nAnd you can use other functions inside your own. Here toupper() shouts the name and sample() picks a random sign-off:\n\nwelcome_loudly &lt;- function(name) {\n  sign_off &lt;- sample(c(\"Enjoy!\", \"Have fun!\", \"Let's go!\"), size = 1)\n  paste(\"WELCOME,\", toupper(name), \"-\", sign_off)\n}\n\nset.seed(42)\nwelcome_loudly(\"Amara\")\n\n[1] \"WELCOME, AMARA - Enjoy!\"",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html#more-than-one-argument",
+    "href": "training/r-intermediate/01-functions.html#more-than-one-argument",
+    "title": "1. Writing your own functions",
+    "section": "More than one argument",
+    "text": "More than one argument\nSeparate arguments with commas. Inside the body you use them like any other object.\n\ndownload_minutes &lt;- function(file_mb, speed_mbps) {\n  seconds &lt;- (file_mb * 8) / speed_mbps   # megabytes to megabits, then divide by speed\n  round(seconds / 60, digits = 1)\n}\n\ndownload_minutes(file_mb = 1500, speed_mbps = 25)\n\n[1] 8\n\n\nWhen you call a function you can give arguments by name (as above) or by position. Names are safer and easier to read, especially once a function has three or more arguments.\n\ndownload_minutes(1500, 25)        # same answer, by position\n\n[1] 8\n\ndownload_minutes(speed_mbps = 25, file_mb = 1500)   # names let you change the order\n\n[1] 8",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html#default-values",
+    "href": "training/r-intermediate/01-functions.html#default-values",
+    "title": "1. Writing your own functions",
+    "section": "Default values",
+    "text": "Default values\nGive an argument a default with = in the definition. Callers can then leave it out, or override it when they need to.\n\nyears_since &lt;- function(start_year, this_year = 2026) {\n  this_year - start_year\n}\n\nyears_since(2004)                   # uses the default\n\n[1] 22\n\nyears_since(2004, this_year = 2030) # overrides it\n\n[1] 26\n\n\nDefaults are perfect for values that are usually the same, like a standard price or a typical threshold. Here’s a small budget calculator with default prices in rand:\n\nmonthly_data_cost &lt;- function(gb_used, price_per_gb = 49, bundle_fee = 99) {\n  total &lt;- bundle_fee + gb_used * price_per_gb\n  paste0(\"R\", format(total, big.mark = \",\"))\n}\n\nmonthly_data_cost(12)\n\n[1] \"R687\"\n\nmonthly_data_cost(12, price_per_gb = 35)\n\n[1] \"R519\"\n\n\n\n\n\n\n\n\nTipA good function\n\n\n\nDoes one job, has a name that says what that job is (often a verb), and uses argument names a colleague could guess.",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html#where-to-keep-your-functions",
+    "href": "training/r-intermediate/01-functions.html#where-to-keep-your-functions",
+    "title": "1. Writing your own functions",
+    "section": "Where to keep your functions",
+    "text": "Where to keep your functions\nAs your collection grows, move functions out of your analysis script.\n\n\nA separate script. Save them in a file such as R/functions.R and load them at the top of your analysis with source(\"R/functions.R\"). Every function in that file is then available.\n\nA project. Keep the analysis, data and function scripts together in an RStudio or Positron project so relative paths like R/functions.R always work.\n\nA package. When you reuse functions across projects or share them with a team, a package adds documentation, tests and easy installation. That’s a bigger step, but it starts with exactly the functions you’re writing now.\n\n\n# at the top of analysis.R\nsource(\"R/functions.R\")\n\nmonthly_data_cost(20)",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html#exercises",
+    "href": "training/r-intermediate/01-functions.html#exercises",
+    "title": "1. Writing your own functions",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 1.1\n\n\n\nWrite a function pct_change(old, new) that returns the percentage change from old to new, rounded to one decimal place. Check that pct_change(80, 100) gives 25.\n\n\n\n\n\n\n\n\nNoteSolution 1.1\n\n\n\n\n\n\npct_change &lt;- function(old, new) {\n  round((new - old) / old * 100, 1)\n}\n\npct_change(80, 100)\n\n[1] 25\n\npct_change(c(80, 50), c(100, 40))\n\n[1]  25 -20\n\n\n\n\n\n\n\n\n\n\n\nNoteExercise 1.2\n\n\n\nWrite trip_cost(km, litres_per_100km = 8, price_per_litre = 23.5) that returns the fuel cost of a trip. Use it for a 300 km trip, then again for a car that uses 6.5 litres per 100 km.\n\n\n\n\n\n\n\n\nNoteSolution 1.2\n\n\n\n\n\n\ntrip_cost &lt;- function(km, litres_per_100km = 8, price_per_litre = 23.5) {\n  litres &lt;- km / 100 * litres_per_100km\n  round(litres * price_per_litre, 2)\n}\n\ntrip_cost(300)\n\n[1] 564\n\ntrip_cost(300, litres_per_100km = 6.5)\n\n[1] 458.25\n\n\n\n\n\n\n\n\n\n\n\nNoteExercise 1.3\n\n\n\nWrite rounded_mean(x, digits = 2) that returns the mean of a numeric vector rounded to digits places. What happens with rounded_mean(c(3, NA, 5))? Add an argument so the user can choose to drop missing values.\n\n\n\n\n\n\n\n\nNoteSolution 1.3\n\n\n\n\n\n\nrounded_mean &lt;- function(x, digits = 2, drop_missing = TRUE) {\n  round(mean(x, na.rm = drop_missing), digits)\n}\n\nrounded_mean(c(3.14159, 2.71828))\n\n[1] 2.93\n\nrounded_mean(c(3, NA, 5))\n\n[1] 4\n\nrounded_mean(c(3, NA, 5), drop_missing = FALSE)\n\n[1] NA\n\n\nPassing your own argument (drop_missing) through to another function’s argument (na.rm) is a pattern you’ll use often.",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/01-functions.html#summary",
+    "href": "training/r-intermediate/01-functions.html#summary",
+    "title": "1. Writing your own functions",
+    "section": "Summary",
+    "text": "Summary\n\n\nfunction(arguments) { body } creates a function; assign it to a name.\nThe last value in the body is returned, or use return() to be explicit.\nArguments can be given by name or position, and can have defaults.\nKeep functions in their own script and load them with source().\n\n← Course home · Module 2: Making decisions →",
+    "crumbs": [
+      "1. Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "index.html#three-ways-to-work-with-datascape",
+    "href": "index.html#three-ways-to-work-with-datascape",
+    "title": "DataScape",
+    "section": "Three ways to work with DataScape",
+    "text": "Three ways to work with DataScape\n\n\n\n\nAI consulting\nScoping, building and checking machine learning for network operations and business decisions, from KPI analytics to reinforcement learning.\nSee consulting services →\n\n\n\n\n\nGeoAI and spatial intelligence\nSatellite imagery, building footprints and open data turned into maps and worklists that people can act on, for councils and network planners.\nSee GeoAI services →\n\n\n\n\n\nR training and mentoring\nHands-on courses and team workshops that take analysts from copy-and-paste scripts to clean, reusable R code.\nBrowse the training →"
+  },
+  {
+    "objectID": "index.html#what-working-together-looks-like",
+    "href": "index.html#what-working-together-looks-like",
+    "title": "DataScape",
+    "section": "What working together looks like",
+    "text": "What working together looks like\nEvery project starts with your question, not with a tool. We’d rather spend an extra hour understanding your data and your decision than build something clever that nobody uses.\n\n\nSend an email\nTell us briefly about your organisation, your data and what you’d like to understand. A rough description is a fine place to start.\n\n\nDiscovery call\nA short call to learn about your context, your data and what a good outcome looks like for you.\n\n\nProposal and plan\nA written proposal with scope, timeline and cost. We start once we’re both happy with the plan.\n\n\nDelivery and handover\nReproducible code, clear documentation and a walk-through, so your team can carry the work on."
+  },
+  {
+    "objectID": "index.html#from-the-blog-and-tutorials",
+    "href": "index.html#from-the-blog-and-tutorials",
+    "title": "DataScape",
+    "section": "From the blog and tutorials",
+    "text": "From the blog and tutorials\n\n\n\n\n\n\n\n\n\n\nFive questions to ask before starting an AI project\n\n\n\nAI\n\ndecision intelligence\n\nproject scoping\n\n\n\nMost AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision.\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nSummarising cell-site KPIs with dplyr and ggplot2\n\n\n\nR\n\ndplyr\n\nggplot2\n\ntelecom\n\ntutorial\n\n\n\nGroup, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point.\n\n\n\nDec 19, 2026\n\n\n\n\n\n\nNo matching items\n\nAll tutorials · All blog posts"
+  },
+  {
+    "objectID": "index.html#have-a-project-in-mind",
+    "href": "index.html#have-a-project-in-mind",
+    "title": "DataScape",
+    "section": "Have a project in mind?",
+    "text": "Have a project in mind?\nWe’d love to hear what you’re trying to do with your data. The best way to reach us is by email, and we’ll usually reply with an invitation to a short call.\nGet in touch"
+  },
+  {
+    "objectID": "consulting.html#telecom",
+    "href": "consulting.html#telecom",
+    "title": "Consulting",
+    "section": "AI for network operations",
+    "text": "AI for network operations\nMobile networks produce more data than most teams can use. We help operators and vendors turn counters, drive tests and packet captures into models and analyses that hold up when engineers check them, starting from how the network actually behaves.\n\n\nKPI analytics and benchmarking\nCleaning, joining and modelling network KPIs, with statistical checks so that comparisons between areas, vendors or operators are fair.\n\n\nMachine learning use cases\nScoping and prototyping classification, anomaly detection, multi-armed bandits and offline reinforcement learning for optimisation problems.\n\n\nEnergy efficiency\nData-driven studies of where and when network capacity can be reduced to save energy without hurting customers.\n\n\nTest and capture analysis in R\nReproducible pipelines for drive-test and packet-capture analysis, written as R packages and Quarto reports rather than one-off spreadsheets."
+  },
+  {
+    "objectID": "consulting.html#geoai",
+    "href": "consulting.html#geoai",
+    "title": "Consulting",
+    "section": "GeoAI and spatial intelligence",
+    "text": "GeoAI and spatial intelligence\nSatellite imagery and open building and mobility data make it possible to see things that registers and spreadsheets miss. DataScape builds GeoAI pipelines that end in a worklist, not just a map.\n\n\nBuilding and property discovery\nBuilding footprints from satellite imagery compared with property and billing records, to show councils where to look first.\n\n\nSite selection and network planning\nCombining open data such as building footprints and speed-test tiles to rank candidate areas for network investment.\n\n\nRemote sensing analytics\nVegetation and moisture indices from Sentinel-2, change detection and other earth observation work in R and Python."
+  },
+  {
+    "objectID": "consulting.html#decision",
+    "href": "consulting.html#decision",
+    "title": "Consulting",
+    "section": "Decision intelligence and data visualisation",
+    "text": "Decision intelligence and data visualisation\nGood analysis fails if the decision-maker can’t read it in a minute. We design executive charts, dashboards and Quarto reports that make one point clearly, with the code behind them kept tidy and versioned."
+  },
+  {
+    "objectID": "consulting.html#mentoring",
+    "href": "consulting.html#mentoring",
+    "title": "Consulting",
+    "section": "Training and mentoring",
+    "text": "Training and mentoring\nHands-on R training for analysts and engineers, from writing your first functions to building packages and reports. One-to-one mentoring is also available for people building data science skills alongside a technical career. See Training."
+  },
+  {
+    "objectID": "consulting.html#engagements",
+    "href": "consulting.html#engagements",
+    "title": "Consulting",
+    "section": "How engagements work",
+    "text": "How engagements work\n\n\nDiscovery call\nA free, short call to understand your question and whether DataScape is the right fit.\n\n\nFixed-scope project\nA defined piece of work with a written scope, timeline and deliverables.\n\n\nAdvisory\nOngoing access for method reviews, second opinions and help scoping new work.\n\n\nWorkshops\nHalf-day to multi-day training for your team, built around your own data where possible."
+  },
+  {
+    "objectID": "consulting.html#lets-talk-about-your-data",
+    "href": "consulting.html#lets-talk-about-your-data",
+    "title": "Consulting",
+    "section": "Let’s talk about your data",
+    "text": "Let’s talk about your data\nTell us what you’re trying to decide and what data you have. We’ll reply with a few questions and a time for a short call.\nGet in touch"
+  },
+  {
+    "objectID": "blog/five-questions-before-ai/index.html",
+    "href": "blog/five-questions-before-ai/index.html",
+    "title": "Five questions to ask before starting an AI project",
+    "section": "",
+    "text": "A lot of AI projects stall long before anyone trains a model. The data turns out to be thinner than expected, nobody agrees what “better” means, or the result arrives in a form nobody can act on. Five questions, asked at the start, catch most of these problems early."
+  },
+  {
+    "objectID": "blog/five-questions-before-ai/index.html#what-decision-will-this-change",
+    "href": "blog/five-questions-before-ai/index.html#what-decision-will-this-change",
+    "title": "Five questions to ask before starting an AI project",
+    "section": "1. What decision will this change?",
+    "text": "1. What decision will this change?\nStart with the decision, not the data. “Which sites should we upgrade first?” or “Which properties should the field team visit this month?” is a far better brief than “Let’s use AI on our network data”. If you can’t name the decision and who makes it, pause until you can."
+  },
+  {
+    "objectID": "blog/five-questions-before-ai/index.html#what-happens-today-and-how-good-is-it",
+    "href": "blog/five-questions-before-ai/index.html#what-happens-today-and-how-good-is-it",
+    "title": "Five questions to ask before starting an AI project",
+    "section": "2. What happens today, and how good is it?",
+    "text": "2. What happens today, and how good is it?\nEvery new method competes with the current way of working, even if that’s a spreadsheet and experience. Write down how the decision is made now and how well it works. That gives you a baseline, and a baseline is what turns “the model is 87% accurate” into “the model would have saved us three wasted site visits a week”."
+  },
+  {
+    "objectID": "blog/five-questions-before-ai/index.html#do-you-have-the-data-for-the-question-not-just-data",
+    "href": "blog/five-questions-before-ai/index.html#do-you-have-the-data-for-the-question-not-just-data",
+    "title": "Five questions to ask before starting an AI project",
+    "section": "3. Do you have the data for the question, not just data?",
+    "text": "3. Do you have the data for the question, not just data?\nHaving lots of data isn’t the same as having the right data. Check that:\n\nthe outcome you care about is actually recorded,\nthe history covers the conditions you’ll face (seasons, upgrades, new areas),\nyou can join the sources you need, for example a property register to building footprints or KPIs to site locations.\n\nA day spent on this check can save weeks later."
+  },
+  {
+    "objectID": "blog/five-questions-before-ai/index.html#how-will-you-know-it-worked",
+    "href": "blog/five-questions-before-ai/index.html#how-will-you-know-it-worked",
+    "title": "Five questions to ask before starting an AI project",
+    "section": "4. How will you know it worked?",
+    "text": "4. How will you know it worked?\nAgree on a measure of success before you see any results, and agree on how you’ll test it: a hold-out period, a pilot area, or a side-by-side comparison with the current method. Deciding afterwards makes it too easy to find a number that looks good."
+  },
+  {
+    "objectID": "blog/five-questions-before-ai/index.html#who-will-own-it-afterwards",
+    "href": "blog/five-questions-before-ai/index.html#who-will-own-it-afterwards",
+    "title": "Five questions to ask before starting an AI project",
+    "section": "5. Who will own it afterwards?",
+    "text": "5. Who will own it afterwards?\nA model nobody maintains slowly goes stale. Decide early who will rerun the analysis, who checks the inputs, and what documentation and training they need. Building for handover from the start is much cheaper than adding it at the end."
+  },
+  {
+    "objectID": "blog/five-questions-before-ai/index.html#a-simple-test",
+    "href": "blog/five-questions-before-ai/index.html#a-simple-test",
+    "title": "Five questions to ask before starting an AI project",
+    "section": "A simple test",
+    "text": "A simple test\nIf you can answer all five in a page, you’re ready to start. If not, those gaps are the first piece of work, and usually the most valuable one.\nThinking about an AI or GeoAI project and want a second opinion on the scope? Get in touch."
+  },
+  {
+    "objectID": "about.html#unlock-the-power-of-data",
+    "href": "about.html#unlock-the-power-of-data",
+    "title": "About",
+    "section": "Unlock the power of data",
+    "text": "Unlock the power of data\nOrganisations across Africa sit on valuable data: network counters, satellite imagery, property and customer records. Too often it stays in spreadsheets and reports that nobody acts on.\nDataScape exists to close that gap. We combine telecoms engineering, data science and GeoAI to help organisations make better decisions, and we teach analysts the R skills to keep that work going themselves."
+  },
+  {
+    "objectID": "about.html#how-we-work",
+    "href": "about.html#how-we-work",
+    "title": "About",
+    "section": "How we work",
+    "text": "How we work\n\n\n\n\nDecision first\nWe start from the decision you need to make and work back to the data and methods, not the other way round.\n\n\n\n\n\nHonest about uncertainty\nEvery result comes with what it can and can’t tell you, so you know how far to trust it.\n\n\n\n\n\nBuilt to hand over\nReproducible code, clear documentation and training, so your team isn’t left with a black box."
+  },
+  {
+    "objectID": "about.html#what-we-do",
+    "href": "about.html#what-we-do",
+    "title": "About",
+    "section": "What we do",
+    "text": "What we do\n\nAI for network operations: KPI analytics, machine learning and energy-efficiency studies for operators and vendors. More →\nGeoAI and spatial intelligence: satellite imagery and open data turned into worklists for councils and planners. More →\nDecision intelligence: charts, dashboards and reports that make one point clearly. More →\nR training: free courses and tailored team workshops. More →"
+  },
+  {
+    "objectID": "about.html#interested-in-working-together",
+    "href": "about.html#interested-in-working-together",
+    "title": "About",
+    "section": "Interested in working together?",
+    "text": "Interested in working together?\nGet in touch"
+  },
+  {
+    "objectID": "blog/index.html",
+    "href": "blog/index.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Notes on research, methods and lessons from applying data science to telecoms and spatial problems.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nFive questions to ask before starting an AI project\n\n\n\nAI\n\ndecision intelligence\n\nproject scoping\n\n\n\nMost AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision.\n\n\n\n\n\nDec 19, 2026\n\n2 min\n\n\n\n\nNo matching items\n Back to top"
+  },
+  {
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact",
+    "section": "",
+    "text": "Let’s talk\n\nGet in touch\nThe best way to reach DataScape is by email. We’ll usually reply with a couple of questions and an invitation to a short discovery call.\n\nDataScapeConsulting@protonmail.com\n\n\n\n\n\n\n\n\nWhat to include\n\nWho you are and what your organisation does\nThe decision or question behind the request\nWhat data you have, roughly\nAny timing you’re working to\n\n\n\nTraining enquiries\nFor team workshops, tell us the group size, their current level of R and the topics you’d like covered. The free intermediate course is a good way to judge the style first.\n\n\nWhat happens next\nWe’ll reply with a few questions, then suggest a short call. After that you’ll get a written proposal with scope, timeline and cost.\n\n\n\n\n\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "training/index.html#free-course",
+    "href": "training/index.html#free-course",
+    "title": "R training",
+    "section": "Free course",
+    "text": "Free course\n\nIntermediate R: functions, decisions and loops\nFour modules that take you from running code line by line to writing your own tools.\n\nWriting your own functions\nMaking decisions with if, else and ifelse()\nRepeating work with loops\nLists, and putting it all together\n\nStart the course"
+  },
+  {
+    "objectID": "training/index.html#workshops-for-teams",
+    "href": "training/index.html#workshops-for-teams",
+    "title": "R training",
+    "section": "Workshops for teams",
+    "text": "Workshops for teams\nTraining can be tailored to your team, ideally using your own data. Topics we can cover include:\n\n\nProgramming in R\nFunctions, control flow, iteration and packaging your code so the whole team can reuse it.\n\n\nData wrangling and visualisation\nThe tidyverse for cleaning and reshaping data, and ggplot2 for charts that make one point clearly.\n\n\nReproducible reporting\nQuarto documents, reports, slides and websites, kept under version control.\n\n\nSpatial and telecom data in R\nMaps and spatial joins, plus working with network KPIs, drive tests and packet captures."
+  },
+  {
+    "objectID": "training/index.html#training-for-your-team",
+    "href": "training/index.html#training-for-your-team",
+    "title": "R training",
+    "section": "Training for your team?",
+    "text": "Training for your team?\nTell us the group size, their level of R and what you’d like them to be able to do afterwards.\nAsk about a workshop"
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html",
+    "href": "training/r-intermediate/02-decisions.html",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "",
+    "text": "Module 2 of 4 · About 50 minutes · Course home · ← Module 1",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#code-that-chooses",
+    "href": "training/r-intermediate/02-decisions.html#code-that-chooses",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "Code that chooses",
+    "text": "Code that chooses\nSo far our functions always do the same thing. Real problems need branches: if the budget is exceeded, raise a warning; otherwise, carry on. R gives you two tools for this, and the difference between them matters.\n\n\nif looks at one TRUE or FALSE and runs a block of code.\n\nifelse() looks at a whole vector of TRUE/FALSE values and returns a vector of answers.",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#if-and-else",
+    "href": "training/r-intermediate/02-decisions.html#if-and-else",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "\nif and else\n",
+    "text": "if and else\n\n\nsignal_dbm &lt;- -97\n\nif (signal_dbm &gt;= -90) {\n  \"Good signal\"\n} else {\n  \"Weak signal\"\n}\n\n[1] \"Weak signal\"\n\n\nThe condition in brackets must give exactly one TRUE or FALSE. If you give if a vector of several values, R stops with an error, because it can’t take two paths at once:\n\nreadings &lt;- c(-85, -97, -104)\n\nif (readings &gt;= -90) {\n  \"Good signal\"\n}\n\nError in if (readings &gt;= -90) {: the condition has length &gt; 1",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#ifelse-for-vectors",
+    "href": "training/r-intermediate/02-decisions.html#ifelse-for-vectors",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "\nifelse() for vectors",
+    "text": "ifelse() for vectors\nWhen you want an answer for every element, use ifelse(condition, value_if_true, value_if_false):\n\nreadings &lt;- c(-85, -97, -104, -76)\n\nifelse(readings &gt;= -90, \"Good\", \"Weak\")\n\n[1] \"Good\" \"Weak\" \"Weak\" \"Good\"\n\n\nThis is the tool to reach for when creating a new column in a data frame:\n\nsites &lt;- data.frame(\n  site   = c(\"Westlands\", \"Kilimani\", \"Karen\", \"Parklands\"),\n  rsrp   = c(-85, -97, -104, -76),\n  users  = c(320, 145, 410, 90)\n)\n\nsites$coverage &lt;- ifelse(sites$rsrp &gt;= -90, \"Good\", \"Weak\")\nsites\n\n       site rsrp users coverage\n1 Westlands  -85   320     Good\n2  Kilimani  -97   145     Weak\n3     Karen -104   410     Weak\n4 Parklands  -76    90     Good",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#summarising-many-conditions-any-and-all",
+    "href": "training/r-intermediate/02-decisions.html#summarising-many-conditions-any-and-all",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "Summarising many conditions: any() and all()\n",
+    "text": "Summarising many conditions: any() and all()\n\nSometimes you have many TRUE/FALSE values but want one decision. any() is TRUE if at least one value is TRUE; all() is TRUE only if every value is.\n\nany(readings &lt; -100)   # is at least one site very weak?\n\n[1] TRUE\n\nall(readings &gt; -110)   # are all sites above -110 dBm?\n\n[1] TRUE\n\n\nThese are exactly what you need inside an if:\n\nif (any(readings &lt; -100)) {\n  \"At least one site needs attention\"\n}\n\n[1] \"At least one site needs attention\"",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#decisions-inside-functions",
+    "href": "training/r-intermediate/02-decisions.html#decisions-inside-functions",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "Decisions inside functions",
+    "text": "Decisions inside functions\nCombining if with functions lets you build small tools that react to their input. This one compares spending with a budget and says which way it went:\n\ncheck_budget &lt;- function(spent, budget) {\n  difference &lt;- budget - spent\n  if (difference &gt;= 0) {\n    paste0(\"Within budget, with R\", difference, \" to spare.\")\n  } else {\n    paste0(\"Over budget by R\", abs(difference), \".\")\n  }\n}\n\ncheck_budget(spent = 8200, budget = 10000)\n\n[1] \"Within budget, with R1800 to spare.\"\n\ncheck_budget(spent = 11350, budget = 10000)\n\n[1] \"Over budget by R1350.\"\n\n\nabs() returns the absolute value, so the message never shows a negative amount.\nA TRUE/FALSE argument is a neat way to switch behaviour on and off:\n\nwelcome &lt;- function(name, excited = FALSE) {\n  message_text &lt;- paste(\"Welcome,\", name)\n  if (excited) {\n    message_text &lt;- paste0(toupper(message_text), \"!!!\")\n  }\n  message_text\n}\n\nwelcome(\"Neo\")\n\n[1] \"Welcome, Neo\"\n\nwelcome(\"Neo\", excited = TRUE)\n\n[1] \"WELCOME, NEO!!!\"\n\n\nNotice there’s no else here: if excited is FALSE, the message just passes through unchanged.",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#more-than-two-paths-else-if",
+    "href": "training/r-intermediate/02-decisions.html#more-than-two-paths-else-if",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "More than two paths: else if\n",
+    "text": "More than two paths: else if\n\nChain conditions with else if. R checks them in order and runs the first block whose condition is TRUE, so put the most specific tests first.\n\nclassify_signal &lt;- function(rsrp) {\n  if (rsrp &gt;= -80) {\n    \"Excellent\"\n  } else if (rsrp &gt;= -90) {\n    \"Good\"\n  } else if (rsrp &gt;= -100) {\n    \"Fair\"\n  } else {\n    \"Poor\"\n  }\n}\n\nclassify_signal(-76)\n\n[1] \"Excellent\"\n\nclassify_signal(-95)\n\n[1] \"Fair\"\n\nclassify_signal(-112)\n\n[1] \"Poor\"\n\n\n\n\n\n\n\n\nNote\n\n\n\nThese thresholds are a common teaching rule of thumb for LTE signal strength, not a standard. Real networks set their own.\n\n\nA chain like this also lets one function offer several calculations. The stat argument picks which one to run:\n\nsummarise_values &lt;- function(x, stat = \"mean\") {\n  if (stat == \"mean\") {\n    mean(x)\n  } else if (stat == \"median\") {\n    median(x)\n  } else if (stat == \"range\") {\n    max(x) - min(x)\n  } else {\n    stop(\"stat must be 'mean', 'median' or 'range'.\")\n  }\n}\n\nusers &lt;- c(320, 145, 410, 90)\nsummarise_values(users)\n\n[1] 241.25\n\nsummarise_values(users, stat = \"range\")\n\n[1] 320",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#checking-inputs-with-stop",
+    "href": "training/r-intermediate/02-decisions.html#checking-inputs-with-stop",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "Checking inputs with stop()\n",
+    "text": "Checking inputs with stop()\n\nThe last branch above uses stop(), which halts the function with your own error message. Checking inputs at the top of a function catches mistakes early and explains them in plain words, instead of letting R fail later with a confusing message.\n\nsummarise_values(users, stat = \"average\")\n\nError in summarise_values(users, stat = \"average\"): stat must be 'mean', 'median' or 'range'.\n\n\nFunctions such as is.numeric(), is.character() and is.logical() are handy for these checks:\n\nmb_to_gb &lt;- function(megabytes) {\n  if (!is.numeric(megabytes)) {\n    stop(\"megabytes must be a number, not \", class(megabytes), \".\")\n  }\n  megabytes / 1024\n}\n\nmb_to_gb(2048)\n\n[1] 2\n\nmb_to_gb(\"2048\")\n\nError in mb_to_gb(\"2048\"): megabytes must be a number, not character.\n\n\nIf something is suspicious but not fatal, use warning() instead. The function carries on, and the user sees a note.",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#exercises",
+    "href": "training/r-intermediate/02-decisions.html#exercises",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 2.1\n\n\n\nUse ifelse() to add a column load to the sites data frame that says \"Busy\" when users is above 300 and \"Normal\" otherwise.\n\n\n\n\n\n\n\n\nNoteSolution 2.1\n\n\n\n\n\n\nsites$load &lt;- ifelse(sites$users &gt; 300, \"Busy\", \"Normal\")\nsites\n\n       site rsrp users coverage   load\n1 Westlands  -85   320     Good   Busy\n2  Kilimani  -97   145     Weak Normal\n3     Karen -104   410     Weak   Busy\n4 Parklands  -76    90     Good Normal\n\n\n\n\n\n\n\n\n\n\n\nNoteExercise 2.2\n\n\n\nWrite grade(score) that returns \"Distinction\" for 70 and above, \"Merit\" for 60 to 69, \"Pass\" for 50 to 59 and \"Fail\" below 50. Make it stop with a clear message if score isn’t a number between 0 and 100.\n\n\n\n\n\n\n\n\nNoteSolution 2.2\n\n\n\n\n\n\ngrade &lt;- function(score) {\n  if (!is.numeric(score) || score &lt; 0 || score &gt; 100) {\n    stop(\"score must be a number between 0 and 100.\")\n  }\n  if (score &gt;= 70) {\n    \"Distinction\"\n  } else if (score &gt;= 60) {\n    \"Merit\"\n  } else if (score &gt;= 50) {\n    \"Pass\"\n  } else {\n    \"Fail\"\n  }\n}\n\ngrade(74)\n\n[1] \"Distinction\"\n\ngrade(55)\n\n[1] \"Pass\"\n\ngrade(120)\n\nError in grade(120): score must be a number between 0 and 100.\n\n\n|| means “or”, and it stops checking as soon as one condition is TRUE. That’s why !is.numeric(score) comes first: R never tries to compare text with 0.\n\n\n\n\n\n\n\n\n\nNoteExercise 2.3\n\n\n\nWhy does grade(c(74, 55)) fail? Use sapply() to grade both scores, or write the logic with nested ifelse() calls.\n\n\n\n\n\n\n\n\nNoteSolution 2.3\n\n\n\n\n\ngrade() uses if, which needs a single value, and the check score &lt; 0 now returns two values. Apply the function to each score in turn:\n\nsapply(c(74, 55, 43), grade)\n\n[1] \"Distinction\" \"Pass\"        \"Fail\"       \n\n\nYou’ll write this kind of repetition yourself with a loop in the next module.",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/02-decisions.html#summary",
+    "href": "training/r-intermediate/02-decisions.html#summary",
+    "title": "2. Making decisions with if, else and ifelse()",
+    "section": "Summary",
+    "text": "Summary\n\n\nif/else takes one path based on a single TRUE or FALSE.\n\nifelse() returns an answer for every element of a vector.\n\nany() and all() turn many conditions into one.\n\nelse if chains handle several cases, checked in order.\n\nstop() ends a function with a helpful message; warning() just flags a concern.\n\n← Module 1 · Module 3: Repeating work with loops →",
+    "crumbs": [
+      "2. Making decisions with if, else and ifelse()"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/04-lists-and-capstone.html",
+    "href": "training/r-intermediate/04-lists-and-capstone.html",
+    "title": "4. Lists, and putting it all together",
+    "section": "",
+    "text": "Module 4 of 4 · About 60 minutes · Course home · ← Module 3",
+    "crumbs": [
+      "4. Lists, and putting it all together"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/04-lists-and-capstone.html#why-lists",
+    "href": "training/r-intermediate/04-lists-and-capstone.html#why-lists",
+    "title": "4. Lists, and putting it all together",
+    "section": "Why lists?",
+    "text": "Why lists?\nA vector holds values of one type and a data frame holds equal-length columns. A list holds anything: numbers, text, whole data frames, even other lists. That makes lists the natural place to keep a group of related results, or a collection of datasets you want to process one by one.",
+    "crumbs": [
+      "4. Lists, and putting it all together"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/04-lists-and-capstone.html#creating-and-reading-a-list",
+    "href": "training/r-intermediate/04-lists-and-capstone.html#creating-and-reading-a-list",
+    "title": "4. Lists, and putting it all together",
+    "section": "Creating and reading a list",
+    "text": "Creating and reading a list\n\nsite &lt;- list(\n  name     = \"Westlands\",\n  city     = \"Nairobi\",\n  rsrp     = c(-85, -88, -91, -86),\n  has_5g   = FALSE\n)\n\nnames(site)\n\n[1] \"name\"   \"city\"   \"rsrp\"   \"has_5g\"\n\nlength(site)\n\n[1] 4\n\n\nThere are two ways to get something out, and they return different things:\n\nsite[[\"rsrp\"]]    # double brackets: the element itself (a numeric vector)\n\n[1] -85 -88 -91 -86\n\nsite$rsrp         # $ is a shortcut for the same thing\n\n[1] -85 -88 -91 -86\n\nsite[\"rsrp\"]      # single brackets: a smaller list that contains the element\n\n$rsrp\n[1] -85 -88 -91 -86\n\n\nUse [[ ]] or $ when you want to work with the value, and [ ] when you want to keep a sub-list. You can also add or change elements:\n\nsite$mean_rsrp &lt;- mean(site$rsrp)\nsite[[\"mean_rsrp\"]]\n\n[1] -87.5",
+    "crumbs": [
+      "4. Lists, and putting it all together"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/04-lists-and-capstone.html#a-list-of-datasets",
+    "href": "training/r-intermediate/04-lists-and-capstone.html#a-list-of-datasets",
+    "title": "4. Lists, and putting it all together",
+    "section": "A list of datasets",
+    "text": "A list of datasets\nLists are a tidy way to hold several groups of data under one name. Here each element is the daily data use (in GB) for one customer segment:\n\nsegments &lt;- list(\n  students     = c(1.8, 2.4, 3.1, 2.2, 2.9, 4.0, 3.6),\n  small_firms  = c(5.2, 6.1, 5.8, 6.4, 5.9, 1.2, 0.9),\n  households   = c(3.3, 3.1, 3.8, 3.5, 4.2, 6.7, 7.1)\n)\n\nfor (segment_name in names(segments)) {\n  values &lt;- segments[[segment_name]]\n  cat(segment_name, \": average\", round(mean(values), 2), \"GB per day\\n\")\n}\n\nstudents : average 2.86 GB per day\nsmall_firms : average 4.5 GB per day\nhouseholds : average 4.53 GB per day\n\n\nLooping over names(segments) gives you both the label and, through [[ ]], the data.",
+    "crumbs": [
+      "4. Lists, and putting it all together"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/04-lists-and-capstone.html#capstone-a-reusable-describe_group-function",
+    "href": "training/r-intermediate/04-lists-and-capstone.html#capstone-a-reusable-describe_group-function",
+    "title": "4. Lists, and putting it all together",
+    "section": "Capstone: a reusable describe_group() function",
+    "text": "Capstone: a reusable describe_group() function\nNow we’ll combine everything from the course: a function with defaults, input checks, decisions and a loop over a list.\nThe goal: for any numeric vector, return a short report as a list, with the number of values, a chosen summary statistic, and a flag if the data are very spread out.\n\ndescribe_group &lt;- function(x, label = \"group\", stat = \"mean\", spread_limit = 0.5) {\n  # 1. check inputs\n  if (!is.numeric(x)) {\n    stop(\"x must be numeric.\")\n  }\n  if (!stat %in% c(\"mean\", \"median\")) {\n    stop(\"stat must be 'mean' or 'median'.\")\n  }\n\n  # 2. drop missing values, but say how many\n  n_missing &lt;- sum(is.na(x))\n  x &lt;- x[!is.na(x)]\n  if (n_missing &gt; 0) {\n    warning(label, \": dropped \", n_missing, \" missing value(s).\")\n  }\n\n  # 3. the chosen summary\n  centre &lt;- if (stat == \"mean\") mean(x) else median(x)\n\n  # 4. a simple spread check: coefficient of variation\n  cv &lt;- sd(x) / mean(x)\n  spread &lt;- if (cv &gt; spread_limit) \"high spread\" else \"steady\"\n\n  # 5. return everything in one list\n  list(\n    label  = label,\n    n      = length(x),\n    stat   = stat,\n    centre = round(centre, 2),\n    cv     = round(cv, 2),\n    spread = spread\n  )\n}\n\ndescribe_group(segments$students, label = \"students\")\n\n$label\n[1] \"students\"\n\n$n\n[1] 7\n\n$stat\n[1] \"mean\"\n\n$centre\n[1] 2.86\n\n$cv\n[1] 0.27\n\n$spread\n[1] \"steady\"\n\n\nif can be written on one line and its result assigned, as in step 3. That’s handy when each branch is a single short value.\nNow run it for every segment and keep the results in a list of lists:\n\nreports &lt;- list()\n\nfor (segment_name in names(segments)) {\n  reports[[segment_name]] &lt;- describe_group(\n    segments[[segment_name]],\n    label = segment_name,\n    stat  = \"median\",\n    spread_limit = 0.3\n  )\n}\n\nreports$small_firms\n\n$label\n[1] \"small_firms\"\n\n$n\n[1] 7\n\n$stat\n[1] \"median\"\n\n$centre\n[1] 5.8\n\n$cv\n[1] 0.53\n\n$spread\n[1] \"high spread\"\n\n\nFinally, turn the list of reports into a data frame so it’s easy to read or save:\n\nsummary_table &lt;- do.call(rbind, lapply(reports, as.data.frame))\nsummary_table\n\n                  label n   stat centre   cv      spread\nstudents       students 7 median    2.9 0.27      steady\nsmall_firms small_firms 7 median    5.8 0.53 high spread\nhouseholds   households 7 median    3.8 0.37 high spread\n\n\nlapply() applies a function to every element of a list and returns a list. It’s the loop you just wrote, packed into one line, and it’s the gateway to the purrr package and to working with data frames in dplyr.",
+    "crumbs": [
+      "4. Lists, and putting it all together"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/04-lists-and-capstone.html#exercises",
+    "href": "training/r-intermediate/04-lists-and-capstone.html#exercises",
+    "title": "4. Lists, and putting it all together",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 4.1\n\n\n\nAdd a fourth segment, prepaid = c(0.4, 0.6, NA, 0.5, 0.7, 1.1, 0.9), to segments and rerun the capstone loop. What message appears, and why?\n\n\n\n\n\n\n\n\nNoteSolution 4.1\n\n\n\n\n\n\nsegments$prepaid &lt;- c(0.4, 0.6, NA, 0.5, 0.7, 1.1, 0.9)\n\nreports &lt;- list()\nfor (segment_name in names(segments)) {\n  reports[[segment_name]] &lt;- describe_group(segments[[segment_name]], label = segment_name)\n}\n\nWarning in describe_group(segments[[segment_name]], label = segment_name):\nprepaid: dropped 1 missing value(s).\n\nreports$prepaid$n\n\n[1] 6\n\n\nThe function drops the missing value and raises a warning that names the segment, so you know which group was affected. n is 6, not 7.\n\n\n\n\n\n\n\n\n\nNoteExercise 4.2\n\n\n\nExtend describe_group() with an argument unit = \"GB\" and add a text element to the returned list, such as \"students: median 2.9 GB (steady)\".\n\n\n\n\n\n\n\n\nNoteSolution 4.2\n\n\n\n\n\n\ndescribe_group2 &lt;- function(x, label = \"group\", stat = \"mean\", spread_limit = 0.5, unit = \"GB\") {\n  out &lt;- describe_group(x, label = label, stat = stat, spread_limit = spread_limit)\n  out$text &lt;- paste0(label, \": \", stat, \" \", out$centre, \" \", unit, \" (\", out$spread, \")\")\n  out\n}\n\ndescribe_group2(segments$students, \"students\", stat = \"median\")$text\n\n[1] \"students: median 2.9 GB (steady)\"\n\n\nBuilding a new function on top of an existing one, rather than copying its body, keeps the logic in one place.",
+    "crumbs": [
+      "4. Lists, and putting it all together"
+    ]
+  },
+  {
+    "objectID": "training/r-intermediate/04-lists-and-capstone.html#where-next",
+    "href": "training/r-intermediate/04-lists-and-capstone.html#where-next",
+    "title": "4. Lists, and putting it all together",
+    "section": "Where next?",
+    "text": "Where next?\nYou can now write functions, make them choose, repeat them and collect the results. The natural next step is the tidyverse: dplyr for working with data frames using verbs such as filter(), mutate() and summarise(), and purrr for iteration without writing loops by hand. The tutorial Summarising cell-site KPIs with dplyr is a good place to start.\n← Module 3 · Course home",
+    "crumbs": [
+      "4. Lists, and putting it all together"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell-kpis-dplyr/index.html",
+    "href": "tutorials/cell-kpis-dplyr/index.html",
+    "title": "Summarising cell-site KPIs with dplyr and ggplot2",
+    "section": "",
+    "text": "If you’ve finished the intermediate R course, you know how to loop over groups by hand. This tutorial shows how dplyr does the same work in a few lines, using a small, made-up table of daily site KPIs."
+  },
+  {
+    "objectID": "tutorials/cell-kpis-dplyr/index.html#setup",
+    "href": "tutorials/cell-kpis-dplyr/index.html#setup",
+    "title": "Summarising cell-site KPIs with dplyr and ggplot2",
+    "section": "Setup",
+    "text": "Setup\n\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\n\nWe’ll simulate 30 days of data for 12 sites in three cities. The numbers are invented for teaching, so don’t read anything into them.\n\nset.seed(2026)\n\nsites &lt;- tibble(\n  site = sprintf(\"S%02d\", 1:12),\n  city = rep(c(\"Nairobi\", \"Accra\", \"Lagos\"), each = 4),\n  base_rsrp = c(-84, -92, -99, -88, -80, -86, -95, -90, -97, -85, -102, -89)\n)\n\nkpis &lt;- sites |&gt;\n  crossing(day = 1:30) |&gt;\n  mutate(\n    rsrp       = base_rsrp + rnorm(n(), sd = 3),\n    traffic_gb = round(rlnorm(n(), meanlog = 5, sdlog = 0.35)),\n    drop_rate  = pmax(0, 0.4 + (-90 - rsrp) * 0.05 + rnorm(n(), sd = 0.15))\n  ) |&gt;\n  select(-base_rsrp)\n\nkpis\n\n# A tibble: 360 x 6\n   site  city      day  rsrp traffic_gb drop_rate\n   &lt;chr&gt; &lt;chr&gt;   &lt;int&gt; &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;\n 1 S01   Nairobi     1 -82.4        220    0.193 \n 2 S01   Nairobi     2 -87.2         71    0.151 \n 3 S01   Nairobi     3 -83.6         71    0.265 \n 4 S01   Nairobi     4 -84.3         94    0.201 \n 5 S01   Nairobi     5 -86.0        216    0.351 \n 6 S01   Nairobi     6 -91.5        203    0.214 \n 7 S01   Nairobi     7 -86.2        111    0.0943\n 8 S01   Nairobi     8 -87.1        151    0.195 \n 9 S01   Nairobi     9 -83.7        185    0.111 \n10 S01   Nairobi    10 -85.4        176    0.162 \n# i 350 more rows"
+  },
+  {
+    "objectID": "tutorials/cell-kpis-dplyr/index.html#one-summary-per-site",
+    "href": "tutorials/cell-kpis-dplyr/index.html#one-summary-per-site",
+    "title": "Summarising cell-site KPIs with dplyr and ggplot2",
+    "section": "One summary per site",
+    "text": "One summary per site\ngroup_by() splits the data, summarise() collapses each group to one row, and the pipe |&gt; reads as “and then”.\n\nsite_summary &lt;- kpis |&gt;\n  group_by(city, site) |&gt;\n  summarise(\n    days        = n(),\n    mean_rsrp   = mean(rsrp),\n    total_tb    = sum(traffic_gb) / 1024,\n    p90_drops   = quantile(drop_rate, 0.9),\n    .groups = \"drop\"\n  ) |&gt;\n  arrange(desc(p90_drops))\n\nsite_summary\n\n# A tibble: 12 x 6\n   city    site   days mean_rsrp total_tb p90_drops\n   &lt;chr&gt;   &lt;chr&gt; &lt;int&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n 1 Lagos   S11      30    -102.      3.99     1.26 \n 2 Nairobi S03      30     -98.9     4.68     1.13 \n 3 Lagos   S09      30     -96.6     4.49     0.881\n 4 Accra   S07      30     -94.5     4.64     0.808\n 5 Nairobi S02      30     -92.4     4.74     0.780\n 6 Nairobi S04      30     -88.7     5.32     0.717\n 7 Lagos   S12      30     -89.3     4.91     0.618\n 8 Accra   S08      30     -89.7     5        0.578\n 9 Accra   S06      30     -85.9     4.82     0.425\n10 Lagos   S10      30     -84.7     4.24     0.345\n11 Nairobi S01      30     -84.2     4.44     0.305\n12 Accra   S05      30     -79.1     4.92     0.131\n\n\nCompare that with module 3 of the course: the loop, the empty container and the indexing have all disappeared, but the logic is the same."
+  },
+  {
+    "objectID": "tutorials/cell-kpis-dplyr/index.html#flag-the-sites-worth-a-closer-look",
+    "href": "tutorials/cell-kpis-dplyr/index.html#flag-the-sites-worth-a-closer-look",
+    "title": "Summarising cell-site KPIs with dplyr and ggplot2",
+    "section": "Flag the sites worth a closer look",
+    "text": "Flag the sites worth a closer look\nmutate() adds columns, and case_when() is the dplyr version of an if / else if chain that works on whole columns.\n\nsite_summary &lt;- site_summary |&gt;\n  mutate(\n    priority = case_when(\n      p90_drops &gt; 1 & total_tb &gt; 4 ~ \"High\",\n      p90_drops &gt; 0.7               ~ \"Medium\",\n      .default                      = \"Low\"\n    ),\n    priority = factor(priority, levels = c(\"High\", \"Medium\", \"Low\"))\n  )\n\nsite_summary |&gt; count(city, priority)\n\n# A tibble: 7 x 3\n  city    priority     n\n  &lt;chr&gt;   &lt;fct&gt;    &lt;int&gt;\n1 Accra   Medium       1\n2 Accra   Low          3\n3 Lagos   Medium       2\n4 Lagos   Low          2\n5 Nairobi High         1\n6 Nairobi Medium       2\n7 Nairobi Low          1"
+  },
+  {
+    "objectID": "tutorials/cell-kpis-dplyr/index.html#a-chart-that-makes-one-point",
+    "href": "tutorials/cell-kpis-dplyr/index.html#a-chart-that-makes-one-point",
+    "title": "Summarising cell-site KPIs with dplyr and ggplot2",
+    "section": "A chart that makes one point",
+    "text": "A chart that makes one point\nA good chart answers one question. Here: which sites combine weak signal with a high drop rate? Colour carries the priority, using the colour-blind-safe Okabe-Ito palette.\n\nokabe_ito &lt;- c(High = \"#D55E00\", Medium = \"#E69F00\", Low = \"#0072B2\")\n\nggplot(site_summary, aes(mean_rsrp, p90_drops, colour = priority, size = total_tb)) +\n  geom_point(alpha = 0.85) +\n  geom_text(aes(label = site), size = 3.2, vjust = -1.3, colour = \"grey30\", show.legend = FALSE) +\n  scale_colour_manual(values = okabe_ito) +\n  scale_size_continuous(range = c(2.5, 8), guide = \"none\") +\n  scale_x_continuous(labels = \\(x) paste(x, \"dBm\")) +\n  labs(\n    title = \"Weaker signal goes with more dropped calls\",\n    subtitle = \"Made-up data for 12 sites over 30 days. Point size shows traffic.\",\n    x = \"Mean RSRP\", y = \"90th percentile drop rate (%)\", colour = \"Priority\"\n  ) +\n  theme_minimal(base_size = 13) +\n  theme(\n    plot.title = element_text(face = \"bold\", colour = \"#010C80\"),\n    panel.grid.minor = element_blank(),\n    legend.position = \"top\"\n  )"
+  },
+  {
+    "objectID": "tutorials/cell-kpis-dplyr/index.html#reshaping-for-a-report-table",
+    "href": "tutorials/cell-kpis-dplyr/index.html#reshaping-for-a-report-table",
+    "title": "Summarising cell-site KPIs with dplyr and ggplot2",
+    "section": "Reshaping for a report table",
+    "text": "Reshaping for a report table\npivot_wider() turns long data into a wide table, which is often what a report needs. Here’s weekly traffic per city:\n\nkpis |&gt;\n  mutate(week = paste0(\"Week \", ceiling(day / 7))) |&gt;\n  filter(day &lt;= 28) |&gt;\n  group_by(city, week) |&gt;\n  summarise(traffic_tb = round(sum(traffic_gb) / 1024, 1), .groups = \"drop\") |&gt;\n  pivot_wider(names_from = week, values_from = traffic_tb)\n\n# A tibble: 3 x 5\n  city    `Week 1` `Week 2` `Week 3` `Week 4`\n  &lt;chr&gt;      &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 Accra        5        4.4      4.4      4.5\n2 Lagos        3.7      4.2      4        4.5\n3 Nairobi      4.4      4.9      4.6      4.2"
+  },
+  {
+    "objectID": "tutorials/cell-kpis-dplyr/index.html#recap",
+    "href": "tutorials/cell-kpis-dplyr/index.html#recap",
+    "title": "Summarising cell-site KPIs with dplyr and ggplot2",
+    "section": "Recap",
+    "text": "Recap\n\n\n\n\n\n\n\nTask\nBase R (from the course)\ndplyr\n\n\n\nSplit by group\n\nfor loop over unique()\n\ngroup_by()\n\n\nOne row per group\nfill a result vector\nsummarise()\n\n\nNew column from conditions\n\nifelse() / if chain\n\nmutate() + case_when()\n\n\n\nSort\norder()\narrange()\n\n\n\nWant this kind of analysis on your own network or business data, or a workshop for your team? Get in touch."
+  }
+]
