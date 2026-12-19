@@ -16,322 +16,221 @@
 <height>76</height>
 <width>144</width>
 </image>
-<generator>quarto-1.8.25</generator>
+<generator>quarto-1.11.9</generator>
 <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Summarising cell-site KPIs with dplyr and ggplot2</title>
   <dc:creator>DataScape </dc:creator>
   <link>https://datascapeconsulting.github.io/tutorials/cell-kpis-dplyr/</link>
-  <description><![CDATA[ <p>If you’ve finished the <a href="../../training/r-intermediate/index.html">intermediate R course</a>, you know how to loop over groups by hand. This tutorial shows how <code>dplyr</code> does the same work in a few lines, using a small, <strong>made-up</strong> table of daily site KPIs.</p>
-<section id="setup" class="level2"><h2 class="anchored" data-anchor-id="setup">Setup</h2>
+  <description><![CDATA[ 
+
+
+
+
+<p>If you’ve finished the <a href="../../training/r-intermediate/index.html">intermediate R course</a>, you know how to loop over groups by hand. This tutorial shows how <code>dplyr</code> does the same work in a few lines, using a small, <strong>made-up</strong> table of daily site KPIs.</p>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-weight: bold;
-font-style: inherit;"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">library</span>(dplyr)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
+font-style: inherit;">library</span>(tidyr)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://dplyr.tidyverse.org">dplyr</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;"><a href="https://tidyr.tidyverse.org">tidyr</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span></code></pre></div></div>
+font-style: inherit;">library</span>(ggplot2)</span></code></pre></div></div>
 </div>
 <p>We’ll simulate 30 days of data for 12 sites in three cities. The numbers are invented for teaching, so don’t read anything into them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2026</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span></span>
-<span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">sites</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">2026</span>)</span>
+<span id="cb2-2"></span>
+<span id="cb2-3">sites <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/tibble/man/tibble.html">tibble</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">tibble</span>(</span>
+<span id="cb2-4">  <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span></span>
-<span>  site <span class="op" style="color: #5E5E5E;
+font-style: inherit;">site =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">sprintf</span>(<span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">"S%02d"</span>, <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span><span class="st" style="color: #20794D;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">"S%02d"</span>, <span class="fl" style="color: #AD0000;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">12</span>),</span>
+<span id="cb2-5">  <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">city =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">12</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>  city <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="st" style="color: #20794D;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Nairobi"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Accra"</span>, <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"Lagos"</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">"Lagos"</span>), <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">)</span>, each <span class="op" style="color: #5E5E5E;
+font-style: inherit;">each =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+font-style: inherit;">4</span>),</span>
+<span id="cb2-6">  <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">4</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">base_rsrp =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>  base_rsrp <span class="op" style="color: #5E5E5E;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">84</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">92</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">84</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">99</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">92</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">88</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">99</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">80</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">88</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">86</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">80</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">95</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">86</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">90</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">95</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">97</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">90</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">85</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">97</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">102</span>, <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">85</span>, <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">89</span>)</span>
+<span id="cb2-7">)</span>
+<span id="cb2-8"></span>
+<span id="cb2-9">kpis <span class="ot" style="color: #003B4F;
 background-color: null;
-font-style: inherit;">102</span>, <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">89</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span></span>
-<span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">kpis</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">sites</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">&lt;-</span> sites <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb2-10">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/tidyr/man/expand.html">crossing</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">crossing</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>day <span class="op" style="color: #5E5E5E;
+font-style: inherit;">day =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">:</span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">30</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">30</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb2-11">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">mutate</span>(</span>
+<span id="cb2-12">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span></span>
-<span>    rsrp       <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">base_rsrp</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">rsrp       =</span> base_rsrp <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">rnorm</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
+font-style: inherit;">n</span>(), <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">3</span>),</span>
+<span id="cb2-13">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">)</span>, sd <span class="op" style="color: #5E5E5E;
+font-style: inherit;">traffic_gb =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">3</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">rlnorm</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    traffic_gb <span class="op" style="color: #5E5E5E;
+font-style: inherit;">n</span>(), <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">meanlog =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">5</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
+font-style: inherit;">sdlog =</span> <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/stats/Lognormal.html">rlnorm</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">0.35</span>)),</span>
+<span id="cb2-14">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
+font-style: inherit;">drop_rate  =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>, meanlog <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>, sdlog <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.35</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    drop_rate  <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">pmax</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">0.4</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">0.4</span> <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">+</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">+</span> (<span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">90</span> <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">90</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">rsrp</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span> rsrp) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">0.05</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">0.05</span> <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">rnorm</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
+font-style: inherit;">n</span>(), <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">sd =</span> <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>, sd <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.15</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span>  <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">0.15</span>))</span>
+<span id="cb2-15">  ) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb2-16">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">select</span>(<span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">base_rsrp</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span></span>
-<span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">kpis</span></span></code></pre></div></div>
+font-style: inherit;">-</span>base_rsrp)</span>
+<span id="cb2-17"></span>
+<span id="cb2-18">kpis</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 360 x 6
    site  city      day  rsrp traffic_gb drop_rate
@@ -349,113 +248,65 @@ font-style: inherit;">kpis</span></span></code></pre></div></div>
 # i 350 more rows</code></pre>
 </div>
 </div>
-</section><section id="one-summary-per-site" class="level2"><h2 class="anchored" data-anchor-id="one-summary-per-site">One summary per site</h2>
-<p><code><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by()</a></code> splits the data, <code><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise()</a></code> collapses each group to one row, and the pipe <code>|&gt;</code> reads as “and then”.</p>
+</section>
+<section id="one-summary-per-site" class="level2">
+<h2 class="anchored" data-anchor-id="one-summary-per-site">One summary per site</h2>
+<p><code>group_by()</code> splits the data, <code>summarise()</code> collapses each group to one row, and the pipe <code>|&gt;</code> reads as “and then”.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va" style="color: #111111;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">site_summary <span class="ot" style="color: #003B4F;
 background-color: null;
-font-style: inherit;">site_summary</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">kpis</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">&lt;-</span> kpis <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb4-2">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">city</span>, <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">site</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">group_by</span>(city, site) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb4-3">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">summarise</span>(</span>
+<span id="cb4-4">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span></span>
-<span>    days        <span class="op" style="color: #5E5E5E;
+font-style: inherit;">days        =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">n</span>(),</span>
+<span id="cb4-5">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">mean_rsrp   =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">mean</span>(rsrp),</span>
+<span id="cb4-6">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    mean_rsrp   <span class="op" style="color: #5E5E5E;
+font-style: inherit;">total_tb    =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">sum</span>(traffic_gb) <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">rsrp</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    total_tb    <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">traffic_gb</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1024</span>,</span>
-<span>    p90_drops   <span class="op" style="color: #5E5E5E;
+<span id="cb4-7">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">p90_drops   =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">quantile</span>(drop_rate, <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
+font-style: inherit;">0.9</span>),</span>
+<span id="cb4-8">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">drop_rate</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.9</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    .groups <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">.groups =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"drop"</span></span>
-<span>  <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+<span id="cb4-9">  ) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb4-10">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/arrange.html">arrange</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">arrange</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/desc.html">desc</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">p90_drops</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span></span>
-<span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">site_summary</span></span></code></pre></div></div>
+font-style: inherit;">desc</span>(p90_drops))</span>
+<span id="cb4-11"></span>
+<span id="cb4-12">site_summary</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 12 x 6
    city    site   days mean_rsrp total_tb p90_drops
@@ -475,112 +326,76 @@ font-style: inherit;">site_summary</span></span></code></pre></div></div>
 </div>
 </div>
 <p>Compare that with module 3 of the course: the loop, the empty container and the indexing have all disappeared, but the logic is the same.</p>
-</section><section id="flag-the-sites-worth-a-closer-look" class="level2"><h2 class="anchored" data-anchor-id="flag-the-sites-worth-a-closer-look">Flag the sites worth a closer look</h2>
-<p><code><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate()</a></code> adds columns, and <code><a href="https://rdrr.io/pkg/dplyr/man/case_when.html">case_when()</a></code> is the <code>dplyr</code> version of an <code>if</code> / <code>else if</code> chain that works on whole columns.</p>
+</section>
+<section id="flag-the-sites-worth-a-closer-look" class="level2">
+<h2 class="anchored" data-anchor-id="flag-the-sites-worth-a-closer-look">Flag the sites worth a closer look</h2>
+<p><code>mutate()</code> adds columns, and <code>case_when()</code> is the <code>dplyr</code> version of an <code>if</code> / <code>else if</code> chain that works on whole columns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va" style="color: #111111;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">site_summary <span class="ot" style="color: #003B4F;
 background-color: null;
-font-style: inherit;">site_summary</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">site_summary</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">&lt;-</span> site_summary <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb6-2">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">mutate</span>(</span>
+<span id="cb6-3">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span></span>
-<span>    priority <span class="op" style="color: #5E5E5E;
+font-style: inherit;">priority =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">case_when</span>(</span>
+<span id="cb6-4">      p90_drops <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/case_when.html">case_when</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span></span>
-<span>      <span class="va" style="color: #111111;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">p90_drops</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">&amp;</span> total_tb <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">&gt;</span> <span class="fl" style="color: #AD0000;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&amp;</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">total_tb</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&gt;</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">4</span> <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"High"</span>,</span>
-<span>      <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">p90_drops</span> <span class="op" style="color: #5E5E5E;
+<span id="cb6-5">      p90_drops <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">&gt;</span> <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">0.7</span>               <span class="op" style="color: #5E5E5E;
+font-style: inherit;">0.7</span>               <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Medium"</span>,</span>
-<span>      .default                      <span class="op" style="color: #5E5E5E;
+<span id="cb6-6">      <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">.default                      =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Low"</span></span>
-<span>    <span class="op" style="color: #5E5E5E;
+<span id="cb6-7">    ),</span>
+<span id="cb6-8">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    priority <span class="op" style="color: #5E5E5E;
+font-style: inherit;">priority =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">factor</span>(priority, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">levels =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">priority</span>, levels <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="st" style="color: #20794D;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"High"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Medium"</span>, <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"Low"</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span>  <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span>
-<span></span>
-<span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">site_summary</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"Low"</span>))</span>
+<span id="cb6-9">  )</span>
+<span id="cb6-10"></span>
+<span id="cb6-11">site_summary <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">city</span>, <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">priority</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span></code></pre></div></div>
+font-style: inherit;">count</span>(city, priority)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 7 x 3
   city    priority     n
@@ -594,386 +409,251 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 7 Nairobi Low          1</code></pre>
 </div>
 </div>
-</section><section id="a-chart-that-makes-one-point" class="level2"><h2 class="anchored" data-anchor-id="a-chart-that-makes-one-point">A chart that makes one point</h2>
+</section>
+<section id="a-chart-that-makes-one-point" class="level2">
+<h2 class="anchored" data-anchor-id="a-chart-that-makes-one-point">A chart that makes one point</h2>
 <p>A good chart answers one question. Here: <strong>which sites combine weak signal with a high drop rate?</strong> Colour carries the priority, using the colour-blind-safe Okabe-Ito palette.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">okabe_ito</span> <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">okabe_ito <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>High <span class="op" style="color: #5E5E5E;
+font-style: inherit;">High =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">"#D55E00"</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">"#D55E00"</span>, Medium <span class="op" style="color: #5E5E5E;
+font-style: inherit;">Medium =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">"#E69F00"</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">"#E69F00"</span>, Low <span class="op" style="color: #5E5E5E;
+font-style: inherit;">Low =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">"#0072B2"</span>)</span>
+<span id="cb8-2"></span>
+<span id="cb8-3"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">"#0072B2"</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">ggplot</span>(site_summary, <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">)</span></span>
-<span></span>
-<span><span class="fu" style="color: #4758AB;
+font-style: inherit;">aes</span>(mean_rsrp, p90_drops, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/ggplot.html">ggplot</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">colour =</span> priority, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">site_summary</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html">aes</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">mean_rsrp</span>, <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">p90_drops</span>, colour <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">priority</span>, size <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">total_tb</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">size =</span> total_tb)) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-4">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/geom_point.html">geom_point</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">geom_point</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>alpha <span class="op" style="color: #5E5E5E;
+font-style: inherit;">alpha =</span> <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.85</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">0.85</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-5">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/geom_text.html">geom_text</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html">aes</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">label =</span> site), <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>label <span class="op" style="color: #5E5E5E;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">=</span> <span class="va" style="color: #111111;
+font-style: inherit;">3.2</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">site</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>, size <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3.2</span>, vjust <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">vjust =</span> <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">1.3</span>, colour <span class="op" style="color: #5E5E5E;
+font-style: inherit;">1.3</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"grey30"</span>, show.legend <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"grey30"</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="cn" style="color: #8f5902;
+font-style: inherit;">show.legend =</span> <span class="cn" style="color: #8f5902;
 background-color: null;
-font-style: inherit;">FALSE</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">FALSE</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-6">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/scale_manual.html">scale_colour_manual</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">scale_colour_manual</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>values <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">okabe_ito</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">values =</span> okabe_ito) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-7">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/scale_size.html">scale_size_continuous</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">scale_size_continuous</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>range <span class="op" style="color: #5E5E5E;
+font-style: inherit;">range =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">2.5</span>, <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span><span class="fl" style="color: #AD0000;
+font-style: inherit;">8</span>), <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">2.5</span>, <span class="fl" style="color: #AD0000;
+font-style: inherit;">guide =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">8</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>, guide <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"none"</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"none"</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-8">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/scale_continuous.html">scale_x_continuous</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>labels <span class="op" style="color: #5E5E5E;
+font-style: inherit;">labels =</span> \(x) <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> \<span class="op" style="color: #5E5E5E;
+font-style: inherit;">paste</span>(x, <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">x</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">x</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"dBm"</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"dBm"</span>)) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-9">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html">labs</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">labs</span>(</span>
+<span id="cb8-10">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span></span>
-<span>    title <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Weaker signal goes with more dropped calls"</span>,</span>
-<span>    subtitle <span class="op" style="color: #5E5E5E;
+<span id="cb8-11">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">subtitle =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Made-up data for 12 sites over 30 days. Point size shows traffic."</span>,</span>
-<span>    x <span class="op" style="color: #5E5E5E;
+<span id="cb8-12">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"Mean RSRP"</span>, y <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"Mean RSRP"</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"90th percentile drop rate (%)"</span>, colour <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"90th percentile drop rate (%)"</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Priority"</span></span>
-<span>  <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+<span id="cb8-13">  ) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-14">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/ggtheme.html">theme_minimal</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>base_size <span class="op" style="color: #5E5E5E;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">13</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">13</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb8-15">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/theme.html">theme</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">theme</span>(</span>
+<span id="cb8-16">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span></span>
-<span>    plot.title <span class="op" style="color: #5E5E5E;
+font-style: inherit;">plot.title =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/element.html">element_text</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">face =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">(</span>face <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"bold"</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"bold"</span>, colour <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"#010C80"</span>),</span>
+<span id="cb8-17">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">"#010C80"</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">element_blank</span>(),</span>
+<span id="cb8-18">    <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    panel.grid.minor <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/ggplot2/man/element.html">element_blank</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>,</span>
-<span>    legend.position <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"top"</span></span>
-<span>  <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span></code></pre></div></div>
+<span id="cb8-19">  )</span></code></pre></div></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="https://datascapeconsulting.github.io/tutorials/cell-kpis-dplyr/index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Scatter plot of mean RSRP against 90th percentile drop rate for 12 made-up sites. Sites with weaker signal have higher drop rates, and the high-priority sites sit at the bottom right." width="1200"></p>
+<figure class="figure">
+<p><img src="https://datascapeconsulting.github.io/tutorials/cell-kpis-dplyr/index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Scatter plot of mean RSRP against 90th percentile drop rate for 12 made-up sites. Sites with weaker signal have higher drop rates, and the high-priority sites sit at the bottom right." width="1200"></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section id="reshaping-for-a-report-table" class="level2"><h2 class="anchored" data-anchor-id="reshaping-for-a-report-table">Reshaping for a report table</h2>
-<p><code><a href="https://rdrr.io/pkg/tidyr/man/pivot_wider.html">pivot_wider()</a></code> turns long data into a wide table, which is often what a report needs. Here’s weekly traffic per city:</p>
+</section>
+<section id="reshaping-for-a-report-table" class="level2">
+<h2 class="anchored" data-anchor-id="reshaping-for-a-report-table">Reshaping for a report table</h2>
+<p><code>pivot_wider()</code> turns long data into a wide table, which is often what a report needs. Here’s weekly traffic per city:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">kpis</span> <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1">kpis <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb9-2">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>week <span class="op" style="color: #5E5E5E;
+font-style: inherit;">week =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="st" style="color: #20794D;
+font-style: inherit;">paste0</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Week "</span>, <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">ceiling</span>(day <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">day</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">7</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">7</span>))) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb9-3">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">filter</span>(day <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
+font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">day</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">28</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">28</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb9-4">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">city</span>, <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">week</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">group_by</span>(city, week) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb9-5">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>traffic_tb <span class="op" style="color: #5E5E5E;
+font-style: inherit;">traffic_tb =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">sum</span>(traffic_gb) <span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">(</span><span class="fu" style="color: #4758AB;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">1024</span>, <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">(</span><span class="va" style="color: #111111;
+font-style: inherit;">1</span>), <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">traffic_gb</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">.groups =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1024</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span>, .groups <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"drop"</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span> <span class="op" style="color: #5E5E5E;
+font-style: inherit;">"drop"</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span>  <span class="fu" style="color: #4758AB;
+<span id="cb9-6">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/tidyr/man/pivot_wider.html">pivot_wider</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">(</span>names_from <span class="op" style="color: #5E5E5E;
+font-style: inherit;">names_from =</span> week, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">=</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">week</span>, values_from <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">traffic_tb</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">)</span></span></code></pre></div></div>
+font-style: inherit;">values_from =</span> traffic_tb)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 x 5
   city    `Week 1` `Week 2` `Week 3` `Week 4`
@@ -983,50 +663,51 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 3 Nairobi      4.4      4.9      4.6      4.2</code></pre>
 </div>
 </div>
-</section><section id="recap" class="level2"><h2 class="anchored" data-anchor-id="recap">Recap</h2>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
 <col style="width: 33%">
 </colgroup>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: left;">Task</th>
 <th style="text-align: left;">Base R (from the course)</th>
 <th style="text-align: left;">dplyr</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Split by group</td>
-<td style="text-align: left;">
-<code>for</code> loop over <code><a href="https://rdrr.io/r/base/unique.html">unique()</a></code>
-</td>
-<td style="text-align: left;"><code><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by()</a></code></td>
+<td style="text-align: left;"><code>for</code> loop over <code>unique()</code></td>
+<td style="text-align: left;"><code>group_by()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">One row per group</td>
 <td style="text-align: left;">fill a result vector</td>
-<td style="text-align: left;"><code><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise()</a></code></td>
+<td style="text-align: left;"><code>summarise()</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">New column from conditions</td>
-<td style="text-align: left;">
-<code><a href="https://rdrr.io/r/base/ifelse.html">ifelse()</a></code> / <code>if</code> chain</td>
-<td style="text-align: left;">
-<code><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate()</a></code> + <code><a href="https://rdrr.io/pkg/dplyr/man/case_when.html">case_when()</a></code>
-</td>
+<td style="text-align: left;"><code>ifelse()</code> / <code>if</code> chain</td>
+<td style="text-align: left;"><code>mutate()</code> + <code>case_when()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sort</td>
-<td style="text-align: left;"><code><a href="https://rdrr.io/r/base/order.html">order()</a></code></td>
-<td style="text-align: left;"><code><a href="https://rdrr.io/pkg/dplyr/man/arrange.html">arrange()</a></code></td>
+<td style="text-align: left;"><code>order()</code></td>
+<td style="text-align: left;"><code>arrange()</code></td>
 </tr>
 </tbody>
 </table>
 <p>Want this kind of analysis on your own network or business data, or a workshop for your team? <a href="../../contact.html">Get in touch</a>.</p>
 
 
-</section><a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
   <category>R</category>
   <category>dplyr</category>
   <category>ggplot2</category>
