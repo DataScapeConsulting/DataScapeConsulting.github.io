@@ -1,0 +1,233 @@
+---
+title: "3. Spatial joins: what is where?"
+description: "Use spatial predicates and st_join() in R to attach ward attributes to sites, count and sum by area, and draw a choropleth map with ggplot2."
+---
+
+::: {.ds-module-meta}
+Module 3 of 4 · About 55 minutes · [Course home](index.qmd)
+:::
+
+## Setup
+
+```{r}
+library(sf)
+library(dplyr)
+library(ggplot2)
+
+kopano_crs <- 32735   # UTM zone 35S, from module 2
+
+sites_utm <- tibble(
+  site = sprintf("KP%02d", 1:10),
+  tech = c("4G", "4G", "3G", "4G", "5G", "4G", "3G", "4G", "4G", "5G"),
+  traffic_tb = c(4.1, 6.3, 2.2, 3.8, 7.5, 2.9, 1.6, 3.1, 5.4, 6.8),
+  lon  = c(27.952, 27.987, 28.031, 28.064, 27.998, 27.941, 28.083, 28.019, 27.969, 28.046),
+  lat  = c(-15.402, -15.371, -15.388, -15.419, -15.433, -15.452, -15.347, -15.468, -15.336, -15.361)
+) |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
+  st_transform(kopano_crs)
+```
+
+We've added a made-up monthly traffic figure, `traffic_tb`, in terabytes.
+
+## A ward layer
+
+Real ward boundaries come from a municipality or a national statistics office, usually as a shapefile or GeoPackage that you'd open with `st_read()`. For teaching, we'll build twelve rectangular wards over Kopano with `st_make_grid()` and give each one a made-up population.
+
+```{r}
+district <- st_bbox(c(xmin = 27.90, ymin = -15.50, xmax = 28.12, ymax = -15.30), crs = st_crs(4326)) |>
+  st_as_sfc() |>
+  st_transform(kopano_crs)
+
+set.seed(42)
+wards <- st_make_grid(district, n = c(4, 3)) |>
+  st_sf(geometry = _) |>
+  mutate(
+    ward       = sprintf("W%02d", row_number()),
+    population = round(runif(n(), 4000, 18000), -2)
+  )
+
+wards
+```
+
+`st_make_grid()` returns bare geometries, so `st_sf(geometry = _)` wraps them in a data frame before we add columns. The `_` is the native pipe's placeholder for "the thing coming down the pipe".
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5.5
+#| fig-alt: "Map of twelve rectangular wards labelled W01 to W12, with the ten Kopano sites shown as points on top."
+ggplot() +
+  geom_sf(data = wards, fill = "white", colour = "grey60") +
+  geom_sf_text(data = wards, aes(label = ward), colour = "grey55", size = 3.5) +
+  geom_sf(data = sites_utm, colour = "#010C80", size = 2.5) +
+  labs(title = "Kopano wards and sites", x = NULL, y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", colour = "#010C80"))
+```
+
+::: {.callout-tip}
+## Same CRS, always
+
+Spatial operations between two layers only make sense when both use the same CRS, and `sf` stops with an error if they don't. Transform everything into one projected CRS at the start of a project, and the problem never comes up.
+:::
+
+## Spatial predicates
+
+An ordinary join matches rows on equal values, such as a site ID. A spatial join matches rows on a **spatial relationship**, called a predicate. The common ones are:
+
+| Predicate | True when |
+|:--|:--|
+| `st_intersects()` | the two features touch or overlap at all |
+| `st_within()` | the first feature is entirely inside the second |
+| `st_contains()` | the first feature entirely holds the second |
+| `st_is_within_distance()` | the features are closer than a given distance |
+
+Each returns, for every feature in the first layer, the row numbers of the matching features in the second.
+
+```{r}
+hits <- st_intersects(wards, sites_utm)
+hits[1:4]
+```
+
+Ward 1 holds site 6, ward 2 holds nothing, and so on. `lengths()` turns that list into a count per ward, which is often all you need:
+
+```{r}
+wards$n_sites <- lengths(hits)
+
+wards |> st_drop_geometry() |> select(ward, n_sites) |> head(6)
+```
+
+## Joining attributes by location
+
+`st_join()` works like `left_join()`, but it matches on location. By default it uses `st_intersects()`. Here each site picks up the name and population of the ward it sits in:
+
+```{r}
+sites_wards <- st_join(sites_utm, wards |> select(ward, population))
+
+sites_wards
+```
+
+The result keeps the sites' geometry, because sites came first. Swap the order and you'd get one row per ward–site pair with the wards' polygons, which is rarely what you want.
+
+Now it's ordinary `dplyr` again. Drop the geometry to summarise faster, then add the totals back onto the wards with a normal `left_join()`:
+
+```{r}
+ward_traffic <- sites_wards |>
+  st_drop_geometry() |>
+  group_by(ward) |>
+  summarise(traffic_tb = sum(traffic_tb))
+
+wards <- wards |>
+  left_join(ward_traffic, by = "ward") |>
+  mutate(
+    traffic_tb      = coalesce(traffic_tb, 0),
+    people_per_site = if_else(n_sites > 0, round(population / n_sites), NA)
+  )
+
+wards |> st_drop_geometry() |> arrange(desc(people_per_site)) |> head(5)
+```
+
+`coalesce()` replaces the `NA` for wards with no site by zero. `people_per_site` stays `NA` there, because dividing by zero sites isn't a useful number.
+
+## A choropleth map
+
+A choropleth shades each area by a value. It's the standard way to show a ward-level figure, as long as you remember that big areas draw the eye whatever their value.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5.5
+#| fig-alt: "Choropleth map of the twelve Kopano wards shaded by people per site, from light to dark navy. Four wards have no site and are shown in grey."
+ggplot(wards) +
+  geom_sf(aes(fill = people_per_site), colour = "white", linewidth = 0.8) +
+  geom_sf_text(aes(label = ward), colour = "grey25", size = 3.2) +
+  geom_sf(data = sites_utm, colour = "black", size = 1.5) +
+  scale_fill_gradient(
+    low = "#DDE1F3", high = "#010C80", na.value = "grey85",
+    labels = scales::label_comma(), name = "People per site"
+  ) +
+  labs(
+    title = "Where each site serves the most people",
+    subtitle = "Made-up population. Grey wards have no site at all.",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", colour = "#010C80"))
+```
+
+The darkest wards and the grey ones are where a planner would look first. Module 4 turns that hunch into a ranked list.
+
+## Filtering by location
+
+Sometimes you only want the features that meet a condition, without adding any columns. `st_filter()` keeps the rows of one layer that relate to another:
+
+```{r}
+north <- wards |> filter(ward %in% c("W09", "W10", "W11", "W12"))
+
+sites_utm |>
+  st_filter(north) |>
+  st_drop_geometry()
+```
+
+## Exercises
+
+::: {.callout-note}
+## Exercise 3.1
+
+List the wards that have no site, with their populations. How many people live in them in total?
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 3.1
+
+```{r}
+empty <- wards |>
+  st_drop_geometry() |>
+  filter(n_sites == 0) |>
+  select(ward, population)
+
+empty
+sum(empty$population)
+```
+:::
+
+::: {.callout-note}
+## Exercise 3.2
+
+Count the sites of each technology in each ward. Show the result as one row per ward, with a column for each technology. Hint: `count()`, then `tidyr::pivot_wider()`.
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 3.2
+
+```{r}
+sites_wards |>
+  st_drop_geometry() |>
+  count(ward, tech) |>
+  tidyr::pivot_wider(names_from = tech, values_from = n, values_fill = 0)
+```
+:::
+
+::: {.callout-note}
+## Exercise 3.3
+
+Using `st_is_within_distance()`, count how many sites lie within 4 km of each ward's centre point. Which wards have no site within 4 km of their centre? Hint: `st_centroid(wards)` gives the centre points.
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 3.3
+
+```{r}
+near <- st_is_within_distance(st_centroid(wards), sites_utm, dist = 4000)
+
+wards |>
+  st_drop_geometry() |>
+  mutate(sites_within_4km = lengths(near)) |>
+  filter(sites_within_4km == 0) |>
+  select(ward, population)
+```
+:::
+
+## What's next
+
+You can now combine layers by location and summarise by area. In the [capstone](04-coverage-capstone.qmd) you'll put all of it together to find villages without coverage and rank where new sites would help most.
+
+[Module 4: Capstone →](04-coverage-capstone.qmd){.btn-ds-navy}

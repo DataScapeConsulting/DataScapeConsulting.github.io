@@ -12,7 +12,8 @@ index.qmd                   home page
 consulting.qmd              consulting services
 training/index.qmd          training overview
 training/r-intermediate/    free course: 4 modules + course home (CC BY-SA 4.0)
-tutorials/                  tutorial listing + "Summarising cell-site KPIs with dplyr and ggplot2"
+training/spatial-r/         free course: spatial data in R with sf, 4 modules + course home (CC BY-SA 4.0)
+tutorials/                  tutorial listing + 3 tutorials (cell-site KPIs, property-roll joins, reshaping KPI exports)
 blog/                       blog listing + a sample post
 about.qmd, contact.qmd, 404.qmd
 .github/workflows/publish.yml   GitHub Actions workflow that publishes to GitHub Pages
@@ -25,7 +26,7 @@ TODO.md                     the details still to fill in (kept out of git by .gi
 You need [Quarto](https://quarto.org/docs/get-started/) (1.6 or newer) and R with these packages:
 
 ```r
-install.packages(c("rmarkdown", "knitr", "dplyr", "tidyr", "ggplot2"))
+install.packages(c("rmarkdown", "knitr", "dplyr", "tidyr", "ggplot2", "sf", "units", "scales"))
 ```
 
 Then, in this folder:

@@ -57,6 +57,15 @@ website:
         - training/r-intermediate/02-decisions.qmd
         - training/r-intermediate/03-loops.qmd
         - training/r-intermediate/04-lists-and-capstone.qmd
+    - id: spatial-r
+      title: "Spatial data in R"
+      style: docked
+      contents:
+        - training/spatial-r/index.qmd
+        - training/spatial-r/01-simple-features.qmd
+        - training/spatial-r/02-crs-distance.qmd
+        - training/spatial-r/03-spatial-joins.qmd
+        - training/spatial-r/04-coverage-capstone.qmd
 
   page-footer:
     left: |

@@ -1,0 +1,306 @@
+---
+title: "4. Capstone: finding coverage gaps"
+description: "Combine buffers, spatial joins and a simple loop in R to find villages outside coverage and rank candidate sites by the households they would reach."
+---
+
+::: {.ds-module-meta}
+Module 4 of 4 · About 60 minutes · [Course home](index.qmd)
+:::
+
+## The brief
+
+A planning team in Kopano asks a simple question: **where should the next three sites go?** They want the answer as a short, ranked list with the number of households each new site would bring into coverage, and a map that shows why.
+
+You'll answer it with nothing but what you've learned in this course: buffers, unions, predicates, spatial joins and a loop.
+
+::: {.callout-note}
+## A deliberately simple model
+
+Real coverage depends on terrain, buildings, antenna height, frequency and much more, and is predicted with radio planning tools. Here a site "covers" everything within a fixed distance that depends on its technology. That's crude, but it's a reasonable first screen, and the method stays the same when you swap in a proper coverage layer.
+:::
+
+## Setup
+
+The sites, wards and CRS are the same as in module 3.
+
+```{r}
+library(sf)
+library(dplyr)
+library(ggplot2)
+
+kopano_crs <- 32735
+
+sites_utm <- tibble(
+  site = sprintf("KP%02d", 1:10),
+  tech = c("4G", "4G", "3G", "4G", "5G", "4G", "3G", "4G", "4G", "5G"),
+  lon  = c(27.952, 27.987, 28.031, 28.064, 27.998, 27.941, 28.083, 28.019, 27.969, 28.046),
+  lat  = c(-15.402, -15.371, -15.388, -15.419, -15.433, -15.452, -15.347, -15.468, -15.336, -15.361)
+) |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
+  st_transform(kopano_crs)
+
+district <- st_bbox(c(xmin = 27.90, ymin = -15.50, xmax = 28.12, ymax = -15.30), crs = st_crs(4326)) |>
+  st_as_sfc() |>
+  st_transform(kopano_crs)
+
+set.seed(42)
+wards <- st_make_grid(district, n = c(4, 3)) |>
+  st_sf(geometry = _) |>
+  mutate(ward = sprintf("W%02d", row_number()), population = round(runif(n(), 4000, 18000), -2))
+```
+
+## Step 1: villages
+
+People don't spread evenly. They gather in villages, and villages gather along roads and rivers. We'll simulate that: pick eight cluster centres at random inside the district, scatter villages around each, add some isolated homesteads, and give every village a number of households.
+
+```{r}
+set.seed(7)
+
+centres <- st_coordinates(st_sample(district, 8))
+cluster_sizes <- sample(8:22, 8, replace = TRUE)
+
+clustered <- tibble(
+  x = rep(centres[, "X"], cluster_sizes) + rnorm(sum(cluster_sizes), sd = 1300),
+  y = rep(centres[, "Y"], cluster_sizes) + rnorm(sum(cluster_sizes), sd = 1300)
+)
+
+scattered <- as_tibble(st_coordinates(st_sample(district, 30))) |>
+  rename(x = X, y = Y)
+
+villages <- bind_rows(clustered, scattered) |>
+  st_as_sf(coords = c("x", "y"), crs = kopano_crs) |>
+  st_filter(district) |>
+  mutate(
+    village    = sprintf("V%03d", row_number()),
+    households = round(rlnorm(n(), meanlog = log(55), sdlog = 0.6))
+  )
+
+nrow(villages)
+sum(villages$households)
+```
+
+`st_filter(district)` throws away any village that the random scatter pushed outside the district boundary.
+
+## Step 2: today's coverage
+
+Each technology gets an assumed range. Looking up `tech_range[tech]` gives every site its own distance, and `st_buffer()` accepts one distance per feature. `st_union()` then merges the circles into a single coverage area.
+
+```{r}
+tech_range <- c("3G" = 3500, "4G" = 3000, "5G" = 1500)
+
+sites_utm <- sites_utm |>
+  mutate(range_m = unname(tech_range[tech]))
+
+coverage <- st_union(st_buffer(sites_utm, dist = sites_utm$range_m))
+
+villages <- villages |>
+  mutate(covered = lengths(st_intersects(villages, coverage)) > 0)
+
+villages |>
+  st_drop_geometry() |>
+  group_by(covered) |>
+  summarise(villages = n(), households = sum(households)) |>
+  mutate(share = scales::percent(households / sum(households), accuracy = 1))
+```
+
+That's the headline number for the planning team: the share of households outside coverage today.
+
+## Step 3: where are the gaps?
+
+A spatial join tells us which ward each village is in, so we can rank wards by uncovered households.
+
+```{r}
+gaps_by_ward <- villages |>
+  st_join(wards |> select(ward)) |>
+  st_drop_geometry() |>
+  filter(!covered) |>
+  group_by(ward) |>
+  summarise(villages = n(), households = sum(households)) |>
+  arrange(desc(households))
+
+gaps_by_ward
+```
+
+## Step 4: candidate sites
+
+Candidate locations would normally come from a list of available land, towers or rooftops. We'll use a regular grid of points 1.5 km apart, and drop any that are within 2 km of an existing site, since a new site right next to an old one adds little.
+
+```{r}
+candidates <- st_make_grid(district, cellsize = 1500, what = "centers") |>
+  st_sf(geometry = _) |>
+  mutate(candidate = sprintf("C%03d", row_number()))
+
+too_close <- lengths(st_is_within_distance(candidates, sites_utm, dist = 2000)) > 0
+candidates <- candidates[!too_close, ]
+
+nrow(candidates)
+```
+
+## Step 5: rank them, one at a time
+
+For each candidate, we count the **uncovered** households within a new 4G site's 3 km range. But we can't just take the top three: two neighbouring candidates often reach the same villages, and counting those households twice would oversell the plan.
+
+The fix is a **greedy** loop, exactly like the loops in our Intermediate R course. Pick the best candidate, mark its villages as covered, recalculate, and repeat.
+
+```{r}
+uncovered <- filter(villages, !covered)
+reach <- st_is_within_distance(candidates, uncovered, dist = 3000)
+
+taken <- rep(FALSE, nrow(uncovered))
+picks <- vector("list", 3)
+
+for (k in 1:3) {
+  gain <- vapply(reach, function(idx) sum(uncovered$households[idx[!taken[idx]]]), numeric(1))
+  best <- which.max(gain)
+
+  picks[[k]] <- tibble(
+    rank        = k,
+    candidate   = candidates$candidate[best],
+    new_villages = sum(!taken[reach[[best]]]),
+    households  = gain[best]
+  )
+
+  taken[reach[[best]]] <- TRUE
+}
+
+plan <- bind_rows(picks) |>
+  mutate(
+    cumulative_households = cumsum(households),
+    coverage_after = scales::percent(
+      (sum(villages$households[villages$covered]) + cumulative_households) / sum(villages$households),
+      accuracy = 1
+    )
+  )
+
+plan
+```
+
+Each row only counts households that the earlier picks haven't already reached, so the numbers add up honestly. The last column is the share of all households in coverage once that site and the ones above it are built.
+
+## Step 6: the map
+
+The map is what the planning meeting will remember, so it needs to make one point: **the new sites sit where the uncovered households are.**
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6.5
+#| fig-alt: "Map of Kopano showing today's coverage as a light shaded area, villages as dots sized by households, with uncovered villages in orange and covered ones in grey. Three numbered navy squares mark the recommended new sites, each sitting among clusters of orange villages."
+new_sites <- candidates |>
+  inner_join(plan, by = "candidate")
+
+ggplot() +
+  geom_sf(data = wards, fill = NA, colour = "grey80") +
+  geom_sf(data = coverage, fill = "#010C80", alpha = 0.08, colour = NA) +
+  geom_sf(data = villages, aes(size = households, colour = covered), alpha = 0.8) +
+  geom_sf(data = sites_utm, shape = 17, size = 2.5, colour = "grey20") +
+  geom_sf(data = st_buffer(new_sites, 3000), fill = NA, colour = "#010C80", linetype = "dashed") +
+  geom_sf(data = new_sites, shape = 22, size = 6, fill = "#010C80", colour = "white") +
+  geom_sf_text(data = new_sites, aes(label = rank), colour = "white", size = 3.5, fontface = "bold") +
+  scale_colour_manual(values = c(`TRUE` = "grey60", `FALSE` = "#D55E00"),
+                      labels = c(`TRUE` = "Covered", `FALSE` = "Not covered"), name = NULL) +
+  scale_size_continuous(range = c(0.8, 4), name = "Households") +
+  labs(
+    title = "Three new sites would reach most of the uncovered villages",
+    subtitle = "Kopano (made-up data). Triangles: existing sites. Numbered squares: recommended new sites, in order.",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(plot.title = element_text(face = "bold", colour = "#010C80"), legend.position = "right")
+```
+
+## What you'd hand over
+
+For the planning team, the deliverable is the `plan` table, the map, and a sentence on the method and its limits. Something like:
+
+> Today `r scales::percent(sum(villages$households[!villages$covered]) / sum(villages$households), accuracy = 1)` of Kopano's households are outside coverage. Building the three candidate sites in the table, in order, would bring about `r scales::comma(max(plan$cumulative_households), accuracy = 10)` more households into coverage and lift coverage to `r last(plan$coverage_after)`. Coverage is estimated with fixed ranges by technology, so the next step is to check these three locations with a radio planning tool and a site survey.
+
+The numbers in that paragraph are written with inline R code, so they update by themselves if the data or the assumptions change.
+
+That last sentence matters. A good analysis says what it can't tell you.
+
+## Exercises
+
+::: {.callout-note}
+## Exercise 4.1
+
+Planners think the 3G range of 3.5 km is too generous. Rerun steps 2 and 5 with 3G at 2.5 km. Does the share of uncovered households change, and does the first pick change?
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 4.1
+
+The cleanest way is to wrap steps 2 and 5 in a function, which is the main lesson of this exercise.
+
+```{r}
+plan_sites <- function(villages, sites, candidates, ranges, new_range = 3000, n_picks = 3) {
+  cov <- st_union(st_buffer(sites, dist = unname(ranges[sites$tech])))
+
+  covered <- lengths(st_intersects(villages, cov)) > 0
+  unc <- villages[!covered, ]
+  reach <- st_is_within_distance(candidates, unc, dist = new_range)
+  taken <- rep(FALSE, nrow(unc))
+  out <- vector("list", n_picks)
+
+  for (k in seq_len(n_picks)) {
+    gain <- vapply(reach, function(idx) sum(unc$households[idx[!taken[idx]]]), numeric(1))
+    best <- which.max(gain)
+    out[[k]] <- tibble(rank = k, candidate = candidates$candidate[best], households = gain[best])
+    taken[reach[[best]]] <- TRUE
+  }
+
+  list(
+    uncovered_share = sum(villages$households[!covered]) / sum(villages$households),
+    plan = bind_rows(out)
+  )
+}
+
+shorter_3g <- plan_sites(villages, sites_utm, candidates, c("3G" = 2500, "4G" = 3000, "5G" = 1500))
+scales::percent(shorter_3g$uncovered_share, accuracy = 1)
+shorter_3g$plan
+```
+
+With a shorter 3G range, slightly more households are uncovered, and the first pick moves to a neighbouring grid point. The second and third picks stay the same, which is a good sign: the recommendation doesn't hang on one uncertain assumption. Checking that is called a **sensitivity test**, and it's worth doing before any plan goes to a decision-maker.
+:::
+
+::: {.callout-note}
+## Exercise 4.2
+
+The budget might stretch to five sites. Using `plan_sites()` from the solution above, how many households does each extra site add? Where would you stop, and why?
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 4.2
+
+```{r}
+five <- plan_sites(villages, sites_utm, candidates, tech_range, n_picks = 5)
+five$plan
+```
+
+The gain usually falls with each pick, because the biggest gaps are filled first. A sensible place to stop is where the households gained no longer justify the cost of a site, which is a business number you'd ask the client for.
+:::
+
+::: {.callout-note}
+## Exercise 4.3
+
+Add a column to `plan` with the ward each new site falls in. Hint: join `new_sites` to `wards` by location.
+:::
+
+::: {.callout-note collapse="true"}
+## Solution 4.3
+
+```{r}
+new_sites |>
+  st_join(wards |> select(ward)) |>
+  st_drop_geometry() |>
+  select(rank, candidate, ward, households) |>
+  arrange(rank)
+```
+:::
+
+## Well done
+
+You've gone from a table of coordinates to a ranked, mapped recommendation. The same steps, with real boundaries, real demand data and a proper coverage layer, sit behind a lot of serious planning work in telecoms, health, retail and local government.
+
+Want to go further? Work through [*Geocomputation with R*](https://r.geocompx.org/), or [talk to us](../../contact.qmd) about a workshop that uses your organisation's own data.
+
+[Back to the course home](index.qmd){.btn-ds-navy}

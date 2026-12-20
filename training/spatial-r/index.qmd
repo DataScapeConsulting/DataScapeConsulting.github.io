@@ -1,0 +1,47 @@
+---
+title: "Spatial data in R: from coordinates to decisions"
+subtitle: "A free DataScape course"
+description: "Four modules that turn a spreadsheet of coordinates into maps, distances, spatial joins and a ranked list of places to act on, using R and the sf package."
+toc: true
+---
+
+Most organisations already hold location data without thinking of it that way: a site list with latitude and longitude columns, customer addresses, ward boundaries from the municipality, clinic or school locations. This course shows you how to **put those tables on a map and ask spatial questions of them** in R. Which ward is each site in? How far apart are they? Which villages fall outside every coverage area, and where would one more site help most?
+
+By the end you'll have worked through a small but complete analysis, from raw coordinates to a ranked shortlist you could put in front of a planning meeting.
+
+## Who it's for
+
+Analysts, engineers and planners who are comfortable with R basics and a little `dplyr`. If you've done our [Intermediate R course](../r-intermediate/index.qmd), you're ready. No GIS experience is needed.
+
+## The modules
+
+| Module | You'll learn to |
+|:--|:--|
+| [1. Points, lines and polygons](01-simple-features.qmd) | Turn a table of coordinates into an `sf` object, use `dplyr` on it, draw it with `ggplot2`, build lines and polygons, and save to a GeoPackage |
+| [2. Coordinate systems, distance and buffers](02-crs-distance.qmd) | Tell geographic from projected coordinates, pick a UTM zone, transform data, measure distances and areas, and draw buffers |
+| [3. Spatial joins: what is where?](03-spatial-joins.qmd) | Use spatial predicates, attach ward attributes to sites with `st_join()`, count and sum by area, and draw a choropleth map |
+| [4. Capstone: finding coverage gaps](04-coverage-capstone.qmd) | Combine everything to find uncovered villages and rank candidate sites by the households they would reach |
+
+Each module takes about 45 to 60 minutes, and each ends with exercises and hidden solutions.
+
+## How to follow along
+
+1. Install the packages once: `install.packages(c("sf", "dplyr", "ggplot2", "units"))`. On Windows and macOS `sf` installs ready to use. On Linux you may need the GDAL, GEOS and PROJ system libraries first; the [sf installation notes](https://r-spatial.github.io/sf/) explain how.
+2. Start a new project, and make one script per module.
+3. Run the setup chunk at the top of each module. Every module builds its own data, so you can start with any of them.
+
+All locations in this course belong to **Kopano, a made-up district**. Its coordinates sit in southern Africa so that the map projections behave as they would on a real project, but every site, ward and village is invented for teaching.
+
+## Further reading
+
+These are the sources we learned from and recommend next. The course text, examples and data are our own.
+
+- Robin Lovelace, Jakub Nowosad and Jannes Muenchow, [*Geocomputation with R*](https://r.geocompx.org/): the best free book on spatial analysis in R. Chapters 2 to 7 go much deeper into everything in this course.
+- The [`sf` package articles](https://r-spatial.github.io/sf/articles/), written by the package authors: start with [Simple Features for R](https://r-spatial.github.io/sf/articles/sf1.html).
+- Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund, [*R for Data Science* (2e)](https://r4ds.hadley.nz/), for the `dplyr` and `ggplot2` skills this course leans on.
+
+## Licence {#licence}
+
+This course is written by DataScape and shared under a [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/), like our other free training. You're free to share and adapt it, including commercially, as long as you credit DataScape and share your version under the same licence.
+
+[Start with module 1 →](01-simple-features.qmd){.btn-ds-navy}

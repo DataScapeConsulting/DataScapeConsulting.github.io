@@ -1,0 +1,210 @@
+---
+title: "Finding unbilled properties with dplyr joins"
+pagetitle: "Finding unbilled properties with dplyr joins"
+description: "Match a property roll to billing records in R, find properties nobody is billing, fix messy keys and catch duplicate accounts before they skew the total."
+date: "2026-12-20"
+author: "DataScape"
+categories: [R, dplyr, joins, municipal, tutorial]
+image: thumbnail.png
+image-alt: "Bar chart of four made-up suburbs showing estimated yearly rates not billed, with Riverside the largest"
+---
+
+Every town keeps at least two lists of the same properties: the **valuation roll**, which says what exists and what it's worth, and the **billing system**, which says who gets an invoice. When the two drift apart, money is lost quietly. This tutorial shows how to compare them in R with `dplyr` joins, using small, **made-up** data, and how to avoid the traps that make a join give the wrong answer without any warning.
+
+## Setup
+
+```{r}
+library(dplyr)
+library(ggplot2)
+```
+
+## Two tables that should agree
+
+The roll lists 40 properties, each with a stand number, suburb, land use and municipal value in rand.
+
+```{r}
+set.seed(11)
+
+roll <- tibble(
+  stand_no = sprintf("ST-%04d", 1:40),
+  suburb   = rep(c("Hillcrest", "Riverside", "Market", "Airport"), times = c(12, 12, 8, 8)),
+  land_use = sample(c("Residential", "Business"), 40, replace = TRUE, prob = c(0.8, 0.2)),
+  value    = round(rlnorm(40, meanlog = log(650000), sdlog = 0.5), -3)
+)
+
+head(roll)
+```
+
+The billing extract was typed in over many years by different people, so it has the usual problems. We'll build them in deliberately and then find them.
+
+```{r}
+billed_stands <- roll$stand_no[-c(5, 14, 15, 19, 22, 31, 36)]
+
+billing <- tibble(
+  account  = sprintf("AC%05d", seq_along(billed_stands) + 10000),
+  stand_no = billed_stands,
+  billed_yearly = round(roll$value[match(billed_stands, roll$stand_no)] * 0.011)
+)
+
+billing$stand_no[billing$stand_no == "ST-0003"] <- "st-0003"    # typed in lower case
+billing$stand_no[billing$stand_no == "ST-0020"] <- "ST-0020 "   # with a trailing space
+
+billing <- billing |>
+  bind_rows(
+    tibble(account = "AC20001", stand_no = "ST-0008", billed_yearly = 4100),  # second account on one stand
+    tibble(account = "AC20002", stand_no = "ST-0099", billed_yearly = 6800)   # stand not on the roll
+  )
+
+nrow(roll)
+nrow(billing)
+```
+
+## A first, naive join
+
+`left_join()` keeps every row of the first table and adds matching columns from the second. Rows with no match get `NA`.
+
+```{r}
+naive <- roll |>
+  left_join(billing, by = "stand_no")
+
+nrow(naive)
+sum(is.na(naive$account))
+```
+
+Two things are already wrong. The result has **41 rows**, one more than the roll, and nine properties look unbilled when we only removed seven. A join that changes the row count, or finds more gaps than you expect, is telling you something about the keys.
+
+## Diagnose the keys with anti-joins
+
+`anti_join()` returns the rows of the first table that have **no** match in the second. Run it in both directions: it's the quickest health check there is.
+
+```{r}
+roll |> anti_join(billing, by = "stand_no") |> select(stand_no, suburb)
+
+billing |> anti_join(roll, by = "stand_no")
+```
+
+The second list explains the extra gaps. `st-0003` and `ST-0020 ` are real stands written differently, and `ST-0099` doesn't exist on the roll at all, which is worth a question to the valuation office.
+
+## Clean the keys before you join
+
+Make the key consistent in both tables: trim spaces and use one case. Doing it in a small function means you apply exactly the same rule to both sides.
+
+```{r}
+clean_stand <- function(x) toupper(trimws(x))
+
+roll    <- roll    |> mutate(stand_no = clean_stand(stand_no))
+billing <- billing |> mutate(stand_no = clean_stand(stand_no))
+
+roll |> anti_join(billing, by = "stand_no") |> nrow()
+```
+
+Seven unbilled properties, as expected.
+
+## Catch duplicates with `relationship`
+
+The extra row came from stand `ST-0008`, which has two accounts. Sometimes that's legitimate, such as a block of flats with several meters. Often it's a mistake. Either way, you want to **know** rather than have the totals inflate silently.
+
+Since `dplyr` 1.1, you can state what you expect. If every stand should have at most one account, say so with `relationship = "one-to-one"`, and the join stops with an error when the data disagrees:
+
+```{r}
+#| error: true
+roll |>
+  left_join(billing, by = "stand_no", relationship = "one-to-one")
+```
+
+The error names the problem row. Find the duplicates directly with `count()`:
+
+```{r}
+billing |> count(stand_no) |> filter(n > 1)
+```
+
+Here we'll decide to add the two accounts' bills together, so each stand has one row, before joining. The important thing is that it's now a **decision**, written in the code, rather than an accident.
+
+```{r}
+billing_by_stand <- billing |>
+  group_by(stand_no) |>
+  summarise(accounts = n(), billed_yearly = sum(billed_yearly))
+
+matched <- roll |>
+  left_join(billing_by_stand, by = "stand_no", relationship = "one-to-one")
+
+nrow(matched)
+```
+
+## From gaps to rand
+
+Now we can answer the question a finance manager would ask: **how much is not being billed, and where?** We'll assume a rate of 1.1% of value a year, the same rate the billing data uses.
+
+```{r}
+rate <- 0.011
+
+unbilled <- matched |>
+  filter(is.na(billed_yearly)) |>
+  mutate(estimated_yearly = round(value * rate))
+
+unbilled |> select(stand_no, suburb, land_use, value, estimated_yearly)
+
+by_suburb <- unbilled |>
+  group_by(suburb) |>
+  summarise(properties = n(), estimated_yearly = sum(estimated_yearly)) |>
+  arrange(desc(estimated_yearly))
+
+by_suburb
+```
+
+`inner_join()` gives the opposite view, only properties that appear in both tables. It's useful for checking that billed amounts match the roll value:
+
+```{r}
+roll |>
+  inner_join(billing_by_stand, by = "stand_no") |>
+  mutate(expected = round(value * rate), gap = billed_yearly - expected) |>
+  filter(gap != 0)
+```
+
+Only `ST-0008`, the stand with two accounts, is billed more than its value suggests. That's the next thing to check.
+
+## One chart for the meeting
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-alt: "Horizontal bar chart of estimated yearly rates not billed, by suburb, for made-up data. Riverside has the largest amount, followed by Market, Airport and Hillcrest."
+ggplot(by_suburb, aes(estimated_yearly, reorder(suburb, estimated_yearly))) +
+  geom_col(fill = "#010C80", width = 0.6) +
+  geom_text(aes(label = paste0("R", scales::comma(estimated_yearly), "  (", properties, ")")),
+            hjust = -0.08, size = 3.8, colour = "grey20") +
+  scale_x_continuous(labels = scales::label_comma(prefix = "R"), expand = expansion(mult = c(0, 0.3))) +
+  labs(
+    title = "Rates not billed each year, by suburb",
+    subtitle = "Made-up data. Number of unbilled properties in brackets.",
+    x = NULL, y = NULL
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", colour = "#010C80"),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+```{r}
+#| include: false
+ggsave("thumbnail.png", width = 8, height = 4.5, dpi = 120, bg = "white")
+```
+
+## Recap
+
+| Question | Join |
+|:--|:--|
+| Keep every row of the main table, add what matches | `left_join()` |
+| Only rows found in both tables | `inner_join()` |
+| Rows in the first table with no match in the second | `anti_join()` |
+| Make sure keys don't repeat | `relationship = "one-to-one"` |
+
+Three habits will save you most join mistakes: check the row count before and after, run `anti_join()` both ways, and tell `dplyr` which relationship you expect.
+
+## Further reading
+
+- The [Joins chapter](https://r4ds.hadley.nz/joins.html) of *R for Data Science* (2e) by Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund, which covers keys, filtering joins and many-to-many matches in more depth.
+
+The text, data and code in this tutorial are our own. Want help reconciling your own registers, or a workshop for your team? [Get in touch](../../contact.qmd).

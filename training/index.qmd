@@ -16,7 +16,7 @@ Practical R for analysts and engineers who already know the basics and want to s
 
 ::::: {.column-screen .ds-band}
 :::: {style="max-width:1100px;margin:0 auto;"}
-## Free course
+## Free courses
 
 ::: {.ds-card style="max-width:760px;"}
 ### Intermediate R: functions, decisions and loops
@@ -30,6 +30,29 @@ Four modules that take you from running code line by line to writing your own to
 
 [Start the course](r-intermediate/index.qmd){.btn-ds-navy}
 :::
+
+::: {.ds-card style="max-width:760px;"}
+### Spatial data in R: from coordinates to decisions
+
+Four modules that turn a spreadsheet of coordinates into maps, distances and a ranked list of places to act on, using the `sf` package. Best taken after the Intermediate R course.
+
+1. [Points, lines and polygons](spatial-r/01-simple-features.qmd)
+2. [Coordinate systems, distance and buffers](spatial-r/02-crs-distance.qmd)
+3. [Spatial joins: what is where?](spatial-r/03-spatial-joins.qmd)
+4. [Capstone: finding coverage gaps](spatial-r/04-coverage-capstone.qmd)
+
+[Start the course](spatial-r/index.qmd){.btn-ds-navy}
+:::
+
+## Free tutorials
+
+Short, single-problem walk-throughs to practise with after a course:
+
+- [Summarising cell-site KPIs with dplyr and ggplot2](../tutorials/cell-kpis-dplyr/index.qmd)
+- [Finding unbilled properties with dplyr joins](../tutorials/unbilled-properties-joins/index.qmd)
+- [Reshaping wide KPI exports with tidyr](../tutorials/reshaping-kpi-exports-tidyr/index.qmd)
+
+[See all tutorials](../tutorials/index.qmd){.btn-ds-navy}
 
 ## Workshops for teams
 
