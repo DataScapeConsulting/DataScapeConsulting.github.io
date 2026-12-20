@@ -1,59 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://datascapeconsulting.github.io/tutorials/unbilled-properties-joins/</loc>
+    <lastmod>2026-12-20T12:16:42.663Z</lastmod>
+  </url>
+  <url>
     <loc>https://datascapeconsulting.github.io/tutorials/</loc>
-    <lastmod>2026-12-20T11:37:35.482Z</lastmod>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
   </url>
   <url>
-    <loc>https://datascapeconsulting.github.io/training/r-intermediate/</loc>
-    <lastmod>2026-12-20T11:37:35.482Z</lastmod>
+    <loc>https://datascapeconsulting.github.io/training/spatial-r/</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
   </url>
   <url>
-    <loc>https://datascapeconsulting.github.io/training/r-intermediate/03-loops.html</loc>
-    <lastmod>2026-12-20T11:37:35.482Z</lastmod>
+    <loc>https://datascapeconsulting.github.io/training/spatial-r/03-spatial-joins.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
   </url>
   <url>
-    <loc>https://datascapeconsulting.github.io/training/r-intermediate/01-functions.html</loc>
-    <lastmod>2026-12-20T11:37:35.482Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/</loc>
-    <lastmod>2026-12-20T11:37:35.481Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/consulting.html</loc>
-    <lastmod>2026-12-20T11:37:35.481Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/blog/five-questions-before-ai/</loc>
-    <lastmod>2026-12-20T11:37:35.481Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/about.html</loc>
-    <lastmod>2026-12-20T11:37:35.478Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/blog/</loc>
-    <lastmod>2026-12-20T11:37:35.481Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/contact.html</loc>
-    <lastmod>2026-12-20T11:37:35.481Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/training/</loc>
-    <lastmod>2026-12-20T11:37:35.481Z</lastmod>
-  </url>
-  <url>
-    <loc>https://datascapeconsulting.github.io/training/r-intermediate/02-decisions.html</loc>
-    <lastmod>2026-12-20T11:37:35.482Z</lastmod>
+    <loc>https://datascapeconsulting.github.io/training/spatial-r/01-simple-features.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
   </url>
   <url>
     <loc>https://datascapeconsulting.github.io/training/r-intermediate/04-lists-and-capstone.html</loc>
-    <lastmod>2026-12-20T11:37:35.482Z</lastmod>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/training/r-intermediate/02-decisions.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/training/</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/contact.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/blog/</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/about.html</loc>
+    <lastmod>2026-12-20T12:16:42.659Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/blog/five-questions-before-ai/</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/consulting.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/training/r-intermediate/01-functions.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/training/r-intermediate/03-loops.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/training/r-intermediate/</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/training/spatial-r/02-crs-distance.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/training/spatial-r/04-coverage-capstone.html</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
   </url>
   <url>
     <loc>https://datascapeconsulting.github.io/tutorials/cell-kpis-dplyr/</loc>
-    <lastmod>2026-12-20T11:37:35.482Z</lastmod>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datascapeconsulting.github.io/tutorials/reshaping-kpi-exports-tidyr/</loc>
+    <lastmod>2026-12-20T12:16:42.662Z</lastmod>
   </url>
 </urlset>

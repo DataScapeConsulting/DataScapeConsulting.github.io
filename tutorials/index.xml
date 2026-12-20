@@ -17,7 +17,1616 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Reshaping wide KPI exports with tidyr</title>
+  <dc:creator>DataScape </dc:creator>
+  <link>https://datascapeconsulting.github.io/tutorials/reshaping-kpi-exports-tidyr/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Reporting tools love wide tables: one row per site and a column for every week and every measure. They’re easy to read in a spreadsheet and awkward to analyse in R, because the week, which is data, is hidden inside the column names. This tutorial shows how to fix that with <code>tidyr</code>, chart the result, and turn it back into a wide table for a report, using a small <strong>made-up</strong> export.</p>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(dplyr)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(tidyr)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span></code></pre></div></div>
+</div>
+</section>
+<section id="a-typical-export" class="level2">
+<h2 class="anchored" data-anchor-id="a-typical-export">A typical export</h2>
+<p>Eight sites, six weeks, and two measures per week: traffic in gigabytes and the dropped-call rate in percent.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb2-2"></span>
+<span id="cb2-3">weeks <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">45</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span></span>
+<span id="cb2-4">sites <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sprintf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"NB%02d"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>)</span>
+<span id="cb2-5"></span>
+<span id="cb2-6">export <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tibble</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">site =</span> sites, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">region =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"North"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"South"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">each =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>))</span>
+<span id="cb2-7"></span>
+<span id="cb2-8"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> (w <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> weeks) {</span>
+<span id="cb2-9">  export[[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"w"</span>, w, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"_traffic_gb"</span>)]] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rlnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">900</span>), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>))</span>
+<span id="cb2-10">  export[[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"w"</span>, w, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"_drop_pct"</span>)]]   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">runif</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.9</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb2-11">}</span>
+<span id="cb2-12"></span>
+<span id="cb2-13"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># one site gets steadily worse, which is what we want the chart to reveal</span></span>
+<span id="cb2-14">export[export<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>site <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"NB05"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"w"</span>, weeks, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"_drop_pct"</span>)] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.list</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.8</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.3</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.8</span>))</span>
+<span id="cb2-15"></span>
+<span id="cb2-16"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># and one week is missing for one site, as happens when a counter fails</span></span>
+<span id="cb2-17">export<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>w48_traffic_gb[export<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>site <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"NB07"</span>] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span></span>
+<span id="cb2-18"></span>
+<span id="cb2-19">export</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 x 14
+  site  region w45_traffic_gb w45_drop_pct w46_traffic_gb w46_drop_pct
+  &lt;chr&gt; &lt;chr&gt;           &lt;dbl&gt;        &lt;dbl&gt;          &lt;dbl&gt;        &lt;dbl&gt;
+1 NB01  North             674         0.37            726         0.47
+2 NB02  North             824         0.72            971         0.77
+3 NB03  North             973         0.84            942         0.4 
+4 NB04  North             637         0.47            821         0.64
+5 NB05  South             954         0.6             676         0.8 
+6 NB06  South             908         0.31            741         0.46
+7 NB07  South             923         0.38           1299         0.33
+8 NB08  South            1258         0.36            956         0.36
+# i 8 more variables: w47_traffic_gb &lt;dbl&gt;, w47_drop_pct &lt;dbl&gt;,
+#   w48_traffic_gb &lt;dbl&gt;, w48_drop_pct &lt;dbl&gt;, w49_traffic_gb &lt;dbl&gt;,
+#   w49_drop_pct &lt;dbl&gt;, w50_traffic_gb &lt;dbl&gt;, w50_drop_pct &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>Fourteen columns for eight sites, and it grows by two every week. That’s the sign of a table that wants to be <strong>longer</strong>.</p>
+</section>
+<section id="what-tidy-means-here" class="level2">
+<h2 class="anchored" data-anchor-id="what-tidy-means-here">What “tidy” means here</h2>
+<p>In tidy data, every variable has its own column and every observation has its own row. Here the observations are site-weeks, and the variables are site, region, week, traffic and drop rate. So we want one row per site per week, with <code>traffic_gb</code> and <code>drop_pct</code> as columns.</p>
+</section>
+<section id="pivoting-longer" class="level2">
+<h2 class="anchored" data-anchor-id="pivoting-longer">Pivoting longer</h2>
+<p><code>pivot_longer()</code> takes a set of columns and stacks them into rows. The column names have two parts, the week and the measure, so we split them as we go.</p>
+<p>The first instinct is to split on the underscore with <code>names_sep = "_"</code>. But <code>traffic_gb</code> itself contains an underscore, so the names would split into three pieces, not two. A regular expression with <code>names_pattern</code> says exactly where the break is: the first group is <code>w</code> and some digits, and the second group is everything after the next underscore.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">tidy <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> export <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb4-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_longer</span>(</span>
+<span id="cb4-3">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">cols          =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">starts_with</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"w"</span>),</span>
+<span id="cb4-4">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_to      =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"week"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">".value"</span>),</span>
+<span id="cb4-5">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_pattern =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"w(</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\\</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">d+)_(.*)"</span>,</span>
+<span id="cb4-6">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_transform =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">week =</span> as.integer)</span>
+<span id="cb4-7">  )</span>
+<span id="cb4-8"></span>
+<span id="cb4-9">tidy</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 48 x 5
+   site  region  week traffic_gb drop_pct
+   &lt;chr&gt; &lt;chr&gt;  &lt;int&gt;      &lt;dbl&gt;    &lt;dbl&gt;
+ 1 NB01  North     45        674     0.37
+ 2 NB01  North     46        726     0.47
+ 3 NB01  North     47        778     0.76
+ 4 NB01  North     48       1329     0.68
+ 5 NB01  North     49        785     0.39
+ 6 NB01  North     50       1069     0.36
+ 7 NB02  North     45        824     0.72
+ 8 NB02  North     46        971     0.77
+ 9 NB02  North     47        721     0.48
+10 NB02  North     48        910     0.85
+# i 38 more rows</code></pre>
+</div>
+</div>
+<p>The special name <code>.value</code> tells <code>pivot_longer()</code> that the second part of each column name isn’t data. It’s the name of an output column. That’s why we get <code>traffic_gb</code> and <code>drop_pct</code> side by side rather than one long <code>value</code> column. <code>names_transform</code> turns the week into a number straight away, so it sorts properly.</p>
+<p>Eight sites times six weeks gives 48 rows:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(tidy)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 48</code></pre>
+</div>
+</div>
+</section>
+<section id="now-the-analysis-is-easy" class="level2">
+<h2 class="anchored" data-anchor-id="now-the-analysis-is-easy">Now the analysis is easy</h2>
+<p>With the week as a column, ordinary <code>dplyr</code> works. Which sites got worse over the six weeks?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">trend <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> tidy <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb8-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">group_by</span>(site) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb8-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summarise</span>(</span>
+<span id="cb8-4">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">first_drop =</span> drop_pct[week <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">min</span>(week)],</span>
+<span id="cb8-5">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">last_drop  =</span> drop_pct[week <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(week)],</span>
+<span id="cb8-6">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">change     =</span> last_drop <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> first_drop,</span>
+<span id="cb8-7">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">missing_traffic_weeks =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(traffic_gb))</span>
+<span id="cb8-8">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb8-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">desc</span>(change))</span>
+<span id="cb8-10"></span>
+<span id="cb8-11"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">head</span>(trend, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 x 5
+  site  first_drop last_drop change missing_traffic_weeks
+  &lt;chr&gt;      &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;                 &lt;int&gt;
+1 NB05        0.6       1.8    1.2                      0
+2 NB08        0.36      0.82   0.46                     0
+3 NB07        0.38      0.71   0.33                     1</code></pre>
+</div>
+</div>
+<p>The same tidy table also exposes the gap in the data: one site has a missing traffic week. In the wide export it was a single empty cell among 96.</p>
+</section>
+<section id="a-chart-that-makes-one-point" class="level2">
+<h2 class="anchored" data-anchor-id="a-chart-that-makes-one-point">A chart that makes one point</h2>
+<p>When one line matters, draw the others in grey and colour only that one. The reader sees the context and the exception at once.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1">worst <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> trend<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>site[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]</span>
+<span id="cb10-2"></span>
+<span id="cb10-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(tidy, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(week, drop_pct, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">group =</span> site)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(tidy, site <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!=</span> worst), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"grey75"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.8</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(tidy, site <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> worst), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#010C80"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.6</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(tidy, site <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> worst), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#010C80"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">annotate</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"text"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(weeks) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.15</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(tidy<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>drop_pct[tidy<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>site <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> worst]),</span>
+<span id="cb10-8">           <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> worst, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hjust =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#010C80"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fontface =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bold"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">breaks =</span> weeks, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Wk"</span>, weeks), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">expand =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expansion</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">add =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.2</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-10">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> \(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(x, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-11">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(</span>
+<span id="cb10-12">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste</span>(worst, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"is the only site getting steadily worse"</span>),</span>
+<span id="cb10-13">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">subtitle =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Weekly dropped-call rate, made-up data for eight sites"</span>,</span>
+<span id="cb10-14">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span></span>
+<span id="cb10-15">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-16">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-17">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">face =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bold"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#010C80"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>())</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://datascapeconsulting.github.io/tutorials/reshaping-kpi-exports-tidyr/index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" alt="Line chart of weekly dropped-call rate for eight made-up sites over weeks 45 to 50. Seven sites stay between about 0.3 and 0.9 percent, shown in grey. Site NB05, in navy, climbs from 0.6 to 1.8 percent." width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="pivoting-wider-for-the-report" class="level2">
+<h2 class="anchored" data-anchor-id="pivoting-wider-for-the-report">Pivoting wider for the report</h2>
+<p>Reports still want wide tables, just a different wide table from the one we started with. <code>pivot_wider()</code> is the reverse of <code>pivot_longer()</code>: it spreads one column’s values across new columns.</p>
+<p>Here’s weekly traffic per region in terabytes, with the weeks across the top:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1">tidy <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb11-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">group_by</span>(region, week) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb11-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">traffic_tb =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(traffic_gb, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1024</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">.groups =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drop"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb11-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_from =</span> week, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_from =</span> traffic_tb, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_prefix =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Wk "</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 x 7
+  region `Wk 45` `Wk 46` `Wk 47` `Wk 48` `Wk 49` `Wk 50`
+  &lt;chr&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+1 North     3.04    3.38    3.9     3.96    3.22    4.13
+2 South     3.95    3.59    3.77    2.61    2.82    3.96</code></pre>
+</div>
+</div>
+<p><code>names_prefix</code> stops the new column names from being bare numbers, which R handles awkwardly. And because we summed with <code>na.rm = TRUE</code>, the missing week for NB07 counts as zero in the South total. In a real report you’d say so in a footnote, or flag the week as incomplete instead.</p>
+</section>
+<section id="a-second-shape-one-column-per-site" class="level2">
+<h2 class="anchored" data-anchor-id="a-second-shape-one-column-per-site">A second shape: one column per site</h2>
+<p>Sometimes you want the opposite orientation, for example to compare a few sites side by side week by week:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1">tidy <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb13-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(site <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"NB01"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"NB05"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb13-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(week, site, drop_pct) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb13-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names_from =</span> site, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">values_from =</span> drop_pct)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 x 3
+   week  NB01  NB05
+  &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;
+1    45  0.37   0.6
+2    46  0.47   0.8
+3    47  0.76   1  
+4    48  0.68   1.3
+5    49  0.39   1.5
+6    50  0.36   1.8</code></pre>
+</div>
+</div>
+<p>From one tidy table you can build any of these shapes in a single step. That’s the real reason to pivot longer first.</p>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">You have</th>
+<th style="text-align: left;">You want</th>
+<th style="text-align: left;">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Data hidden in column names</td>
+<td style="text-align: left;">One row per observation</td>
+<td style="text-align: left;"><code>pivot_longer()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Column names with several parts</td>
+<td style="text-align: left;">Separate columns for each part</td>
+<td style="text-align: left;"><code>names_to</code> with <code>names_pattern</code> or <code>names_sep</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Measures stacked in rows</td>
+<td style="text-align: left;">A column per measure</td>
+<td style="text-align: left;"><code>.value</code> in <code>names_to</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tidy data</td>
+<td style="text-align: left;">A wide report table</td>
+<td style="text-align: left;"><code>pivot_wider()</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li>The <a href="https://tidyr.tidyverse.org/articles/pivot.html">pivoting vignette</a> from the <code>tidyr</code> documentation, with many more patterns for messy column names.</li>
+<li>The <a href="https://r4ds.hadley.nz/data-tidy.html">Data tidying chapter</a> of <em>R for Data Science</em> (2e) by Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund.</li>
+</ul>
+<p>The text, data and code in this tutorial are our own. If you’ve just finished our <a href="../../training/r-intermediate/index.html">Intermediate R course</a>, notice how the loop that built the made-up export is exactly the kind of loop from module 3. Need reporting like this built on your own exports? <a href="../../contact.html">Get in touch</a>.</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+  <category>R</category>
+  <category>tidyr</category>
+  <category>ggplot2</category>
+  <category>telecom</category>
+  <category>tutorial</category>
+  <guid>https://datascapeconsulting.github.io/tutorials/reshaping-kpi-exports-tidyr/</guid>
+  <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://datascapeconsulting.github.io/tutorials/reshaping-kpi-exports-tidyr/thumbnail.png" medium="image" type="image/png" height="86" width="144"/>
+</item>
+<item>
+  <title>Finding unbilled properties with dplyr joins</title>
+  <dc:creator>DataScape </dc:creator>
+  <link>https://datascapeconsulting.github.io/tutorials/unbilled-properties-joins/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Every town keeps at least two lists of the same properties: the <strong>valuation roll</strong>, which says what exists and what it’s worth, and the <strong>billing system</strong>, which says who gets an invoice. When the two drift apart, money is lost quietly. This tutorial shows how to compare them in R with <code>dplyr</code> joins, using small, <strong>made-up</strong> data, and how to avoid the traps that make a join give the wrong answer without any warning.</p>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(dplyr)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span></code></pre></div></div>
+</div>
+</section>
+<section id="two-tables-that-should-agree" class="level2">
+<h2 class="anchored" data-anchor-id="two-tables-that-should-agree">Two tables that should agree</h2>
+<p>The roll lists 40 properties, each with a stand number, suburb, land use and municipal value in rand.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb2-2"></span>
+<span id="cb2-3">roll <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tibble</span>(</span>
+<span id="cb2-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">stand_no =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sprintf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ST-%04d"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>),</span>
+<span id="cb2-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">suburb   =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Hillcrest"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Riverside"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Market"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Airport"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">times =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>)),</span>
+<span id="cb2-6">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">land_use =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sample</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Residential"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Business"</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">replace =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">prob =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.8</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.2</span>)),</span>
+<span id="cb2-7">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value    =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rlnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">meanlog =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">650000</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sdlog =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>), <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb2-8">)</span>
+<span id="cb2-9"></span>
+<span id="cb2-10"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">head</span>(roll)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 x 4
+  stand_no suburb    land_use     value
+  &lt;chr&gt;    &lt;chr&gt;     &lt;chr&gt;        &lt;dbl&gt;
+1 ST-0001  Hillcrest Residential 462000
+2 ST-0002  Hillcrest Residential 645000
+3 ST-0003  Hillcrest Residential 521000
+4 ST-0004  Hillcrest Residential 775000
+5 ST-0005  Hillcrest Residential 674000
+6 ST-0006  Hillcrest Business    652000</code></pre>
+</div>
+</div>
+<p>The billing extract was typed in over many years by different people, so it has the usual problems. We’ll build them in deliberately and then find them.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">billed_stands <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> roll<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>stand_no[<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">19</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">31</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">36</span>)]</span>
+<span id="cb4-2"></span>
+<span id="cb4-3">billing <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tibble</span>(</span>
+<span id="cb4-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">account  =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sprintf</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AC%05d"</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">seq_along</span>(billed_stands) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10000</span>),</span>
+<span id="cb4-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">stand_no =</span> billed_stands,</span>
+<span id="cb4-6">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">billed_yearly =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(roll<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>value[<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">match</span>(billed_stands, roll<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>stand_no)] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.011</span>)</span>
+<span id="cb4-7">)</span>
+<span id="cb4-8"></span>
+<span id="cb4-9">billing<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>stand_no[billing<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>stand_no <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ST-0003"</span>] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"st-0003"</span>    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># typed in lower case</span></span>
+<span id="cb4-10">billing<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>stand_no[billing<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>stand_no <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ST-0020"</span>] <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ST-0020 "</span>   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># with a trailing space</span></span>
+<span id="cb4-11"></span>
+<span id="cb4-12">billing <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> billing <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb4-13">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bind_rows</span>(</span>
+<span id="cb4-14">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tibble</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">account =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AC20001"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">stand_no =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ST-0008"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">billed_yearly =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4100</span>),  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># second account on one stand</span></span>
+<span id="cb4-15">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">tibble</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">account =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"AC20002"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">stand_no =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ST-0099"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">billed_yearly =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6800</span>)   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># stand not on the roll</span></span>
+<span id="cb4-16">  )</span>
+<span id="cb4-17"></span>
+<span id="cb4-18"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(roll)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 40</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(billing)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 35</code></pre>
+</div>
+</div>
+</section>
+<section id="a-first-naive-join" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-naive-join">A first, naive join</h2>
+<p><code>left_join()</code> keeps every row of the first table and adds matching columns from the second. Rows with no match get <code>NA</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">naive <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> roll <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb8-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">left_join</span>(billing, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stand_no"</span>)</span>
+<span id="cb8-3"></span>
+<span id="cb8-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(naive)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 41</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(naive<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>account))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9</code></pre>
+</div>
+</div>
+<p>Two things are already wrong. The result has <strong>41 rows</strong>, one more than the roll, and nine properties look unbilled when we only removed seven. A join that changes the row count, or finds more gaps than you expect, is telling you something about the keys.</p>
+</section>
+<section id="diagnose-the-keys-with-anti-joins" class="level2">
+<h2 class="anchored" data-anchor-id="diagnose-the-keys-with-anti-joins">Diagnose the keys with anti-joins</h2>
+<p><code>anti_join()</code> returns the rows of the first table that have <strong>no</strong> match in the second. Run it in both directions: it’s the quickest health check there is.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1">roll <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anti_join</span>(billing, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stand_no"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(stand_no, suburb)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9 x 2
+  stand_no suburb   
+  &lt;chr&gt;    &lt;chr&gt;    
+1 ST-0003  Hillcrest
+2 ST-0005  Hillcrest
+3 ST-0014  Riverside
+4 ST-0015  Riverside
+5 ST-0019  Riverside
+6 ST-0020  Riverside
+7 ST-0022  Riverside
+8 ST-0031  Market   
+9 ST-0036  Airport  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1">billing <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anti_join</span>(roll, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stand_no"</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 x 3
+  account stand_no   billed_yearly
+  &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;
+1 AC10003 "st-0003"           5731
+2 AC10016 "ST-0020 "          6006
+3 AC20002 "ST-0099"           6800</code></pre>
+</div>
+</div>
+<p>The second list explains the extra gaps. <code>st-0003</code> and <code>ST-0020</code> are real stands written differently, and <code>ST-0099</code> doesn’t exist on the roll at all, which is worth a question to the valuation office.</p>
+</section>
+<section id="clean-the-keys-before-you-join" class="level2">
+<h2 class="anchored" data-anchor-id="clean-the-keys-before-you-join">Clean the keys before you join</h2>
+<p>Make the key consistent in both tables: trim spaces and use one case. Doing it in a small function means you apply exactly the same rule to both sides.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1">clean_stand <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toupper</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">trimws</span>(x))</span>
+<span id="cb16-2"></span>
+<span id="cb16-3">roll    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> roll    <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">stand_no =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">clean_stand</span>(stand_no))</span>
+<span id="cb16-4">billing <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> billing <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">stand_no =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">clean_stand</span>(stand_no))</span>
+<span id="cb16-5"></span>
+<span id="cb16-6">roll <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anti_join</span>(billing, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stand_no"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>()</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7</code></pre>
+</div>
+</div>
+<p>Seven unbilled properties, as expected.</p>
+</section>
+<section id="catch-duplicates-with-relationship" class="level2">
+<h2 class="anchored" data-anchor-id="catch-duplicates-with-relationship">Catch duplicates with <code>relationship</code></h2>
+<p>The extra row came from stand <code>ST-0008</code>, which has two accounts. Sometimes that’s legitimate, such as a block of flats with several meters. Often it’s a mistake. Either way, you want to <strong>know</strong> rather than have the totals inflate silently.</p>
+<p>Since <code>dplyr</code> 1.1, you can state what you expect. If every stand should have at most one account, say so with <code>relationship = "one-to-one"</code>, and the join stops with an error when the data disagrees:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1">roll <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb18-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">left_join</span>(billing, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stand_no"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">relationship =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"one-to-one"</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `left_join()`:
+! Each row in `x` must match at most 1 row in `y`.
+i Row 8 of `x` matches multiple rows in `y`.</code></pre>
+</div>
+</div>
+<p>The error names the problem row. Find the duplicates directly with <code>count()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1">billing <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">count</span>(stand_no) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 x 2
+  stand_no     n
+  &lt;chr&gt;    &lt;int&gt;
+1 ST-0008      2</code></pre>
+</div>
+</div>
+<p>Here we’ll decide to add the two accounts’ bills together, so each stand has one row, before joining. The important thing is that it’s now a <strong>decision</strong>, written in the code, rather than an accident.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1">billing_by_stand <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> billing <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb22-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">group_by</span>(stand_no) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb22-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">accounts =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">n</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">billed_yearly =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(billed_yearly))</span>
+<span id="cb22-4"></span>
+<span id="cb22-5">matched <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> roll <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb22-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">left_join</span>(billing_by_stand, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stand_no"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">relationship =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"one-to-one"</span>)</span>
+<span id="cb22-7"></span>
+<span id="cb22-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(matched)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 40</code></pre>
+</div>
+</div>
+</section>
+<section id="from-gaps-to-rand" class="level2">
+<h2 class="anchored" data-anchor-id="from-gaps-to-rand">From gaps to rand</h2>
+<p>Now we can answer the question a finance manager would ask: <strong>how much is not being billed, and where?</strong> We’ll assume a rate of 1.1% of value a year, the same rate the billing data uses.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1">rate <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.011</span></span>
+<span id="cb24-2"></span>
+<span id="cb24-3">unbilled <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> matched <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb24-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(billed_yearly)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb24-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">estimated_yearly =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(value <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> rate))</span>
+<span id="cb24-6"></span>
+<span id="cb24-7">unbilled <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">select</span>(stand_no, suburb, land_use, value, estimated_yearly)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 7 x 5
+  stand_no suburb    land_use     value estimated_yearly
+  &lt;chr&gt;    &lt;chr&gt;     &lt;chr&gt;        &lt;dbl&gt;            &lt;dbl&gt;
+1 ST-0005  Hillcrest Residential 674000             7414
+2 ST-0014  Riverside Business    295000             3245
+3 ST-0015  Riverside Residential 421000             4631
+4 ST-0019  Riverside Residential 479000             5269
+5 ST-0022  Riverside Residential 657000             7227
+6 ST-0031  Market    Residential 965000            10615
+7 ST-0036  Airport   Residential 853000             9383</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1">by_suburb <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> unbilled <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb26-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">group_by</span>(suburb) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb26-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">properties =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">n</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">estimated_yearly =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(estimated_yearly)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb26-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">desc</span>(estimated_yearly))</span>
+<span id="cb26-5"></span>
+<span id="cb26-6">by_suburb</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 x 3
+  suburb    properties estimated_yearly
+  &lt;chr&gt;          &lt;int&gt;            &lt;dbl&gt;
+1 Riverside          4            20372
+2 Market             1            10615
+3 Airport            1             9383
+4 Hillcrest          1             7414</code></pre>
+</div>
+</div>
+<p><code>inner_join()</code> gives the opposite view, only properties that appear in both tables. It’s useful for checking that billed amounts match the roll value:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1">roll <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb28-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">inner_join</span>(billing_by_stand, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stand_no"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb28-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">expected =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(value <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> rate), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">gap =</span> billed_yearly <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> expected) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb28-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(gap <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 x 8
+  stand_no suburb    land_use     value accounts billed_yearly expected   gap
+  &lt;chr&gt;    &lt;chr&gt;     &lt;chr&gt;        &lt;dbl&gt;    &lt;int&gt;         &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;
+1 ST-0008  Hillcrest Residential 443000        2          8973     4873  4100</code></pre>
+</div>
+</div>
+<p>Only <code>ST-0008</code>, the stand with two accounts, is billed more than its value suggests. That’s the next thing to check.</p>
+</section>
+<section id="one-chart-for-the-meeting" class="level2">
+<h2 class="anchored" data-anchor-id="one-chart-for-the-meeting">One chart for the meeting</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(by_suburb, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(estimated_yearly, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reorder</span>(suburb, estimated_yearly))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb30-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#010C80"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb30-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"R"</span>, scales<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">comma</span>(estimated_yearly), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"  ("</span>, properties, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">")"</span>)),</span>
+<span id="cb30-4">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hjust =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.08</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.8</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"grey20"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb30-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> scales<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">label_comma</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">prefix =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"R"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">expand =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expansion</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mult =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb30-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(</span>
+<span id="cb30-7">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Rates not billed each year, by suburb"</span>,</span>
+<span id="cb30-8">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">subtitle =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Made-up data. Number of unbilled properties in brackets."</span>,</span>
+<span id="cb30-9">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span></span>
+<span id="cb30-10">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb30-11">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb30-12">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(</span>
+<span id="cb30-13">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">face =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bold"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#010C80"</span>),</span>
+<span id="cb30-14">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.major.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(),</span>
+<span id="cb30-15">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>()</span>
+<span id="cb30-16">  )</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://datascapeconsulting.github.io/tutorials/unbilled-properties-joins/index_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of estimated yearly rates not billed, by suburb, for made-up data. Riverside has the largest amount, followed by Market, Airport and Hillcrest." width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Join</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Keep every row of the main table, add what matches</td>
+<td style="text-align: left;"><code>left_join()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Only rows found in both tables</td>
+<td style="text-align: left;"><code>inner_join()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rows in the first table with no match in the second</td>
+<td style="text-align: left;"><code>anti_join()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Make sure keys don’t repeat</td>
+<td style="text-align: left;"><code>relationship = "one-to-one"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three habits will save you most join mistakes: check the row count before and after, run <code>anti_join()</code> both ways, and tell <code>dplyr</code> which relationship you expect.</p>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li>The <a href="https://r4ds.hadley.nz/joins.html">Joins chapter</a> of <em>R for Data Science</em> (2e) by Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund, which covers keys, filtering joins and many-to-many matches in more depth.</li>
+</ul>
+<p>The text, data and code in this tutorial are our own. Want help reconciling your own registers, or a workshop for your team? <a href="../../contact.html">Get in touch</a>.</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+  <category>R</category>
+  <category>dplyr</category>
+  <category>joins</category>
+  <category>municipal</category>
+  <category>tutorial</category>
+  <guid>https://datascapeconsulting.github.io/tutorials/unbilled-properties-joins/</guid>
+  <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://datascapeconsulting.github.io/tutorials/unbilled-properties-joins/thumbnail.png" medium="image" type="image/png" height="81" width="144"/>
+</item>
 <item>
   <title>Summarising cell-site KPIs with dplyr and ggplot2</title>
   <dc:creator>DataScape </dc:creator>
