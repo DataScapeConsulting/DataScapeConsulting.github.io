@@ -4,7 +4,7 @@
     "href": "tutorials/index.html",
     "title": "Tutorials",
     "section": "",
-    "text": "Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself."
+    "text": "Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself.\nThe tutorials are written for analysts and engineers who already know some R and want to work faster with real-world data: network counters, site lists and maps. Each one solves a single, practical problem from start to finish, explains why each step is there, and ends with a chart or table you could put in front of a decision-maker. They work well as extra practice after our R training."
   },
   {
     "objectID": "tutorials/index.html#all-tutorials",
@@ -385,7 +385,7 @@
     "href": "blog/index.html",
     "title": "Blog",
     "section": "",
-    "text": "Notes on research, methods and lessons from applying data science to telecoms and spatial problems."
+    "text": "Notes on research, methods and lessons from applying data science to telecoms and spatial problems.\nThe blog covers the practical side of this work: how to scope an AI project so it ends in a decision, how to check that a model holds up when engineers question it, and how to turn satellite imagery and open spatial data into maps people can act on. Posts are kept short and practical. If a post raises a question about your own data, get in touch."
   },
   {
     "objectID": "blog/index.html#all-posts",
