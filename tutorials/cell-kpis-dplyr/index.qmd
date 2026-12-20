@@ -1,10 +1,12 @@
 ---
 title: "Summarising cell-site KPIs with dplyr and ggplot2"
+pagetitle: "Cell-site KPIs with dplyr and ggplot2"
 description: "Group, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point."
 date: "2026-12-19"
 author: "DataScape"
 categories: [R, dplyr, ggplot2, telecom, tutorial]
 image: thumbnail.png
+image-alt: "Scatter chart of 12 sites showing that weaker signal (RSRP) goes with a higher dropped-call rate"
 ---
 
 If you've finished the [intermediate R course](../../training/r-intermediate/index.qmd), you know how to loop over groups by hand. This tutorial shows how `dplyr` does the same work in a few lines, using a small, **made-up** table of daily site KPIs.

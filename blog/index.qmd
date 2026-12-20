@@ -1,6 +1,6 @@
 ---
 title: "Blog"
-description: "Notes on AI for network operations, GeoAI, data visualisation and R."
+description: "Notes on AI for network operations, GeoAI, data visualisation and R, written for practitioners."
 listing:
   contents: "*/index.qmd"
   sort: "date desc"
@@ -16,5 +16,7 @@ toc: false
 ---
 
 Notes on research, methods and lessons from applying data science to telecoms and spatial problems.
+
+The blog covers the practical side of this work: how to scope an AI project so it ends in a decision, how to check that a model holds up when engineers question it, and how to turn satellite imagery and open spatial data into maps people can act on. Posts are kept short and practical. If a post raises a question about your own data, [get in touch](../contact.qmd).
 
 ## All posts {.ds-list-heading}

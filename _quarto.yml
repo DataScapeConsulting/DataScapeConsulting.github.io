@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: _seo/postrender.py
   render:
     - "*.qmd"
     - "!TODO.md"

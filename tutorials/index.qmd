@@ -1,6 +1,6 @@
 ---
 title: "Tutorials"
-description: "Step-by-step R tutorials with code you can copy and run."
+description: "Step-by-step R tutorials for network and spatial data, with code you can copy, run and adapt."
 listing:
   contents: "*/index.qmd"
   sort: "date desc"
@@ -16,5 +16,7 @@ toc: false
 ---
 
 Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself.
+
+The tutorials are written for analysts and engineers who already know some R and want to work faster with real-world data: network counters, site lists and maps. Each one solves a single, practical problem from start to finish, explains why each step is there, and ends with a chart or table you could put in front of a decision-maker. They work well as extra practice after our [R training](../training/index.qmd).
 
 ## All tutorials {.ds-list-heading}

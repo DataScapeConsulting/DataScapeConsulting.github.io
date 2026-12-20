@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-description: "Get in touch with DataScape about consulting, GeoAI or R training."
+description: "Get in touch with DataScape about AI consulting, GeoAI projects or R training for your team."
 toc: false
 title-block-style: none
 page-layout: full
@@ -10,7 +10,7 @@ page-layout: full
 :::: {.ds-inner}
 # Get in touch
 
-The best way to reach DataScape is by email. We'll usually reply with a couple of questions and an invitation to a short discovery call.
+The best way to reach DataScape is by email. We'll usually reply with a couple of questions and an invitation to a short discovery call. A rough description is a fine place to start: you don't need a finished brief or clean data before you write.
 
 ::: {.ds-actions}
 [DataScapeConsulting@protonmail.com](mailto:DataScapeConsulting@protonmail.com){.btn-ds}

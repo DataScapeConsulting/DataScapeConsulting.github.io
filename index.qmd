@@ -1,6 +1,6 @@
 ---
 title: "DataScape"
-pagetitle: "DataScape | GeoAI, decision intelligence and R training"
+pagetitle: "GeoAI, decision intelligence and R training"
 description: "GeoAI, decision intelligence and applied AI consulting for African markets, with practical R training, tutorials and a blog."
 page-layout: full
 toc: false
