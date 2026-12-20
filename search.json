@@ -4,7 +4,14 @@
     "href": "tutorials/index.html",
     "title": "Tutorials",
     "section": "",
-    "text": "Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nSummarising cell-site KPIs with dplyr and ggplot2\n\n\n\nR\n\ndplyr\n\nggplot2\n\ntelecom\n\ntutorial\n\n\n\n\nGroup, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point.\n\n\n\n\n\n\nDec 19, 2026\n\n4 min\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself."
+  },
+  {
+    "objectID": "tutorials/index.html#all-tutorials",
+    "href": "tutorials/index.html#all-tutorials",
+    "title": "Tutorials",
+    "section": "All tutorials",
+    "text": "All tutorials"
   },
   {
     "objectID": "training/r-intermediate/index.html",
@@ -231,7 +238,7 @@
     "href": "index.html#three-ways-to-work-with-datascape",
     "title": "DataScape",
     "section": "Three ways to work with DataScape",
-    "text": "Three ways to work with DataScape\n\n\n\n\nAI consulting\nScoping, building and checking machine learning for network operations and business decisions, from KPI analytics to reinforcement learning.\nSee consulting services →\n\n\n\n\n\nGeoAI and spatial intelligence\nSatellite imagery, building footprints and open data turned into maps and worklists that people can act on, for councils and network planners.\nSee GeoAI services →\n\n\n\n\n\nR training and mentoring\nHands-on courses and team workshops that take analysts from copy-and-paste scripts to clean, reusable R code.\nBrowse the training →"
+    "text": "Three ways to work with DataScape\n\n\nAI consulting\nScoping, building and checking machine learning for network operations and business decisions, from KPI analytics to reinforcement learning.\nSee consulting services →\n\n\nGeoAI and spatial intelligence\nSatellite imagery, building footprints and open data turned into maps and worklists that people can act on, for councils and network planners.\nSee GeoAI services →\n\n\nR training and mentoring\nHands-on courses and team workshops that take analysts from copy-and-paste scripts to clean, reusable R code.\nBrowse the training →"
   },
   {
     "objectID": "index.html#what-working-together-looks-like",
@@ -245,7 +252,7 @@
     "href": "index.html#from-the-blog-and-tutorials",
     "title": "DataScape",
     "section": "From the blog and tutorials",
-    "text": "From the blog and tutorials\n\n\n\n\n\n\n\n\n\n\nFive questions to ask before starting an AI project\n\n\n\nAI\n\ndecision intelligence\n\nproject scoping\n\n\n\nMost AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision.\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nSummarising cell-site KPIs with dplyr and ggplot2\n\n\n\nR\n\ndplyr\n\nggplot2\n\ntelecom\n\ntutorial\n\n\n\nGroup, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point.\n\n\n\nDec 19, 2026\n\n\n\n\n\n\nNo matching items\n\nAll tutorials · All blog posts"
+    "text": "From the blog and tutorials\n\n\n\n\n\n\n\n\n\n\nFive questions to ask before starting an AI project\n\n\n\nAI\n\ndecision intelligence\n\nproject scoping\n\n\n\n\nMost AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision.\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nSummarising cell-site KPIs with dplyr and ggplot2\n\n\n\nR\n\ndplyr\n\nggplot2\n\ntelecom\n\ntutorial\n\n\n\n\nGroup, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point.\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\nNo matching items\n\nAll tutorials · All blog posts"
   },
   {
     "objectID": "index.html#have-a-project-in-mind",
@@ -357,7 +364,7 @@
     "href": "about.html#how-we-work",
     "title": "About",
     "section": "How we work",
-    "text": "How we work\n\n\n\n\nDecision first\nWe start from the decision you need to make and work back to the data and methods, not the other way round.\n\n\n\n\n\nHonest about uncertainty\nEvery result comes with what it can and can’t tell you, so you know how far to trust it.\n\n\n\n\n\nBuilt to hand over\nReproducible code, clear documentation and training, so your team isn’t left with a black box."
+    "text": "How we work\n\n\nDecision first\nWe start from the decision you need to make and work back to the data and methods, not the other way round.\n\n\nHonest about uncertainty\nEvery result comes with what it can and can’t tell you, so you know how far to trust it.\n\n\nBuilt to hand over\nReproducible code, clear documentation and training, so your team isn’t left with a black box."
   },
   {
     "objectID": "about.html#what-we-do",
@@ -378,14 +385,35 @@
     "href": "blog/index.html",
     "title": "Blog",
     "section": "",
-    "text": "Notes on research, methods and lessons from applying data science to telecoms and spatial problems.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nFive questions to ask before starting an AI project\n\n\n\nAI\n\ndecision intelligence\n\nproject scoping\n\n\n\n\nMost AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision.\n\n\n\n\n\n\nDec 19, 2026\n\n2 min\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Notes on research, methods and lessons from applying data science to telecoms and spatial problems."
   },
   {
-    "objectID": "contact.html",
-    "href": "contact.html",
+    "objectID": "blog/index.html#all-posts",
+    "href": "blog/index.html#all-posts",
+    "title": "Blog",
+    "section": "All posts",
+    "text": "All posts"
+  },
+  {
+    "objectID": "contact.html#what-to-include",
+    "href": "contact.html#what-to-include",
     "title": "Contact",
-    "section": "",
-    "text": "Let’s talk\n\nGet in touch\nThe best way to reach DataScape is by email. We’ll usually reply with a couple of questions and an invitation to a short discovery call.\n\nDataScapeConsulting@protonmail.com\n\n\n\n\n\n\n\n\nWhat to include\n\nWho you are and what your organisation does\nThe decision or question behind the request\nWhat data you have, roughly\nAny timing you’re working to\n\n\n\nTraining enquiries\nFor team workshops, tell us the group size, their current level of R and the topics you’d like covered. The free intermediate course is a good way to judge the style first.\n\n\nWhat happens next\nWe’ll reply with a few questions, then suggest a short call. After that you’ll get a written proposal with scope, timeline and cost.\n\n\n\n\n\n\n\n\n Back to top"
+    "section": "What to include",
+    "text": "What to include\n\nWho you are and what your organisation does\nThe decision or question behind the request\nWhat data you have, roughly\nAny timing you’re working to"
+  },
+  {
+    "objectID": "contact.html#training-enquiries",
+    "href": "contact.html#training-enquiries",
+    "title": "Contact",
+    "section": "Training enquiries",
+    "text": "Training enquiries\nFor team workshops, tell us the group size, their current level of R and the topics you’d like covered. The free intermediate course is a good way to judge the style first."
+  },
+  {
+    "objectID": "contact.html#what-happens-next",
+    "href": "contact.html#what-happens-next",
+    "title": "Contact",
+    "section": "What happens next",
+    "text": "What happens next\nWe’ll reply with a few questions, then suggest a short call. After that you’ll get a written proposal with scope, timeline and cost."
   },
   {
     "objectID": "training/index.html#free-course",
