@@ -11,19 +11,16 @@ listing:
     - blog/*/index.qmd
     - tutorials/*/index.qmd
   sort: "date desc"
-  type: grid
+  type: default
   max-items: 3
-  grid-columns: 3
   fields: [image, date, title, description, categories]
   image-placeholder: assets/img/og-card.png
 ---
 
-::::: {.column-screen .ds-band .ds-band-navy}
+::::: {.column-screen .ds-band .ds-band-navy .ds-hero-band}
 :::: {.ds-inner}
 ::: {.ds-hero}
 <div>
-
-[GeoAI · Decision intelligence · R training]{.ds-eyebrow}
 
 # Unlock the power of data.
 
@@ -36,14 +33,8 @@ DataScape helps African organisations turn network, satellite and business data 
 :::
 
 </div>
-
-![](assets/img/logo-white-transparent.png){fig-alt="The DataScape logo: a hand-drawn ring around the word DataScape."}
 :::
-::::
-:::::
 
-::::: {.column-screen .ds-band .ds-band-mist style="padding-top:2.4rem;padding-bottom:2.4rem;"}
-:::: {.ds-inner}
 ::: {.ds-facts}
 <div>[Network analytics]{.ds-fact-big}[AI and machine learning for telecom operations]{.ds-fact-small}</div>
 <div>[GeoAI]{.ds-fact-big}[Satellite imagery and open spatial data]{.ds-fact-small}</div>
@@ -55,14 +46,10 @@ DataScape helps African organisations turn network, satellite and business data 
 
 ::::: {.column-screen .ds-band}
 :::: {.ds-inner}
-[How we can help]{.ds-eyebrow}
-
 ## Three ways to work with DataScape
 
 ::: {.ds-cards}
 ::: {.ds-card}
-[]{.bi .bi-cpu .ds-icon}
-
 ### AI consulting
 
 Scoping, building and checking **machine learning for network operations and business decisions**, from KPI analytics to reinforcement learning.
@@ -71,8 +58,6 @@ Scoping, building and checking **machine learning for network operations and bus
 :::
 
 ::: {.ds-card .teal}
-[]{.bi .bi-globe-europe-africa .ds-icon}
-
 ### GeoAI and spatial intelligence
 
 Satellite imagery, building footprints and open data turned into **maps and worklists that people can act on**, for councils and network planners.
@@ -81,8 +66,6 @@ Satellite imagery, building footprints and open data turned into **maps and work
 :::
 
 ::: {.ds-card}
-[]{.bi .bi-mortarboard .ds-icon}
-
 ### R training and mentoring
 
 Hands-on courses and team workshops that take analysts from **copy-and-paste scripts to clean, reusable R code**.
@@ -95,27 +78,25 @@ Hands-on courses and team workshops that take analysts from **copy-and-paste scr
 
 ::::: {.column-screen .ds-band .ds-band-sky}
 :::: {.ds-inner}
-[A collaborative approach]{.ds-eyebrow}
-
 ## What working together looks like
 
 Every project starts with your question, not with a tool. We'd rather spend an extra hour understanding your data and your decision than build something clever that nobody uses.
 
 ::: {.ds-steps}
 ::: {.ds-step}
-#### Send an email
+### Send an email
 Tell us briefly about your organisation, your data and what you'd like to understand. A rough description is a fine place to start.
 :::
 ::: {.ds-step}
-#### Discovery call
+### Discovery call
 A short call to learn about your context, your data and what a good outcome looks like for you.
 :::
 ::: {.ds-step}
-#### Proposal and plan
+### Proposal and plan
 A written proposal with scope, timeline and cost. We start once we're both happy with the plan.
 :::
 ::: {.ds-step}
-#### Delivery and handover
+### Delivery and handover
 Reproducible code, clear documentation and a walk-through, so your team can carry the work on.
 :::
 :::
@@ -124,15 +105,17 @@ Reproducible code, clear documentation and a walk-through, so your team can carr
 
 ::::: {.column-screen .ds-band}
 :::: {.ds-inner}
-[Latest writing]{.ds-eyebrow}
-
 ## From the blog and tutorials
 
 ::: {#latest}
 :::
 
 [All tutorials](tutorials/index.qmd) · [All blog posts](blog/index.qmd)
+::::
+:::::
 
+::::: {.column-screen .ds-band .ds-band-navy .ds-cta-band}
+:::: {.ds-inner}
 ::: {.ds-cta}
 ## Have a project in mind?
 

@@ -8,8 +8,6 @@ page-layout: full
 
 ::::: {.column-screen .ds-band-navy .ds-page-banner}
 :::: {style="max-width:1100px;margin:0 auto;"}
-[Learn with DataScape]{.ds-eyebrow}
-
 # R training
 
 Practical R for analysts and engineers who already know the basics and want to stop repeating themselves. Every module mixes short explanations with code you can run straight away and exercises with worked solutions.

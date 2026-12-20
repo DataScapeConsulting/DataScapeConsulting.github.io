@@ -8,8 +8,6 @@ title-block-style: none
 
 ::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
 :::: {.ds-inner}
-[What we offer]{.ds-eyebrow}
-
 # Consulting
 
 DataScape works where engineering knowledge and data science meet. Each engagement is built around a decision you need to make, and ends with work your own team can understand, rerun and extend.

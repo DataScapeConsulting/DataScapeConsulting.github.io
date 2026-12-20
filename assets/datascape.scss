@@ -3,25 +3,29 @@
 //   brand navy      #010C80  (logo background, every logo SVG and social image)
 //   brand off-white #F8FAFC  (logo ring and lettering)
 // Everything else on the site is a neutral grey or a tint mixed from these two.
+//
+// Impeccable pass (refinement): the palette, the hand-drawn ring and the
+// Quicksand wordmark face stay. Body type moves from Inter to IBM Plex Sans,
+// boxed icon cards become ruled rows, and the ring becomes the hero motif.
 
 $ds-navy:     #010C80;
 $ds-offwhite: #F8FAFC;
 
 $primary:            #010C80;
-$secondary:          #5B6075;
+$secondary:          #4A4F66;
 $body-bg:            #FFFFFF;
-$body-color:         #1E2133;
+$body-color:         #1A1D2E;
 $link-color:         #010C80;
 $link-hover-color:   #010C80;
 $headings-color:     #010C80;
 
-$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-$headings-font-family:   "Quicksand", "Inter", sans-serif;
-$font-family-monospace:  "Fira Code", ui-monospace, monospace;
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family:   "Quicksand", "IBM Plex Sans", sans-serif;
+$font-family-monospace:  "IBM Plex Mono", ui-monospace, monospace;
 $headings-font-weight:   600;
 $font-size-root:         17px;
-$line-height-base:       1.7;
-$border-radius:          .6rem;
+$line-height-base:       1.65;
+$border-radius:          .35rem;
 
 $navbar-bg:  #010C80;
 $navbar-fg:  #F8FAFC;
@@ -34,90 +38,169 @@ $callout-color-note: #010C80;
 $callout-color-tip:  #010C80;
 
 /*-- scss:rules --*/
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Noto+Serif:ital@0;1&family=Fira+Code&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Quicksand:wght@500;600;700&family=Noto+Serif:ital@0;1&display=swap');
 
-$ds-tint:  mix($ds-navy, $ds-offwhite, 6%);   // light band background
-$ds-line:  mix($ds-navy, #FFFFFF, 14%);       // card borders
+$ds-tint:   mix($ds-navy, $ds-offwhite, 6%);    // light band background
+$ds-line:   mix($ds-navy, #FFFFFF, 16%);        // hairlines
+$ds-soft:   mix($ds-offwhite, $ds-navy, 72%);   // secondary text on navy (a tint, never grey)
+$ds-rule-n: mix($ds-offwhite, $ds-navy, 28%);   // hairlines on navy
+$ease-out:  cubic-bezier(.16, 1, .3, 1);
+// The hand-drawn ring from logo-no-background.svg at 16% opacity (also saved as assets/img/ring-hero.svg).
+$ds-ring:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 360'%3E%3Cpath fill='%23F8FAFC' fill-opacity='0.16' d='M20.961 227.22l3.726 4.658-1.863-6.056c-0.466-2.795-3.726 0.466-1.863 1.398M25.153 224.425c1.397 2.329 2.795 4.658 2.795 6.987 0 3.261 2.795 4.658 5.123 5.589-3.261-3.726-5.124-13.974-7.918-12.576M204.017 26.929c7.918 0 15.371-0.932 23.756 0.931 20.495 5.124 37.729 15.371 49.374 29.811l32.606 52.169c1.397 13.042 4.192 27.482 3.726 43.319 3.261 0 2.795-4.658 6.521-5.59-3.726 9.316-5.59 20.961-6.521 34.469-2.329-7.453 0-18.632 0.466-24.687-3.261 5.124-5.124 1.397-5.124-0.932 0.466-3.726-1.397-3.261-2.795-4.658-5.124-4.658-8.384-9.782-12.11-17.7 2.329-6.055 2.795-14.905-4.658-19.563-2.329-1.397-5.124-3.726-6.521-7.453-1.863-5.124-5.124-11.179-4.193-19.097 0.466-2.329-6.987 5.124-11.179 1.863-18.166-12.576-36.332-27.016-58.224-39.127-11.645 0-20.029-4.192-24.221-9.316-3.726-4.658-0.932-10.713 4.658-11.179 3.261 0 6.987-0.932 9.782 0.932 0.466-1.863 2.329-4.192 4.657-4.192M157.904 16.215l0.932 0.466c4.658 0.932 6.987 7.453 12.11 5.124 0 3.261 0.466 6.521-0.466 8.85-1.397 3.726-5.59 3.726-8.85 3.726-31.208-1.863-49.374 11.179-68.471 22.358-5.124 3.261-10.713 5.59-14.906 9.782-20.029 18.632-41.921 35.866-47.045 70.335l-4.192 38.195c-0.466 4.192-5.124 8.384-4.192 13.508l3.26 22.824c-3.261-3.261-5.124 0.932-4.192 2.795 0.466 1.397 2.329 6.055 5.124 1.863 3.726 6.987 7.453 20.495 12.576 26.55 15.837 18.632 36.332 35.4 53.101 52.169 4.192-0.932 7.453-0.932 8.384-3.727 1.397 2.795-1.397 5.59-3.726 6.056 7.453 4.658 15.837 8.85 27.016 9.781 14.44 0.932 27.948 3.261 40.524 6.522 6.521-1.863 13.042-2.795 20.029-3.261 2.329 0 3.726-3.726 6.521-4.658l0.466-4.658c2.795 4.192 2.329-1.397 0.466-4.192 3.261 2.795 4.192 5.124 5.589 6.987 0-1.397 3.726-6.521 3.727-0.466l0.931-6.055c1.397-0.932 1.863 5.124 3.261 0.931 1.397-4.192 4.192-0.932 6.987-2.329-0.932 1.863-0.466 5.59 2.794 3.261l3.727-3.261c2.329 5.59 6.055 3.261 7.918 2.329 20.495-13.042 40.99-28.413 60.553-43.784l-0.466 6.055 2.329-7.453c2.329 2.329 4.192 0.466 5.124-0.931 2.795-4.658 6.521-9.316 12.577-13.508-7.453 20.029-16.303 35.866-27.482 48.908l-4.658 5.59c0 3.261-0.932 7.453-4.658 7.918-1.863 0.466-5.59-0.932-8.384 1.863-1.397 1.863 3.261 5.59-0.466 2.795-3.261-2.329-6.521 0-10.248 0.932-2.795 0.932 1.863 3.726 2.795 5.589 0.932 1.863 1.863 3.726 1.398 6.056l-5.124-5.59c-6.055 3.261-9.782 9.316-14.906 13.974-2.329 1.863-1.397 5.124-1.397 7.918-3.261 0-6.987-0.932-8.85 0.932-1.397 1.863-0.932 4.658-0.932 7.453-4.658-0.466-5.124-7.453-9.315-6.056-4.192 0.932-8.85 1.397-12.577 3.727 2.795 5.59-4.658 2.329-3.726 3.26-6.987-4.192-13.042-7.453-20.495-4.658-15.837-5.124-35.4-2.795-49.84-0.931 0-2.329 0.466-4.658-0.466-5.124-0.932 2.329-3.726 1.397-3.26 1.397-8.85-6.055-17.7-9.782-27.016-14.905-8.384 0.932-16.303-3.261-18.632-5.59-6.521-6.055-13.974-2.795-20.029-4.192-13.042-3.261-17.7-16.769-19.098-26.084-0.932-4.658-4.658-6.521-6.055-6.056-6.055-19.563-15.371-37.263-22.824-55.429-1.863-4.658-1.397-9.316-1.397-14.44 2.329 0.932 4.658 0.466 4.192-2.794-2.329-15.371-7.918-27.016-13.974-38.195 3.261-15.837 3.726-34.469 11.179-48.443 6.521-12.576 18.632-19.098 27.016-29.811 2.795-3.726 2.795-8.85 5.59-12.11 9.316-9.316 18.632-19.098 28.879-27.482 4.658-3.726 10.247 0 17.234-1.397 2.329-8.384 11.645-15.837 20.495-13.508 3.726 0.932 11.179-8.85 13.508-9.782 3.726-1.397 1.863 3.726 1.863 6.987 8.85-6.987 20.961-10.713 32.14-14.906'/%3E%3C/svg%3E");
 
-.navbar { border-bottom: 1px solid rgba(248,250,252,.25); }
-.navbar .nav-link { opacity: .85; }
-.navbar .nav-link:hover, .navbar .nav-link.active { opacity: 1; text-decoration: underline; text-underline-offset: .35em; }
-.navbar-brand img { max-height: 34px; margin-right: .35rem; }
-.navbar-title { font-family: "Quicksand", sans-serif; font-weight: 600; letter-spacing: .02em; }
+// ---- Browser surfaces -------------------------------------------------
+::selection { background: $ds-navy; color: $ds-offwhite; }
+.ds-band-navy ::selection, .navbar ::selection { background: $ds-offwhite; color: $ds-navy; }
+html { caret-color: $ds-navy; scrollbar-color: $ds-navy $ds-tint; }
+:focus-visible { outline: 2px solid $ds-navy; outline-offset: 3px; border-radius: 2px; }
+.navbar :focus-visible, .ds-band-navy :focus-visible, .nav-footer :focus-visible { outline-color: $ds-offwhite; }
+body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+
+// ---- Type -------------------------------------------------------------
+h1, h2, h3, h4 { letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-top: 3rem; margin-bottom: 1rem; border-bottom: 0; padding-bottom: 0; }
+h3 { font-size: 1.3rem; line-height: 1.25; }
+p, li { text-wrap: pretty; }
+.ds-band > .ds-inner > p, .ds-band > .ds-inner > section > p, #quarto-document-content > p { max-width: 68ch; }
+a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+code { font-size: .88em; }
+
+// ---- Navbar and footer -------------------------------------------------
+.navbar { border-bottom: 1px solid $ds-rule-n; }
+.navbar .nav-link { opacity: .82; transition: opacity .2s $ease-out; }
+.navbar .nav-link:hover, .navbar .nav-link.active { opacity: 1; text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px; }
+.navbar-brand img { max-height: 32px; margin-right: .4rem; }
+.navbar-title { font-family: "Quicksand", sans-serif; font-weight: 600; letter-spacing: .01em; }
+.nav-footer { font-size: .88rem; }
 .nav-footer a { color: $ds-offwhite; text-decoration: underline; }
 
-h1, h2, h3 { letter-spacing: -.01em; }
-a { text-underline-offset: .18em; }
-a:hover { text-decoration-thickness: 2px; }
-
 // ---- Full-width bands -------------------------------------------------
-.ds-band { padding: 4.5rem 1.5rem; }
-.ds-band > .ds-inner { max-width: 1100px; margin: 0 auto; }
+.ds-band { padding: 5rem 1.5rem; }
+.ds-band > .ds-inner { max-width: 1120px; margin: 0 auto; }
+.ds-band > .ds-inner > h2:first-child,
+.ds-band > .ds-inner > section:first-child > h2 { margin-top: 0; }
 .ds-band-navy { background: $ds-navy; color: $ds-offwhite; }
 .ds-band-navy h1, .ds-band-navy h2, .ds-band-navy h3, .ds-band-navy strong { color: $ds-offwhite; }
 .ds-band-navy a:not([class*="btn"]) { color: $ds-offwhite; text-decoration: underline; }
 .ds-band-mist, .ds-band-sky { background: $ds-tint; }
 
-// ---- Hero -------------------------------------------------------------
-.ds-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; }
-.ds-hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; margin: .4rem 0 1rem; }
-.ds-hero .ds-lede { font-size: 1.18rem; max-width: 36rem; }
-.ds-hero img { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
-@media (max-width: 860px) { .ds-hero { grid-template-columns: 1fr; } .ds-hero img { max-width: 220px; } }
+// ---- Hero: the hand-drawn ring from the logo frames the headline --------
+.ds-hero-band { position: relative; overflow: hidden; padding-top: 6.5rem; padding-bottom: 3rem; }
+.ds-hero-band::before {
+  content: ""; position: absolute; pointer-events: none;
+  width: min(62vw, 760px); aspect-ratio: 320 / 360;
+  right: -9%; top: 50%; transform: translateY(-52%) rotate(-6deg);
+  background: $ds-ring center / contain no-repeat;
+  animation: ds-ring-in 1.6s $ease-out both;
+}
+@keyframes ds-ring-in {
+  from { opacity: 0; transform: translateY(-52%) rotate(-24deg) scale(.94); }
+  to   { opacity: 1; transform: translateY(-52%) rotate(-6deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .ds-hero-band::before { animation: none; } }
+.ds-hero-band > .ds-inner { position: relative; }
+.ds-hero { max-width: 46rem; }
+.ds-hero h1 { font-size: clamp(2.8rem, 7.2vw, 5.4rem); line-height: 1.0; letter-spacing: -.03em; margin: 0 0 1.5rem; font-weight: 600; }
+.ds-hero .ds-lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; max-width: 38rem; color: $ds-offwhite; }
+.ds-hero .ds-lede strong { font-weight: 600; }
+@media (max-width: 760px) {
+  .ds-hero-band { padding-top: 4rem; }
+  .ds-hero-band::before { width: 120vw; right: -55%; top: 30%; }
+}
 
-.ds-eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 600; color: $ds-navy; opacity: .75; }
-.ds-band-navy .ds-eyebrow { color: $ds-offwhite; }
 .ds-tagline { font-family: "Noto Serif", Georgia, serif; font-style: italic; }
+.ds-eyebrow { display: none; } // labels above headings were removed from the pages
 
 // ---- Buttons ----------------------------------------------------------
-.ds-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.ds-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
 .ds-actions p { margin: 0; display: contents; }
-.btn-ds { background: $ds-offwhite; color: $ds-navy !important; font-weight: 600; border-radius: 999px; padding: .65rem 1.4rem; text-decoration: none !important; border: 2px solid $ds-offwhite; }
+%ds-btn { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; border-radius: $border-radius; padding: .8rem 1.35rem; line-height: 1.2; text-decoration: none !important; transition: background-color .2s $ease-out, color .2s $ease-out, border-color .2s $ease-out; }
+.btn-ds { @extend %ds-btn; background: $ds-offwhite; color: $ds-navy !important; border: 1px solid $ds-offwhite; }
+.btn-ds::after { content: "→"; transition: transform .25s $ease-out; }
 .btn-ds:hover { background: transparent; color: $ds-offwhite !important; }
-.btn-ds-outline { background: transparent; color: $ds-offwhite !important; font-weight: 600; border-radius: 999px; padding: .65rem 1.4rem; text-decoration: none !important; border: 2px solid $ds-offwhite; }
-.btn-ds-outline:hover { background: $ds-offwhite; color: $ds-navy !important; }
-.btn-ds-navy { background: $ds-navy; color: $ds-offwhite !important; font-weight: 600; border-radius: 999px; padding: .6rem 1.3rem; text-decoration: none !important; border: 2px solid $ds-navy; }
+.btn-ds:hover::after { transform: translateX(3px); }
+.btn-ds-outline { @extend %ds-btn; background: transparent; color: $ds-offwhite !important; border: 1px solid $ds-rule-n; }
+.btn-ds-outline:hover { border-color: $ds-offwhite; }
+.btn-ds-navy { @extend %ds-btn; background: $ds-navy; color: $ds-offwhite !important; border: 1px solid $ds-navy; }
 .btn-ds-navy:hover { background: transparent; color: $ds-navy !important; }
 
-// ---- Strip of capabilities -------------------------------------------
-.ds-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
-.ds-facts .ds-fact-big { display: block; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.45rem; color: $ds-navy; line-height: 1.25; }
-.ds-facts .ds-fact-small { display: block; font-size: .9rem; color: $secondary; }
-@media (max-width: 760px) { .ds-facts { grid-template-columns: repeat(2, 1fr); } }
+// ---- Capability index (bottom of the hero) -----------------------------
+.ds-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 5.5rem; border-top: 1px solid $ds-rule-n; }
+.ds-facts > div { padding: 1.3rem 1.5rem 0 0; }
+.ds-facts > div + div { padding-left: 1.5rem; border-left: 1px solid $ds-rule-n; }
+.ds-facts .ds-fact-big { display: block; font-family: "Quicksand", sans-serif; font-weight: 600; font-size: 1.12rem; color: $ds-offwhite; line-height: 1.3; }
+.ds-facts .ds-fact-small { display: block; font-size: .9rem; color: $ds-soft; margin-top: .2rem; }
+@media (max-width: 860px) {
+  .ds-facts { grid-template-columns: repeat(2, 1fr); }
+  .ds-facts > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .ds-facts > div:nth-child(n+3) { border-top: 1px solid $ds-rule-n; margin-top: 1.2rem; }
+}
 
-// ---- Cards ------------------------------------------------------------
-.ds-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; margin: 1.6rem 0; }
-.ds-card { background: #FFFFFF; border: 1px solid $ds-line; border-radius: $border-radius; padding: 1.5rem 1.4rem 1.2rem; box-shadow: 0 6px 22px rgba(1,12,128,.06); transition: transform .15s ease, box-shadow .15s ease; }
-.ds-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(1,12,128,.12); }
-.ds-card h3 { margin-top: .2rem; font-size: 1.25rem; }
+// ---- Services and topics: ruled rows instead of boxed icon cards ---------
+.ds-icon { display: none; }
+.ds-cards { margin: 2rem 0 1rem; border-top: 1px solid $ds-line; }
+.ds-card { padding: 1.6rem 0; border-bottom: 1px solid $ds-line; }
+.ds-card > section, .ds-card:not(:has(> section)) {
+  display: grid; grid-template-columns: minmax(12rem, 5fr) 7fr; column-gap: 3rem; align-items: start;
+}
+.ds-card > section > *, .ds-card:not(:has(> section)) > * { grid-column: 2; }
+.ds-card > section > :is(h2, h3), .ds-card:not(:has(> section)) > :is(h2, h3) {
+  grid-column: 1; grid-row: 1 / span 6; margin: 0; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.2;
+}
+.ds-card p { margin-bottom: .6rem; max-width: 60ch; }
 .ds-card p:last-child { margin-bottom: 0; }
-.ds-card .ds-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: $ds-navy; color: $ds-offwhite; font-size: 1.25rem; }
-.ds-card ul { padding-left: 1.1rem; margin-bottom: .6rem; }
+.ds-card ul, .ds-card ol { padding-left: 1.1rem; margin-bottom: .8rem; }
+.ds-card a:not([class*="btn"]) { font-weight: 500; }
+@media (max-width: 760px) {
+  .ds-card > section, .ds-card:not(:has(> section)) { grid-template-columns: 1fr; }
+  .ds-card > section > *, .ds-card > section > :is(h2, h3),
+  .ds-card:not(:has(> section)) > *, .ds-card:not(:has(> section)) > :is(h2, h3) { grid-column: 1; grid-row: auto; }
+  .ds-card > section > :is(h2, h3), .ds-card:not(:has(> section)) > :is(h2, h3) { margin-bottom: .5rem; }
+}
 
-// ---- Process steps ----------------------------------------------------
-.ds-steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
-.ds-step { padding: 1.2rem; background: #FFFFFF; border-radius: $border-radius; border: 1px solid $ds-line; }
-.ds-step::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: $ds-navy; color: $ds-offwhite; font-weight: 700; margin-bottom: .5rem; }
-.ds-step h4 { font-size: 1.05rem; margin: .2rem 0 .3rem; }
-.ds-step p { font-size: .95rem; margin: 0; color: $secondary; }
+// ---- Process steps: the order matters, so the numbers stay --------------
+.ds-steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.ds-step { padding-top: 1.1rem; border-top: 2px solid $ds-navy; }
+.ds-step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 2.4rem; line-height: 1; color: $ds-navy; margin-bottom: .9rem; }
+.ds-step :is(h3, h4) { font-size: 1.1rem; margin: 0 0 .4rem; }
+.ds-step p { font-size: .96rem; margin: 0; color: $secondary; }
+@media (max-width: 900px) { .ds-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .ds-steps { grid-template-columns: 1fr; } }
 
 // ---- Page banner (inner pages) ---------------------------------------
-.ds-page-banner { padding: 3.2rem 1.5rem 2.6rem; }
-.ds-page-banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: .3rem 0 .6rem; }
-.ds-page-banner p { max-width: 46rem; font-size: 1.1rem; }
+.ds-page-banner { padding: 4.5rem 1.5rem 3.5rem; position: relative; overflow: hidden; }
+.ds-page-banner::before {
+  content: ""; position: absolute; pointer-events: none;
+  width: 420px; aspect-ratio: 320 / 360; right: -90px; top: -120px; transform: rotate(14deg);
+  background: $ds-ring center / contain no-repeat;
+}
+.ds-page-banner > div { position: relative; }
+.ds-page-banner h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.025em; margin: 0 0 1rem; }
+.ds-page-banner p { max-width: 44rem; font-size: 1.12rem; color: $ds-offwhite; }
+@media (max-width: 760px) { .ds-page-banner::before { width: 260px; right: -110px; top: -90px; } }
 
-// ---- CTA panel --------------------------------------------------------
-.ds-cta { background: $ds-navy; color: $ds-offwhite; border-radius: 1rem; padding: 2.4rem 2rem; text-align: center; margin: 2.5rem 0 1rem; }
-.ds-cta h2 { color: $ds-offwhite; margin-top: 0; border: 0; }
+// ---- Closing call to action --------------------------------------------
+.ds-cta { background: $ds-navy; color: $ds-offwhite; border-radius: $border-radius; padding: 3rem 2.5rem; margin: 4rem 0 1rem; }
+.ds-cta-band .ds-cta { background: transparent; padding: 0; margin: 0; }
+.ds-cta-band { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+.ds-cta h2 { color: $ds-offwhite; margin: 0 0 .9rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.025em; }
+.ds-cta p { max-width: 40rem; color: $ds-offwhite; }
+.ds-cta p:last-child { margin: 1.6rem 0 0; }
 .ds-cta a:not([class*="btn"]) { color: $ds-offwhite; text-decoration: underline; }
 
 // ---- Listings ---------------------------------------------------------
-.quarto-listing .listing-title a, .quarto-grid-item .card-title { color: $ds-navy; }
+.ds-list-heading { font-size: 1.1rem; margin-top: 2.5rem; color: $secondary; font-family: $font-family-sans-serif; font-weight: 600; letter-spacing: 0; }
+.quarto-listing .listing-title a, .quarto-grid-item .card-title, .quarto-post .listing-title { color: $ds-navy; }
+.quarto-post { border-bottom: 1px solid $ds-line; padding-bottom: 1.6rem; margin-bottom: 1.6rem; }
+.quarto-post .listing-title { font-family: "Quicksand", sans-serif; font-weight: 600; font-size: 1.35rem; line-height: 1.25; }
+.quarto-post .thumbnail img, .quarto-post .thumbnail .thumbnail-image { border-radius: $border-radius; aspect-ratio: 16 / 9; object-fit: cover; }
+.quarto-post .listing-date { color: $secondary; }
 .quarto-grid-item { border-radius: $border-radius; border: 1px solid $ds-line; }
-.listing-categories .listing-category, .quarto-category { border-color: $ds-navy; color: $ds-navy; }
+.listing-categories .listing-category, .quarto-category { border-color: $ds-line; color: $ds-navy; border-radius: $border-radius; }
 
 // ---- Training ---------------------------------------------------------
-.callout.callout-style-default { border-left-width: 5px; }
+.callout.callout-style-default { border: 1px solid $ds-line; border-radius: $border-radius; }
 .ds-module-meta { color: $secondary; font-size: .95rem; }
 
 /* Pages with their own navy banner already show the title as a heading;

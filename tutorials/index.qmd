@@ -16,3 +16,5 @@ toc: false
 ---
 
 Hands-on walk-throughs in R. Each one uses a small, made-up dataset so you can run every line yourself.
+
+## All tutorials {.ds-list-heading}
