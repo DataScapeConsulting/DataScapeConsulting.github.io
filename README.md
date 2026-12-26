@@ -10,6 +10,9 @@ assets/kavexis.scss         brand theme (navy and off-white from the keystone lo
 assets/img/                 Kavexis logo, navbar mark, favicons and social card (favicon.ico sits at the root)
 index.qmd                   home page
 consulting.qmd              consulting services
+urban-graphs.qmd            urban graph analytics offer
+city-graphs.qmd             city graph datasets, with the free Polokwane sample
+assets/data/                downloadable sample data (city graph sample ZIP)
 training/index.qmd          training overview
 training/r-intermediate/    free course: 4 modules + course home (CC BY-SA 4.0)
 training/spatial-r/         free course: spatial data in R with sf, 4 modules + course home (CC BY-SA 4.0)

@@ -9,6 +9,7 @@ project:
   resources:
     - assets/img/kavexis-og.png
     - favicon.ico
+    - assets/data/*.zip
 
 website:
   title: "Kavexis"
@@ -33,6 +34,8 @@ website:
     left:
       - text: "Consulting"
         href: consulting.qmd
+      - text: "City graphs"
+        href: city-graphs.qmd
       - text: "Training"
         href: training/index.qmd
       - text: "Tutorials"
@@ -72,7 +75,7 @@ website:
     left: |
       © 2026 Kavexis
     center: |
-      [Consulting](/consulting.qmd) · [Training](/training/index.qmd) · [Blog](/blog/index.qmd) · [Contact](/contact.qmd)
+      [Consulting](/consulting.qmd) · [City graphs](/city-graphs.qmd) · [Training](/training/index.qmd) · [Blog](/blog/index.qmd) · [Contact](/contact.qmd)
     right: |
       Built with [Quarto](https://quarto.org/) · Training material [CC BY-SA 4.0](/training/r-intermediate/index.qmd#licence)
 

@@ -1,0 +1,145 @@
+---
+title: "City graph datasets"
+description: "Ready-made, cleaned graphs of African cities: buildings, streets, services and population linked in one dataset, in GIS, R, Python and graph machine learning formats, with regular updates."
+page-layout: full
+toc: false
+title-block-style: none
+image: assets/img/city-graphs/polokwane-sample-graph.png
+---
+
+::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
+:::: {.ds-inner}
+# City graph datasets
+
+Clean, connected graphs of African cities, ready to load. Buildings, streets, services and population come **joined into one dataset** with the same structure in every city, so your team can start on the analysis instead of the data cleaning.
+
+::: {.ds-actions}
+[Download the free sample](assets/data/kavexis-city-graph-sample-polokwane.zip){.btn-ds} [Ask about a city](contact.qmd){.btn-ds-outline}
+:::
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {.ds-inner}
+
+## Why buy a graph you could build yourself
+
+The open data for most African cities exists, but it comes from many sources, in different shapes, with gaps and duplicates. Turning it into a graph that a model or a planner can trust takes weeks of careful work, and it has to be redone every time the sources change. We do that work once per city, check it, document it and keep it current.
+
+## What's in a city graph {#contents}
+
+::: {.ds-cards}
+::: {.ds-card}
+### Places (nodes)
+- Buildings, with footprint area, height where known and the source of each outline
+- Street intersections and street segments, with road class and length
+- Services and points of interest: clinics, schools, shops, banks, pay points, transport stops
+- Population cells of 100 m and administrative areas such as wards
+:::
+::: {.ds-card}
+### Links (edges)
+- Street to street, for walking and driving, with length
+- Building to its nearest street, so every building can be reached
+- Building to building, for touching and nearby structures
+- Service to street, and every place to the ward that contains it
+:::
+::: {.ds-card}
+### Ready-made measures
+Walking distance from every building to the nearest service of each type, street centrality and building density, so common questions can be answered on the first day.
+:::
+::: {.ds-card}
+### Documentation
+A data dictionary, the source and date of every layer, and a short quality report that says where coverage is thin.
+:::
+:::
+
+## Formats {#formats}
+
+Every city comes in the same set of files, so code written for one city runs on the next.
+
+::: {.ds-cards}
+::: {.ds-card}
+### GIS
+GeoPackage with one layer per type of place and link, and GeoParquet for large cities.
+:::
+::: {.ds-card}
+### R and Python
+CSV and Parquet node and edge tables, plus GraphML, which load directly into igraph, tidygraph, sfnetworks and NetworkX.
+:::
+::: {.ds-card}
+### Graph machine learning
+A heterogeneous graph file for PyTorch Geometric, with node features and edge types already set.
+:::
+:::
+
+## Free sample: part of Polokwane {#sample}
+
+The sample covers about 0.85 km² of Polokwane, South Africa. It is a small slice of the full product: it holds the building layer only, with **1,126 buildings and 2,800 links**. Streets, services and population are left out of the sample.
+
+![Each dot is a building, sized by how many neighbours it links to. Heavy lines join buildings that touch or sit within 5 m, and light lines join near neighbours within 60 m. Data © OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings and Microsoft, under ODbL.](assets/img/city-graphs/polokwane-sample-graph.png){fig-alt="Network diagram over building footprints in part of Polokwane: about 1,100 navy dots joined by thick and thin lines, forming clusters along streets with open gaps between them."}
+
+[Download the sample (ZIP, GeoPackage, GraphML and CSV)](assets/data/kavexis-city-graph-sample-polokwane.zip){.btn-ds-navy}
+
+## Editions and prices {#editions}
+
+::: {.ds-cards}
+::: {.ds-card}
+### Sample
+Part of one city, building layer only. Free, under ODbL.
+:::
+::: {.ds-card}
+### City edition
+One city or metro area, every layer and format, from the latest release of the sources. USD 1,500 per city.
+:::
+::: {.ds-card}
+### City subscription
+The city edition refreshed every quarter, with a note on what changed since the last release. USD 2,500 per city per year.
+:::
+::: {.ds-card}
+### Custom build
+Your own boundary, extra layers such as your network sites or branches, or your records joined in privately. Quoted per project.
+:::
+:::
+
+Planned first cities are Lusaka, Johannesburg and Polokwane. Other cities are built on request, usually within two weeks.
+
+## Licence and source data {#licence}
+
+Most layers are built from OpenStreetMap and Overture Maps, which are published under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). That has three consequences you should know before you buy.
+
+- **Attribution.** Anything you publish from the data must credit "© OpenStreetMap contributors" and the other sources listed in the dataset's documentation.
+- **Share-alike.** The city graph itself is released to you under ODbL. If you publish or share an altered version of the database, it has to stay under ODbL too.
+- **Your own data stays yours.** Maps, charts and reports made from the graph can carry your own terms, and records you keep for internal use are not affected.
+
+What you pay for is the cleaning, joining, checking, documentation and regular updates, not exclusive rights to the underlying open data. Some layers come from other open sources with their own terms, such as Google Open Buildings and WorldPop (CC BY 4.0), and the documentation lists each one.
+
+## How to buy {#buy}
+
+::: {.ds-steps}
+::: {.ds-step}
+### Email us
+Name the city or draw the boundary, and say what you plan to use the graph for.
+:::
+::: {.ds-step}
+### Coverage check
+We check the open data for your area and reply with what the graph will contain and any thin spots.
+:::
+::: {.ds-step}
+### Quote and invoice
+A short written quote. Delivery starts once it's accepted.
+:::
+::: {.ds-step}
+### Download
+A download link to the files and documentation, and for subscriptions a new release each quarter.
+:::
+:::
+
+::: {.ds-cta}
+## Which city do you need?
+
+Tell us the city and what you want to do with it. If you'd rather have the analysis done for you, see [urban graph analytics](urban-graphs.qmd).
+
+[Ask about a city](contact.qmd){.btn-ds}
+:::
+::::
+:::::

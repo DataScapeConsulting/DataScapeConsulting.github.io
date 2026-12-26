@@ -62,7 +62,7 @@ Scoping, building and checking **machine learning for network operations and bus
 
 Satellite imagery, building footprints and open data turned into **maps and worklists that people can act on**, for councils and network planners.
 
-[See GeoAI services →](consulting.qmd#geoai)
+[See GeoAI services →](consulting.qmd#geoai) · [Urban graph analytics →](urban-graphs.qmd)
 :::
 
 ::: {.ds-card}

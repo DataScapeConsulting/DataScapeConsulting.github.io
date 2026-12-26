@@ -1,0 +1,121 @@
+---
+title: "Urban graph analytics"
+description: "Kavexis turns streets, buildings, services and network sites into city graphs, then uses them to show councils, planners and operators where people are poorly served and where demand sits."
+page-layout: full
+toc: false
+title-block-style: none
+image: assets/img/city-graphs/polokwane-sample-graph.png
+---
+
+::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
+:::: {.ds-inner}
+# Urban graph analytics
+
+A city is a network before it is a map. Kavexis links buildings, streets, services, transport and network sites into one **city graph**, so you can ask who is near what, who is cut off, and where to act first.
+
+[What we answer](#questions) · [What you get](#deliverables) · [How a project runs](#process) · [City graph datasets](city-graphs.qmd)
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {.ds-inner}
+
+## Questions a city graph answers {#questions}
+
+Most spatial analysis measures straight-line distance. People don't travel in straight lines: they walk along streets, wait for taxis and cross at the few places a river or rail line allows. A graph follows the routes people actually use, so the answers hold up when someone checks them on the ground.
+
+::: {.ds-cards}
+::: {.ds-card}
+### Service gaps for councils
+Which households are more than a set walking time from a clinic, school, water point or pay point, and which new site would reach the most of them.
+:::
+::: {.ds-card}
+### Transit and access for planners
+How far a journey to work really is from each neighbourhood, where routes leave whole areas behind, and how a new road, bridge or bus stop would change that.
+:::
+::: {.ds-card}
+### Demand around a site for operators
+How many buildings, people and businesses sit within reach of each tower, shop or branch, measured along streets rather than in circles, to rank sites for upgrades, new coverage or fibre.
+:::
+::: {.ds-card}
+### Revenue and property for municipalities
+Building clusters that look like one property but hold many units, new building that hasn't reached the valuation roll, and streets where billing doesn't match what's built.
+:::
+:::
+
+## What you get {#deliverables}
+
+::: {.ds-cards}
+::: {.ds-card}
+### A ranked worklist
+The areas, sites or properties to look at first, with the reason for each one, as a spreadsheet your team can filter and assign.
+:::
+::: {.ds-card}
+### Maps and a short report
+A Quarto report that makes one point per chart, written for the people who decide, with the method on a single page at the end.
+:::
+::: {.ds-card}
+### The city graph itself
+The cleaned graph of your area in open formats (GeoPackage, GraphML, CSV and Parquet), ready for GIS, R, Python and graph machine learning.
+:::
+::: {.ds-card}
+### Code you can rerun
+The full pipeline in R, so your analysts can refresh the results when new data arrives instead of calling us back.
+:::
+:::
+
+## How a project runs {#process}
+
+::: {.ds-steps}
+::: {.ds-step}
+### Question and area
+A short call to agree the decision, the area and the measure of success, such as "every household within 30 minutes' walk of a clinic".
+:::
+::: {.ds-step}
+### Data audit
+We gather open data and any records you share, then report what is missing or out of date before any modelling starts.
+:::
+::: {.ds-step}
+### Build and analyse
+We build the city graph, run the analysis and check the results with you against places your team knows well.
+:::
+::: {.ds-step}
+### Handover
+Worklist, report, graph files and code, with a walk-through for your team. Ongoing refreshes are optional.
+:::
+:::
+
+## Typical engagements {#engagements}
+
+::: {.ds-cards}
+::: {.ds-card}
+### Rapid access check
+One town or district and one question, such as clinic or school access. About three weeks. From USD 4,500.
+:::
+::: {.ds-card}
+### City diagnostic
+A whole city with up to four service or demand questions, a ranked worklist and a team workshop. Six to eight weeks. From USD 12,000.
+:::
+::: {.ds-card}
+### Refresh and support
+Quarterly or yearly reruns as your records and the open data change, with a short note on what moved. Priced per year.
+:::
+:::
+
+Prices exclude any licensed imagery or data you ask us to buy, and travel. Each project starts with a written scope and a fixed quote.
+
+## Built on open data and open methods
+
+We start from open sources that cover African cities well, such as OpenStreetMap, Overture Maps, Google Open Buildings and WorldPop, then add your own records where you share them. Your records stay yours and are never included in the datasets we sell.
+
+![A sample building graph for about 0.85 km² of Polokwane, South Africa, built from open building footprints. Each dot is a building, sized by how many neighbours it links to; heavy lines join buildings that touch or sit within 5 m, light lines join near neighbours within 60 m. Data © OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings and Microsoft, under ODbL.](assets/img/city-graphs/polokwane-sample-graph.png){fig-alt="Network diagram over building footprints in part of Polokwane: about 1,100 navy dots joined by thick and thin lines, forming clusters along streets with open gaps between them." .ds-figure}
+
+::: {.ds-cta}
+## Tell us about your city
+
+Send the area and the decision you're facing. We'll reply with a few questions and a time for a short call.
+
+[Get in touch](contact.qmd){.btn-ds} [See the city graph datasets](city-graphs.qmd){.btn-ds-outline}
+:::
+::::
+:::::

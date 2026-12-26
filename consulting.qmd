@@ -12,7 +12,7 @@ title-block-style: none
 
 Kavexis works where engineering knowledge and data science meet. Each engagement is built around a decision you need to make, and ends with work your own team can understand, rerun and extend.
 
-[AI for network operations](#telecom) · [GeoAI](#geoai) · [Decision intelligence](#decision) · [Training and mentoring](#mentoring) · [How engagements work](#engagements)
+[AI for network operations](#telecom) · [GeoAI](#geoai) · [Urban graph analytics](#urban-graphs) · [Decision intelligence](#decision) · [Training and mentoring](#mentoring) · [How engagements work](#engagements)
 ::::
 :::::
 
@@ -60,6 +60,27 @@ Combining open data such as building footprints and speed-test tiles to rank can
 Vegetation and moisture indices from Sentinel-2, change detection and other earth observation work in R and Python.
 :::
 :::
+
+## Urban graph analytics {#urban-graphs}
+
+We link buildings, streets, services and network sites into one **city graph**, then measure access along the routes people actually use. It answers questions that straight-line distance gets wrong.
+
+::: {.ds-cards}
+::: {.ds-card}
+### Service gaps and access
+Which households are cut off from clinics, schools, water or transport, and which new site would reach the most of them.
+:::
+::: {.ds-card}
+### Demand around a site
+Buildings, people and businesses within reach of each tower, shop or branch, measured along streets, to rank sites for investment.
+:::
+::: {.ds-card}
+### Ready-made city graphs
+Cleaned graph datasets of African cities for teams who want to run their own analysis. See [City graph datasets](city-graphs.qmd).
+:::
+:::
+
+[See urban graph analytics →](urban-graphs.qmd)
 
 ## Decision intelligence and data visualisation {#decision}
 
