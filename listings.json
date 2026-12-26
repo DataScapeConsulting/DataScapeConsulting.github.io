@@ -1,17 +1,17 @@
 [
   {
+    "listing": "/blog/index.html",
+    "items": [
+      "/blog/five-questions-before-ai/index.html"
+    ]
+  },
+  {
     "listing": "/index.html",
     "items": [
       "/tutorials/reshaping-kpi-exports-tidyr/index.html",
       "/tutorials/unbilled-properties-joins/index.html",
       "/blog/five-questions-before-ai/index.html",
       "/tutorials/cell-kpis-dplyr/index.html"
-    ]
-  },
-  {
-    "listing": "/blog/index.html",
-    "items": [
-      "/blog/five-questions-before-ai/index.html"
     ]
   },
   {

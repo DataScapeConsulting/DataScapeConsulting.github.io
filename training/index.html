@@ -119,10 +119,29 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../consulting.html"> 
 <span class="menu-text">Consulting</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../city-graphs.html"> 
-<span class="menu-text">City graphs</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-city-graphs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">City graphs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-city-graphs">    
+        <li>
+    <a class="dropdown-item" href="../city-graphs.html">
+ <span class="dropdown-text">City graph datasets</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../graph-builder.html">
+ <span class="dropdown-text">City graph builder</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../urban-graphs.html">
+ <span class="dropdown-text">Urban graph analytics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../training/spatial-graphs.html">
+ <span class="dropdown-text">Spatial graphs in R workshop</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link active" href="../training/" aria-current="page"> 
 <span class="menu-text">Training</span></a>
@@ -205,6 +224,14 @@ ul.task-list li input[type="checkbox"] {
 <p><a href="../training/spatial-r/" class="btn-ds-navy">Start the course</a></p>
 </section>
 </section>
+<section id="paid-workshop" class="level2">
+<h2 class="anchored" data-anchor-id="paid-workshop">Paid workshop</h2>
+<section id="spatial-graphs-in-r" class="level3 ds-card" style="max-width:760px;">
+<h3 class="anchored" data-anchor-id="spatial-graphs-in-r">Spatial graphs in R</h3>
+<p>Build a graph of a real city, measure access along streets instead of in straight lines, and find the places that are cut off. For people who have finished the spatial course above. Online cohorts and team workshops.</p>
+<p><a href="../training/spatial-graphs.html" class="btn-ds-navy">See the workshop</a></p>
+</section>
+</section>
 <section id="free-tutorials" class="level2">
 <h2 class="anchored" data-anchor-id="free-tutorials">Free tutorials</h2>
 <p>Short, single-problem walk-throughs to practise with after a course:</p>
@@ -234,6 +261,10 @@ ul.task-list li input[type="checkbox"] {
 <section id="spatial-and-telecom-data-in-r" class="level3 ds-card teal">
 <h3 class="anchored" data-anchor-id="spatial-and-telecom-data-in-r">Spatial and telecom data in R</h3>
 <p>Maps and spatial joins, plus working with network KPIs, drive tests and packet captures.</p>
+</section>
+<section id="spatial-graphs" class="level3 ds-card">
+<h3 class="anchored" data-anchor-id="spatial-graphs">Spatial graphs</h3>
+<p>Street networks, access to services and graph measures for cities, as in the <a href="../training/spatial-graphs.html">Spatial graphs in R</a> workshop.</p>
 </section>
 </div>
 <!-- TODO: add formats, dates, prices or a booking link if you want them public. -->
