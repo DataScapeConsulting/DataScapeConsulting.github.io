@@ -7,18 +7,19 @@ project:
     - "!TODO.md"
     - "!README.md"
   resources:
-    - assets/img/og-card.png
+    - assets/img/kavexis-og.png
+    - favicon.ico
 
 website:
-  title: "DataScape"
+  title: "Kavexis"
   description: "GeoAI, decision intelligence and applied AI consulting for African markets, with practical R training, tutorials and a blog."
   site-url: "https://datascapeconsulting.github.io"
-  favicon: assets/img/favicon.png
-  image: assets/img/og-card.png
+  favicon: assets/img/favicon-48.png
+  image: assets/img/kavexis-og.png
   open-graph:
-    image: assets/img/og-card.png
+    image: assets/img/kavexis-og.png
   twitter-card:
-    image: assets/img/og-card.png
+    image: assets/img/kavexis-og.png
   page-navigation: true
   back-to-top-navigation: true
   search:
@@ -26,9 +27,9 @@ website:
     type: overlay
 
   navbar:
-    logo: assets/img/mark-white.png
-    logo-alt: "DataScape logo"
-    title: "DataScape"
+    logo: assets/img/kavexis-mark-reversed.svg
+    logo-alt: "Kavexis logo"
+    title: "Kavexis"
     left:
       - text: "Consulting"
         href: consulting.qmd
@@ -69,7 +70,7 @@ website:
 
   page-footer:
     left: |
-      © 2026 DataScape
+      © 2026 Kavexis
     center: |
       [Consulting](/consulting.qmd) · [Training](/training/index.qmd) · [Blog](/blog/index.qmd) · [Contact](/contact.qmd)
     right: |
@@ -78,7 +79,12 @@ website:
 format:
   html:
     theme:
-      light: [cosmo, assets/datascape.scss]
+      light: [cosmo, assets/kavexis.scss]
+    include-in-header:
+      - text: |
+          <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+          <link rel="icon" href="/favicon.ico" sizes="any">
+          <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
     toc: true
     toc-location: right
     smooth-scroll: true

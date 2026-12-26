@@ -1,4 +1,4 @@
-"""Post-render SEO fixes for the DataScape Quarto site.
+"""Post-render SEO fixes for the Kavexis Quarto site.
 
 Runs after every `quarto render` (see `post-render` in _quarto.yml) and edits
 the built HTML in the output folder:
@@ -9,6 +9,8 @@ the built HTML in the output folder:
 3. Removes Quarto's hidden title block on pages that show their own heading
    in a banner, so each page has a single H1.
 4. Rewrites sitemap.xml to use the clean URLs.
+5. Drops the " – Kavexis" suffix Quarto adds to a page title that already
+   starts with the firm's name (the home page), so it isn't said twice.
 
 It only uses the Python standard library and is safe to run more than once.
 """
@@ -30,6 +32,7 @@ SITE = site_url()
 
 # href="..../index.html" or href="index.html#x" on relative links only
 INDEX_HREF = re.compile(r'href="((?:\.{1,2}/)*(?:[^":#?]*/)?)index\.html((?:#[^"]*)?)"')
+TITLE_TWICE = re.compile(r"<title>(Kavexis\b[^<]*?) – Kavexis</title>")
 HIDDEN_TITLE = re.compile(
     r'<header id="title-block-header" class="quarto-title-block[^"]*">\s*'
     r'<h1 class="title[^"]*">.*?</h1>\s*</header>',
@@ -58,6 +61,8 @@ def fix_page(path: Path) -> None:
 
     if "ds-page-banner" in new or "ds-hero" in new:
         new = HIDDEN_TITLE.sub("", new, count=1)
+
+    new = TITLE_TWICE.sub(r"<title>\1</title>", new, count=1)
 
     if SITE and rel != "404.html" and 'rel="canonical"' not in new:
         url = SITE + clean_path(rel)

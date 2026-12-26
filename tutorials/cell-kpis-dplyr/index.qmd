@@ -3,7 +3,7 @@ title: "Summarising cell-site KPIs with dplyr and ggplot2"
 pagetitle: "Cell-site KPIs with dplyr and ggplot2"
 description: "Group, summarise and rank network sites in a few readable lines of R, then draw a chart that makes one point."
 date: "2026-12-19"
-author: "DataScape"
+author: "Kavexis"
 categories: [R, dplyr, ggplot2, telecom, tutorial]
 image: thumbnail.png
 image-alt: "Scatter chart of 12 sites showing that weaker signal (RSRP) goes with a higher dropped-call rate"

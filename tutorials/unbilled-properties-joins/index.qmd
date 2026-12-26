@@ -3,7 +3,7 @@ title: "Finding unbilled properties with dplyr joins"
 pagetitle: "Finding unbilled properties with dplyr joins"
 description: "Match a property roll to billing records in R, find properties nobody is billing, fix messy keys and catch duplicate accounts before they skew the total."
 date: "2026-12-20"
-author: "DataScape"
+author: "Kavexis"
 categories: [R, dplyr, joins, municipal, tutorial]
 image: thumbnail.png
 image-alt: "Bar chart of four made-up suburbs showing estimated yearly rates not billed, with Riverside the largest"

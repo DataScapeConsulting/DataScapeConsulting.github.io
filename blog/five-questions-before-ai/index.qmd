@@ -3,10 +3,10 @@ title: "Five questions to ask before starting an AI project"
 pagetitle: "Five questions before starting an AI project"
 description: "Most AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision."
 date: "2026-12-19"
-author: "DataScape"
+author: "Kavexis"
 categories: [AI, decision intelligence, project scoping]
-image: ../../assets/img/og-card.png
-image-alt: "DataScape logo: a white ring on a navy background"
+image: ../../assets/img/kavexis-og.png
+image-alt: "Kavexis logo: a white keystone with a navy K, beside the word Kavexis, on a navy background"
 ---
 
 A lot of AI projects stall long before anyone trains a model. The data turns out to be thinner than expected, nobody agrees what "better" means, or the result arrives in a form nobody can act on. Five questions, asked at the start, catch most of these problems early.

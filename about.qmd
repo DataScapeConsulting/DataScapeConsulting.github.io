@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "About DataScape: GeoAI, decision intelligence and R training for African markets."
+description: "About Kavexis: GeoAI, decision intelligence and R training for African markets."
 toc: false
 title-block-style: none
 page-layout: full
@@ -8,9 +8,9 @@ page-layout: full
 
 ::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
 :::: {.ds-inner}
-# About DataScape
+# About Kavexis
 
-DataScape is a GeoAI and decision intelligence practice for African markets.
+Kavexis is a GeoAI and decision intelligence practice for African markets.
 ::::
 :::::
 
@@ -22,10 +22,10 @@ DataScape is a GeoAI and decision intelligence practice for African markets.
 
 Organisations across Africa sit on valuable data: network counters, satellite imagery, property and customer records. Too often it stays in spreadsheets and reports that nobody acts on.
 
-DataScape exists to close that gap. We combine **telecoms engineering, data science and GeoAI** to help organisations make better decisions, and we teach analysts the R skills to keep that work going themselves.
+Kavexis exists to close that gap. We combine **telecoms engineering, data science and GeoAI** to help organisations make better decisions, and we teach analysts the R skills to keep that work going themselves.
 :::
 ::: {.g-col-12 .g-col-md-4}
-![](assets/img/logo-color.png){fig-alt="DataScape logo" style="border-radius:1rem;"}
+![](assets/img/kavexis-logo-primary.svg){fig-alt="Kavexis logo: a navy keystone with a white K, beside the word Kavexis" style="border-radius:1rem;"}
 :::
 :::
 

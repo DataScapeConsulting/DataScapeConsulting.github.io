@@ -1,13 +1,13 @@
-# DataScape website
+# Kavexis website
 
-Quarto source for the DataScape website: AI consulting, GeoAI, R training, tutorials and a blog.
+Quarto source for the Kavexis website (formerly DataScape): AI consulting, GeoAI, R training, tutorials and a blog.
 
 ## What's inside
 
 ```
 _quarto.yml                 site settings, navbar, footer, theme
-assets/datascape.scss       brand theme (navy from the logo, teal accent, Quicksand + Inter)
-assets/img/                 logo, navbar mark, favicon and social card made from your brand files
+assets/kavexis.scss         brand theme (navy and off-white from the keystone logo, Inter + IBM Plex Sans)
+assets/img/                 Kavexis logo, navbar mark, favicons and social card (favicon.ico sits at the root)
 index.qmd                   home page
 consulting.qmd              consulting services
 training/index.qmd          training overview
@@ -45,7 +45,7 @@ Make a new folder with an `index.qmd`, for example `blog/my-new-post/index.qmd`:
 title: "My new post"
 description: "One sentence that says what the reader will get."
 date: "2027-01-15"
-author: "DataScape"
+author: "Kavexis"
 categories: [R, GeoAI]
 image: thumbnail.png   # optional
 ---
@@ -53,13 +53,13 @@ image: thumbnail.png   # optional
 
 It appears on the blog page, the home page and the RSS feed automatically. Put tutorials in `tutorials/` the same way.
 
-## Publish from the DataScape GitHub organisation
+## Publish from the GitHub organisation
 
-The site is meant to stand on its own as DataScape, so publish it from a GitHub organisation rather than a personal account.
+The site is meant to stand on its own as Kavexis, so publish it from a GitHub organisation rather than a personal account.
 
 ### 1. Set up the organisation (once)
 
-1. Create a free organisation on GitHub named for DataScape.
+1. Create a free organisation on GitHub named for the firm.
 2. In the organisation's **People** page, set your own membership to **Private**.
 3. Set the git identity for this folder to a DataScape name and email, so commits don't carry a personal name:
 
@@ -87,6 +87,6 @@ To use your own domain, add a `CNAME` file with the domain to the project, list 
 
 ## Credits and licences
 
-- Site content © DataScape.
+- Site content © Kavexis.
 - The intermediate R course is adapted from the topics of Bastián Olea Herrera's Spanish tutorial [*Herramientas básicas para programar con R*](https://bastianolea.rbind.io/blog/r_introduccion/r_intermedio/) (CC BY-SA 4.0), rewritten in English with new examples. The course is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Design ideas drawn from [cararthompson.com](https://www.cararthompson.com/) and [ivelasq.rbind.io](https://ivelasq.rbind.io/).

@@ -3,7 +3,7 @@ title: "Reshaping wide KPI exports with tidyr"
 pagetitle: "Reshaping wide KPI exports with tidyr"
 description: "Turn a wide weekly KPI export with one column per week and metric into tidy data with pivot_longer(), chart the trend, then pivot back to a report table."
 date: "2026-12-20"
-author: "DataScape"
+author: "Kavexis"
 categories: [R, tidyr, ggplot2, telecom, tutorial]
 image: thumbnail.png
 image-alt: "Line chart of weekly dropped-call rate for eight made-up sites, with one site, NB05, highlighted as it climbs steadily"

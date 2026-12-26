@@ -10,7 +10,7 @@ title-block-style: none
 :::: {.ds-inner}
 # Consulting
 
-DataScape works where engineering knowledge and data science meet. Each engagement is built around a decision you need to make, and ends with work your own team can understand, rerun and extend.
+Kavexis works where engineering knowledge and data science meet. Each engagement is built around a decision you need to make, and ends with work your own team can understand, rerun and extend.
 
 [AI for network operations](#telecom) · [GeoAI](#geoai) · [Decision intelligence](#decision) · [Training and mentoring](#mentoring) · [How engagements work](#engagements)
 ::::
@@ -44,7 +44,7 @@ Reproducible pipelines for drive-test and packet-capture analysis, written as R 
 
 ## GeoAI and spatial intelligence {#geoai}
 
-Satellite imagery and open building and mobility data make it possible to see things that registers and spreadsheets miss. DataScape builds **GeoAI pipelines that end in a worklist, not just a map**.
+Satellite imagery and open building and mobility data make it possible to see things that registers and spreadsheets miss. Kavexis builds **GeoAI pipelines that end in a worklist, not just a map**.
 
 ::: {.ds-cards}
 ::: {.ds-card}
@@ -74,7 +74,7 @@ Hands-on R training for analysts and engineers, from writing your first function
 ::: {.ds-cards}
 ::: {.ds-card}
 ### [Discovery call](contact.qmd)
-A free, short call to understand your question and whether DataScape is the right fit.
+A free, short call to understand your question and whether Kavexis is the right fit.
 :::
 ::: {.ds-card}
 ### Fixed-scope project

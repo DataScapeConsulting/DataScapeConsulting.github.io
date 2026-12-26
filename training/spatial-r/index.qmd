@@ -1,6 +1,6 @@
 ---
 title: "Spatial data in R: from coordinates to decisions"
-subtitle: "A free DataScape course"
+subtitle: "A free Kavexis course"
 description: "Four modules that turn a spreadsheet of coordinates into maps, distances, spatial joins and a ranked list of places to act on, using R and the sf package."
 toc: true
 ---
@@ -42,6 +42,6 @@ These are the sources we learned from and recommend next. The course text, examp
 
 ## Licence {#licence}
 
-This course is written by DataScape and shared under a [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/), like our other free training. You're free to share and adapt it, including commercially, as long as you credit DataScape and share your version under the same licence.
+This course is written by Kavexis and shared under a [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/), like our other free training. You're free to share and adapt it, including commercially, as long as you credit Kavexis and share your version under the same licence.
 
 [Start with module 1 →](01-simple-features.qmd){.btn-ds-navy}

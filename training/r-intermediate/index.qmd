@@ -1,6 +1,6 @@
 ---
 title: "Intermediate R: functions, decisions and loops"
-subtitle: "A free DataScape course"
+subtitle: "A free Kavexis course"
 description: "Four modules that take you from running R code line by line to writing your own reusable tools."
 toc: true
 ---
@@ -36,6 +36,6 @@ This course is an English adaptation of the topics in Bastián Olea Herrera's Sp
 
 **What changed:** the text is written in English in our own words, split into four modules, and every example, exercise and solution is new.
 
-The course material is shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You're free to share and adapt it, including commercially, as long as you credit DataScape and the original author and share your version under the same licence.
+The course material is shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You're free to share and adapt it, including commercially, as long as you credit Kavexis and the original author and share your version under the same licence.
 
 [Start with module 1 →](01-functions.qmd){.btn-ds-navy}

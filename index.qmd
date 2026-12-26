@@ -1,6 +1,6 @@
 ---
-title: "DataScape"
-pagetitle: "GeoAI, decision intelligence and R training"
+title: "Kavexis"
+pagetitle: "Kavexis | data and decision intelligence for Africa"
 description: "GeoAI, decision intelligence and applied AI consulting for African markets, with practical R training, tutorials and a blog."
 page-layout: full
 toc: false
@@ -14,7 +14,7 @@ listing:
   type: default
   max-items: 3
   fields: [image, date, title, description, categories]
-  image-placeholder: assets/img/og-card.png
+  image-placeholder: assets/img/kavexis-og.png
 ---
 
 ::::: {.column-screen .ds-band .ds-band-navy .ds-hero-band}
@@ -25,7 +25,7 @@ listing:
 # Unlock the power of data.
 
 ::: {.ds-lede}
-DataScape helps African organisations turn network, satellite and business data into decisions they can defend, through **AI consulting, GeoAI and practical R training**.
+Kavexis helps African organisations turn network, satellite and business data into decisions they can defend, through **AI consulting, GeoAI and practical R training**.
 :::
 
 ::: {.ds-actions}
@@ -46,7 +46,7 @@ DataScape helps African organisations turn network, satellite and business data 
 
 ::::: {.column-screen .ds-band}
 :::: {.ds-inner}
-## Three ways to work with DataScape
+## Three ways to work with Kavexis
 
 ::: {.ds-cards}
 ::: {.ds-card}

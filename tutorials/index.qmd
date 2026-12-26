@@ -9,7 +9,7 @@ listing:
   sort-ui: false
   filter-ui: true
   fields: [image, date, title, description, categories, reading-time]
-  image-placeholder: ../assets/img/og-card.png
+  image-placeholder: ../assets/img/kavexis-og.png
   feed: true
 page-layout: full
 toc: false
