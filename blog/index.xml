@@ -5,22 +5,22 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
-<title>DataScape</title>
+<title>Kavexis</title>
 <link>https://datascapeconsulting.github.io/blog/</link>
 <atom:link href="https://datascapeconsulting.github.io/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on AI for network operations, GeoAI, data visualisation and R, written for practitioners.</description>
 <image>
-<url>https://datascapeconsulting.github.io/assets/img/og-card.png</url>
-<title>DataScape</title>
+<url>https://datascapeconsulting.github.io/assets/img/kavexis-og.png</url>
+<title>Kavexis</title>
 <link>https://datascapeconsulting.github.io/blog/</link>
 <height>76</height>
 <width>144</width>
 </image>
-<generator>quarto-1.11.9</generator>
+<generator>quarto-1.11.10</generator>
 <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Five questions to ask before starting an AI project</title>
-  <dc:creator>DataScape </dc:creator>
+  <dc:creator>Kavexis </dc:creator>
   <link>https://datascapeconsulting.github.io/blog/five-questions-before-ai/</link>
   <description><![CDATA[ 
 
@@ -68,7 +68,7 @@
   <category>project scoping</category>
   <guid>https://datascapeconsulting.github.io/blog/five-questions-before-ai/</guid>
   <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://datascapeconsulting.github.io/assets/img/og-card.png" medium="image" type="image/png" height="76" width="144"/>
+  <media:content url="https://datascapeconsulting.github.io/assets/img/kavexis-og.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

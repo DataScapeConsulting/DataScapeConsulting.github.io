@@ -5,22 +5,22 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
-<title>DataScape</title>
+<title>Kavexis</title>
 <link>https://datascapeconsulting.github.io/tutorials/</link>
 <atom:link href="https://datascapeconsulting.github.io/tutorials/index.xml" rel="self" type="application/rss+xml"/>
 <description>Step-by-step R tutorials for network and spatial data, with code you can copy, run and adapt.</description>
 <image>
-<url>https://datascapeconsulting.github.io/assets/img/og-card.png</url>
-<title>DataScape</title>
+<url>https://datascapeconsulting.github.io/assets/img/kavexis-og.png</url>
+<title>Kavexis</title>
 <link>https://datascapeconsulting.github.io/tutorials/</link>
 <height>76</height>
 <width>144</width>
 </image>
-<generator>quarto-1.11.9</generator>
+<generator>quarto-1.11.10</generator>
 <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Reshaping wide KPI exports with tidyr</title>
-  <dc:creator>DataScape </dc:creator>
+  <dc:creator>Kavexis </dc:creator>
   <link>https://datascapeconsulting.github.io/tutorials/reshaping-kpi-exports-tidyr/</link>
   <description><![CDATA[ 
 
@@ -753,7 +753,7 @@ font-style: inherit;">values_from =</span> drop_pct)</span></code></pre></div></
 </item>
 <item>
   <title>Finding unbilled properties with dplyr joins</title>
-  <dc:creator>DataScape </dc:creator>
+  <dc:creator>Kavexis </dc:creator>
   <link>https://datascapeconsulting.github.io/tutorials/unbilled-properties-joins/</link>
   <description><![CDATA[ 
 
@@ -1629,7 +1629,7 @@ font-style: inherit;">element_blank</span>()</span>
 </item>
 <item>
   <title>Summarising cell-site KPIs with dplyr and ggplot2</title>
-  <dc:creator>DataScape </dc:creator>
+  <dc:creator>Kavexis </dc:creator>
   <link>https://datascapeconsulting.github.io/tutorials/cell-kpis-dplyr/</link>
   <description><![CDATA[ 
 

@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Four modules that turn a spreadsheet of coordinates into maps, distances, spatial joins and a ranked list of places to act on, using R and the sf package.">
 
-<title>Spatial data in R: from coordinates to decisions – DataScape</title>
+<title>Spatial data in R: from coordinates to decisions – Kavexis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../training/spatial-r/01-simple-features.html" rel="next">
-<link href="../../assets/img/favicon.png" rel="icon" type="image/png">
+<link href="../../assets/img/favicon-48.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -46,10 +46,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-96e5ab590042fe879dacc01d0465a5a2.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b0de6e2966cea5fb49253ba7d4769b74.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f4cc8049145c83d2b79e342dc9c620b9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-74a2c07e26e1a217861c87d91a943ccd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,17 +77,20 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 
 
-<meta property="og:title" content="Spatial data in R: from coordinates to decisions – DataScape">
+<meta property="og:title" content="Spatial data in R: from coordinates to decisions – Kavexis">
 <meta property="og:description" content="Four modules that turn a spreadsheet of coordinates into maps, distances, spatial joins and a ranked list of places to act on, using R and the sf package.">
-<meta property="og:image" content="https://datascapeconsulting.github.io/assets/img/og-card.png">
-<meta property="og:site_name" content="DataScape">
+<meta property="og:image" content="https://datascapeconsulting.github.io/assets/img/kavexis-og.png">
+<meta property="og:site_name" content="Kavexis">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="Spatial data in R: from coordinates to decisions – DataScape">
+<meta name="twitter:title" content="Spatial data in R: from coordinates to decisions – Kavexis">
 <meta name="twitter:description" content="Four modules that turn a spreadsheet of coordinates into maps, distances, spatial joins and a ranked list of places to act on, using R and the sf package.">
-<meta name="twitter:image" content="https://datascapeconsulting.github.io/assets/img/og-card.png">
+<meta name="twitter:image" content="https://datascapeconsulting.github.io/assets/img/kavexis-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://datascapeconsulting.github.io/training/spatial-r/">
 <meta property="og:url" content="https://datascapeconsulting.github.io/training/spatial-r/">
@@ -101,11 +104,11 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../" class="navbar-brand navbar-brand-logo">
-    <img src="../../assets/img/mark-white.png" alt="DataScape logo" class="navbar-logo light-content">
-    <img src="../../assets/img/mark-white.png" alt="DataScape logo" class="navbar-logo dark-content">
+    <img src="../../assets/img/kavexis-mark-reversed.svg" alt="Kavexis logo" class="navbar-logo light-content">
+    <img src="../../assets/img/kavexis-mark-reversed.svg" alt="Kavexis logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../../">
-    <span class="navbar-title">DataScape</span>
+    <span class="navbar-title">Kavexis</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -222,7 +225,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Spatial data in R: from coordinates to decisions</h1>
-<p class="subtitle lead">A free DataScape course</p>
+<p class="subtitle lead">A free Kavexis course</p>
 </div>
 
 <div>
@@ -300,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="licence" class="level2">
 <h2 class="anchored" data-anchor-id="licence">Licence</h2>
-<p>This course is written by DataScape and shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 licence</a>, like our other free training. You’re free to share and adapt it, including commercially, as long as you credit DataScape and share your version under the same licence.</p>
+<p>This course is written by Kavexis and shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 licence</a>, like our other free training. You’re free to share and adapt it, including commercially, as long as you credit Kavexis and share your version under the same licence.</p>
 <p><a href="../../training/spatial-r/01-simple-features.html" class="btn-ds-navy">Start with module 1 →</a></p>
 
 
@@ -820,7 +823,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 DataScape</p>
+<p>© 2026 Kavexis</p>
 </div>   
     <div class="nav-footer-center">
 <p><a href="../../consulting.html">Consulting</a> · <a href="../../training/">Training</a> · <a href="../../blog/">Blog</a> · <a href="../../contact.html">Contact</a></p>

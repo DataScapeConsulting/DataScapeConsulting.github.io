@@ -145,7 +145,7 @@
     "href": "training/spatial-r/index.html#licence",
     "title": "Spatial data in R: from coordinates to decisions",
     "section": "Licence",
-    "text": "Licence\nThis course is written by DataScape and shared under a Creative Commons Attribution-ShareAlike 4.0 licence, like our other free training. You’re free to share and adapt it, including commercially, as long as you credit DataScape and share your version under the same licence.\nStart with module 1 →",
+    "text": "Licence\nThis course is written by Kavexis and shared under a Creative Commons Attribution-ShareAlike 4.0 licence, like our other free training. You’re free to share and adapt it, including commercially, as long as you credit Kavexis and share your version under the same licence.\nStart with module 1 →",
     "crumbs": [
       "Spatial data in R: from coordinates to decisions"
     ]
@@ -568,7 +568,7 @@
     "href": "about.html#unlock-the-power-of-data",
     "title": "About",
     "section": "Unlock the power of data",
-    "text": "Unlock the power of data\nOrganisations across Africa sit on valuable data: network counters, satellite imagery, property and customer records. Too often it stays in spreadsheets and reports that nobody acts on.\nDataScape exists to close that gap. We combine telecoms engineering, data science and GeoAI to help organisations make better decisions, and we teach analysts the R skills to keep that work going themselves."
+    "text": "Unlock the power of data\nOrganisations across Africa sit on valuable data: network counters, satellite imagery, property and customer records. Too often it stays in spreadsheets and reports that nobody acts on.\nKavexis exists to close that gap. We combine telecoms engineering, data science and GeoAI to help organisations make better decisions, and we teach analysts the R skills to keep that work going themselves."
   },
   {
     "objectID": "about.html#how-we-work",
@@ -652,7 +652,7 @@
     "href": "consulting.html#geoai",
     "title": "Consulting",
     "section": "GeoAI and spatial intelligence",
-    "text": "GeoAI and spatial intelligence\nSatellite imagery and open building and mobility data make it possible to see things that registers and spreadsheets miss. DataScape builds GeoAI pipelines that end in a worklist, not just a map.\n\n\nBuilding and property discovery\nBuilding footprints from satellite imagery compared with property and billing records, to show councils where to look first.\n\n\nSite selection and network planning\nCombining open data such as building footprints and speed-test tiles to rank candidate areas for network investment.\n\n\nRemote sensing analytics\nVegetation and moisture indices from Sentinel-2, change detection and other earth observation work in R and Python."
+    "text": "GeoAI and spatial intelligence\nSatellite imagery and open building and mobility data make it possible to see things that registers and spreadsheets miss. Kavexis builds GeoAI pipelines that end in a worklist, not just a map.\n\n\nBuilding and property discovery\nBuilding footprints from satellite imagery compared with property and billing records, to show councils where to look first.\n\n\nSite selection and network planning\nCombining open data such as building footprints and speed-test tiles to rank candidate areas for network investment.\n\n\nRemote sensing analytics\nVegetation and moisture indices from Sentinel-2, change detection and other earth observation work in R and Python."
   },
   {
     "objectID": "consulting.html#decision",
@@ -673,7 +673,7 @@
     "href": "consulting.html#engagements",
     "title": "Consulting",
     "section": "How engagements work",
-    "text": "How engagements work\n\n\nDiscovery call\nA free, short call to understand your question and whether DataScape is the right fit.\n\n\nFixed-scope project\nA defined piece of work with a written scope, timeline and deliverables.\n\n\nAdvisory\nOngoing access for method reviews, second opinions and help scoping new work.\n\n\nWorkshops\nHalf-day to multi-day training for your team, built around your own data where possible."
+    "text": "How engagements work\n\n\nDiscovery call\nA free, short call to understand your question and whether Kavexis is the right fit.\n\n\nFixed-scope project\nA defined piece of work with a written scope, timeline and deliverables.\n\n\nAdvisory\nOngoing access for method reviews, second opinions and help scoping new work.\n\n\nWorkshops\nHalf-day to multi-day training for your team, built around your own data where possible."
   },
   {
     "objectID": "consulting.html#lets-talk-about-your-data",
@@ -683,30 +683,30 @@
     "text": "Let’s talk about your data\nTell us what you’re trying to decide and what data you have. We’ll reply with a few questions and a time for a short call.\nGet in touch"
   },
   {
-    "objectID": "index.html#three-ways-to-work-with-datascape",
-    "href": "index.html#three-ways-to-work-with-datascape",
-    "title": "DataScape",
-    "section": "Three ways to work with DataScape",
-    "text": "Three ways to work with DataScape\n\n\nAI consulting\nScoping, building and checking machine learning for network operations and business decisions, from KPI analytics to reinforcement learning.\nSee consulting services →\n\n\nGeoAI and spatial intelligence\nSatellite imagery, building footprints and open data turned into maps and worklists that people can act on, for councils and network planners.\nSee GeoAI services →\n\n\nR training and mentoring\nHands-on courses and team workshops that take analysts from copy-and-paste scripts to clean, reusable R code.\nBrowse the training →"
+    "objectID": "index.html#three-ways-to-work-with-kavexis",
+    "href": "index.html#three-ways-to-work-with-kavexis",
+    "title": "Kavexis",
+    "section": "Three ways to work with Kavexis",
+    "text": "Three ways to work with Kavexis\n\n\nAI consulting\nScoping, building and checking machine learning for network operations and business decisions, from KPI analytics to reinforcement learning.\nSee consulting services →\n\n\nGeoAI and spatial intelligence\nSatellite imagery, building footprints and open data turned into maps and worklists that people can act on, for councils and network planners.\nSee GeoAI services →\n\n\nR training and mentoring\nHands-on courses and team workshops that take analysts from copy-and-paste scripts to clean, reusable R code.\nBrowse the training →"
   },
   {
     "objectID": "index.html#what-working-together-looks-like",
     "href": "index.html#what-working-together-looks-like",
-    "title": "DataScape",
+    "title": "Kavexis",
     "section": "What working together looks like",
     "text": "What working together looks like\nEvery project starts with your question, not with a tool. We’d rather spend an extra hour understanding your data and your decision than build something clever that nobody uses.\n\n\nSend an email\nTell us briefly about your organisation, your data and what you’d like to understand. A rough description is a fine place to start.\n\n\nDiscovery call\nA short call to learn about your context, your data and what a good outcome looks like for you.\n\n\nProposal and plan\nA written proposal with scope, timeline and cost. We start once we’re both happy with the plan.\n\n\nDelivery and handover\nReproducible code, clear documentation and a walk-through, so your team can carry the work on."
   },
   {
     "objectID": "index.html#from-the-blog-and-tutorials",
     "href": "index.html#from-the-blog-and-tutorials",
-    "title": "DataScape",
+    "title": "Kavexis",
     "section": "From the blog and tutorials",
     "text": "From the blog and tutorials\n\n\n\n\n\n\n\n\n\n\nReshaping wide KPI exports with tidyr\n\n\n\nR\n\ntidyr\n\nggplot2\n\ntelecom\n\ntutorial\n\n\n\n\nTurn a wide weekly KPI export with one column per week and metric into tidy data with pivot_longer(), chart the trend, then pivot back to a report table.\n\n\n\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nFinding unbilled properties with dplyr joins\n\n\n\nR\n\ndplyr\n\njoins\n\nmunicipal\n\ntutorial\n\n\n\n\nMatch a property roll to billing records in R, find properties nobody is billing, fix messy keys and catch duplicate accounts before they skew the total.\n\n\n\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nFive questions to ask before starting an AI project\n\n\n\nAI\n\ndecision intelligence\n\nproject scoping\n\n\n\n\nMost AI projects that stall do so before any model is trained. These five questions help you scope one that ends in a decision.\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\nNo matching items\n\nAll tutorials · All blog posts"
   },
   {
     "objectID": "index.html#have-a-project-in-mind",
     "href": "index.html#have-a-project-in-mind",
-    "title": "DataScape",
+    "title": "Kavexis",
     "section": "Have a project in mind?",
     "text": "Have a project in mind?\nWe’d love to hear what you’re trying to do with your data. The best way to reach us is by email, and we’ll usually reply with an invitation to a short call.\nGet in touch"
   },
@@ -925,7 +925,7 @@
     "href": "training/r-intermediate/index.html#licence",
     "title": "Intermediate R: functions, decisions and loops",
     "section": "Credit and licence",
-    "text": "Credit and licence\nThis course is an English adaptation of the topics in Bastián Olea Herrera’s Spanish tutorial Herramientas básicas para programar con R: funciones, if else y loops, which is shared under a Creative Commons Attribution-ShareAlike 4.0 licence. Thank you, Bastián, for a clear and generous introduction.\nWhat changed: the text is written in English in our own words, split into four modules, and every example, exercise and solution is new.\nThe course material is shared under the same licence, CC BY-SA 4.0. You’re free to share and adapt it, including commercially, as long as you credit DataScape and the original author and share your version under the same licence.\nStart with module 1 →",
+    "text": "Credit and licence\nThis course is an English adaptation of the topics in Bastián Olea Herrera’s Spanish tutorial Herramientas básicas para programar con R: funciones, if else y loops, which is shared under a Creative Commons Attribution-ShareAlike 4.0 licence. Thank you, Bastián, for a clear and generous introduction.\nWhat changed: the text is written in English in our own words, split into four modules, and every example, exercise and solution is new.\nThe course material is shared under the same licence, CC BY-SA 4.0. You’re free to share and adapt it, including commercially, as long as you credit Kavexis and the original author and share your version under the same licence.\nStart with module 1 →",
     "crumbs": [
       "Intermediate R: functions, decisions and loops"
     ]
