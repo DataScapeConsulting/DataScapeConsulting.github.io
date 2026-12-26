@@ -78,6 +78,14 @@ Buildings, people and businesses within reach of each tower, shop or branch, mea
 ### Ready-made city graphs
 Cleaned graph datasets of African cities for teams who want to run their own analysis. See [City graph datasets](city-graphs.qmd).
 :::
+::: {.ds-card}
+### City graph builder
+Send an area and your own records, and get the graph, access maps and a worklist back, priced per city or per month. Now in early access. See [City graph builder](graph-builder.qmd).
+:::
+::: {.ds-card}
+### Spatial graphs training
+A paid workshop that teaches your analysts to build and use city graphs in R. See [Spatial graphs in R](training/spatial-graphs.qmd).
+:::
 :::
 
 [See urban graph analytics →](urban-graphs.qmd)

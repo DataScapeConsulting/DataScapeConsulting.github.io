@@ -35,7 +35,15 @@ website:
       - text: "Consulting"
         href: consulting.qmd
       - text: "City graphs"
-        href: city-graphs.qmd
+        menu:
+          - text: "City graph datasets"
+            href: city-graphs.qmd
+          - text: "City graph builder"
+            href: graph-builder.qmd
+          - text: "Urban graph analytics"
+            href: urban-graphs.qmd
+          - text: "Spatial graphs in R workshop"
+            href: training/spatial-graphs.qmd
       - text: "Training"
         href: training/index.qmd
       - text: "Tutorials"

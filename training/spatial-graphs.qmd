@@ -1,0 +1,81 @@
+---
+title: "Spatial graphs in R"
+description: "A paid Kavexis workshop for analysts and planners: turn streets, buildings and services into graphs in R, measure access along real routes and find the places that are cut off."
+page-layout: full
+toc: false
+title-block-style: none
+image: ../assets/img/city-graphs/polokwane-sample-graph.png
+---
+
+::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
+:::: {.ds-inner}
+# Spatial graphs in R
+
+A hands-on workshop for analysts, engineers and planners who already map data in R and want to go further: **build a graph of a real city, measure access along the routes people actually use, and turn the result into a ranked list of places to act on**.
+
+::: {.ds-actions}
+[Ask about a workshop](../contact.qmd){.btn-ds} [Try the free spatial course first](spatial-r/index.qmd){.btn-ds-outline}
+:::
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {.ds-inner}
+
+## Who it's for
+
+People who are comfortable with R, `dplyr` and the `sf` package. If you've finished our free [Spatial data in R](spatial-r/index.qmd) course, you're ready. No graph theory is needed: every idea is introduced through a real question about a real place.
+
+## What you'll cover
+
+::: {.ds-cards}
+::: {.ds-card}
+### 1. From maps to graphs
+What a graph adds to a map, nodes and edges as `sf` tables, and building a first graph from building footprints, as in our [free Polokwane sample](../city-graphs.qmd#sample).
+:::
+::: {.ds-card}
+### 2. Street networks
+Turning street lines into a routable network with `sfnetworks`, cleaning it, and measuring distance and travel time along streets instead of in straight lines.
+:::
+::: {.ds-card}
+### 3. Linking places to the network
+Attaching buildings, clinics, schools, shops and network sites to the nearest street, and combining several kinds of place in one graph.
+:::
+::: {.ds-card}
+### 4. Access and service gaps
+Walking distance from every building to the nearest service, catchments around sites, and finding the households that are cut off.
+:::
+::: {.ds-card}
+### 5. Graph measures
+Centrality, communities and connected parts with `igraph` and `tidygraph`, and what each one says about a city.
+:::
+::: {.ds-card}
+### 6. Capstone and next steps
+A full analysis on your own area or one of ours, ending in a ranked worklist, plus how to export graphs for Python and graph machine learning.
+:::
+:::
+
+## Formats and prices {#formats}
+
+::: {.ds-cards}
+::: {.ds-card}
+### Online cohort
+Four half-day live sessions over two weeks, up to 16 people, with exercises between sessions and the recordings afterwards. USD 450 per person.
+:::
+::: {.ds-card}
+### Team workshop
+Two days for your team, online or on site, up to 12 people, built around a city graph of your own area. USD 4,800 per workshop, plus travel for on-site delivery.
+:::
+:::
+
+Every participant gets the slides, the code and the data used in the sessions. The first online cohort will be announced once enough people have asked, so email us to hold a place.
+
+::: {.ds-cta}
+## Want to join or book a workshop?
+
+Tell us how many people, their level of R and the area you'd like to work on.
+
+[Ask about a workshop](../contact.qmd){.btn-ds}
+:::
+::::
+:::::

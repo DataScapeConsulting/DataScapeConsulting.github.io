@@ -12,6 +12,8 @@ index.qmd                   home page
 consulting.qmd              consulting services
 urban-graphs.qmd            urban graph analytics offer
 city-graphs.qmd             city graph datasets, with the free Polokwane sample
+graph-builder.qmd           city graph builder service (early access)
+training/spatial-graphs.qmd paid Spatial graphs in R workshop
 assets/data/                downloadable sample data (city graph sample ZIP)
 training/index.qmd          training overview
 training/r-intermediate/    free course: 4 modules + course home (CC BY-SA 4.0)

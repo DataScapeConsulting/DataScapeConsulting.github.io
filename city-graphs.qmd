@@ -103,6 +103,8 @@ Your own boundary, extra layers such as your network sites or branches, or your 
 
 Planned first cities are Lusaka, Johannesburg and Polokwane. Other cities are built on request, usually within two weeks.
 
+Need your own records joined in, or a fresh run every month? The [city graph builder](graph-builder.qmd) does that, and the [Spatial graphs in R](training/spatial-graphs.qmd) workshop teaches your team to work with the graphs themselves.
+
 ## Licence and source data {#licence}
 
 Most layers are built from OpenStreetMap and Overture Maps, which are published under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). That has three consequences you should know before you buy.

@@ -44,6 +44,16 @@ Four modules that turn a spreadsheet of coordinates into maps, distances and a r
 [Start the course](spatial-r/index.qmd){.btn-ds-navy}
 :::
 
+## Paid workshop
+
+::: {.ds-card style="max-width:760px;"}
+### Spatial graphs in R
+
+Build a graph of a real city, measure access along streets instead of in straight lines, and find the places that are cut off. For people who have finished the spatial course above. Online cohorts and team workshops.
+
+[See the workshop](spatial-graphs.qmd){.btn-ds-navy}
+:::
+
 ## Free tutorials
 
 Short, single-problem walk-throughs to practise with after a course:
@@ -74,6 +84,10 @@ Quarto documents, reports, slides and websites, kept under version control.
 ::: {.ds-card .teal}
 ### Spatial and telecom data in R
 Maps and spatial joins, plus working with network KPIs, drive tests and packet captures.
+:::
+::: {.ds-card}
+### Spatial graphs
+Street networks, access to services and graph measures for cities, as in the [Spatial graphs in R](spatial-graphs.qmd) workshop.
 :::
 :::
 

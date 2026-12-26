@@ -1,0 +1,92 @@
+---
+title: "City graph builder"
+description: "A Kavexis service in early access: send an area and your own records, and get back a city graph, access maps and a ranked worklist, priced per city or per month."
+page-layout: full
+toc: false
+title-block-style: none
+image: assets/img/city-graphs/polokwane-sample-graph.png
+---
+
+::::: {.column-screen .ds-band .ds-band-navy .ds-page-banner}
+:::: {.ds-inner}
+# City graph builder
+
+Upload an area and, if you like, your own records. Get back a **city graph, access maps and a ranked worklist**, without a consulting project.
+
+The builder is in early access. While the web tool is being built, our team runs each request through the same pipeline and sends the results back to you.
+
+::: {.ds-actions}
+[Request an early-access run](contact.qmd){.btn-ds} [See the datasets](city-graphs.qmd){.btn-ds-outline}
+:::
+::::
+:::::
+
+::::: {.column-screen .ds-band}
+:::: {.ds-inner}
+
+## How it works
+
+::: {.ds-steps}
+::: {.ds-step}
+### Send your area
+A boundary file or a list of wards or suburbs, plus the question you want answered.
+:::
+::: {.ds-step}
+### Add your records
+Optional: your own sites, branches, properties or customer points, as CSV or GeoPackage.
+:::
+::: {.ds-step}
+### We build the graph
+Open buildings, streets, services and population, linked to your records in one graph.
+:::
+::: {.ds-step}
+### Get the results
+The graph files, access maps and a worklist, with a short note on data quality.
+:::
+:::
+
+## What comes back {#results}
+
+::: {.ds-cards}
+::: {.ds-card}
+### The city graph
+Every layer in the same formats as our [city graph datasets](city-graphs.qmd#formats): GeoPackage, GraphML, CSV and Parquet.
+:::
+::: {.ds-card}
+### Access maps
+Walking distance from every building to the nearest service of each type, and catchments around your own sites.
+:::
+::: {.ds-card}
+### A ranked worklist
+The areas or sites to look at first, with the reason for each, as a spreadsheet.
+:::
+:::
+
+## Plans and prices {#plans}
+
+::: {.ds-cards}
+::: {.ds-card}
+### Per city
+One area, one run, results within five working days. USD 750 per city.
+:::
+::: {.ds-card}
+### Monthly
+Up to three areas, a fresh run each month as your records change. USD 300 per month.
+:::
+:::
+
+Early-access users help shape the tool, and in return their first run is priced at USD 400.
+
+## Your data {#data}
+
+Records you upload are used only to build your results. They are never added to the datasets we sell. Results built from open map data carry the same open licence terms as our [datasets](city-graphs.qmd#licence), while your own records stay yours.
+
+::: {.ds-cta}
+## Try it on your area
+
+Send the area and the question. We'll confirm what the open data covers there and when you'll get the results.
+
+[Request an early-access run](contact.qmd){.btn-ds}
+:::
+::::
+:::::
